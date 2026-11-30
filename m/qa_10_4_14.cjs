@@ -4,9 +4,10 @@
 const fs=require('node:fs');
 const {chromium}=require('playwright');
 const html=fs.readFileSync(process.argv[2]||'/tmp/MediLabX-10.4.14-QA.html','utf8');
+const failures=[];
 const assert=(name,ok,details)=>{
- if(!ok)throw Error('FAIL '+name+' '+JSON.stringify(details));
- console.log('PASS '+name);
+ if(!ok){console.error('FAIL '+name+' '+JSON.stringify(details));failures.push(name);}
+ else console.log('PASS '+name);
 };
 async function run(){
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
@@ -19,12 +20,13 @@ async function run(){
    await page.evaluate(()=>{
      document.querySelector('#app')?.style.setProperty('display','block','important');
      for(const id of ['#adcWelcome','#loginScreen','#startupSplash'])document.querySelector(id)?.style.setProperty('display','none','important');
+     document.querySelectorAll('#app .page').forEach(p=>p.classList.toggle('active',p.id==='patients'));
    });
    const results=await page.evaluate(()=>{
      const $=q=>document.querySelector(q);
      const nav=$('#nav button[data-page="reception"] .adc-nav-icon');
      const svg=nav?.querySelector('svg');
-     const patients=$('#patients>.panel>.panel-head');
+     const patients=$('#patients .medilab-filter-position')?.closest('.panel-head')||$('#patients .panel-head');
      const search=$('#patientSearch');
      const searchLabel=search?.closest('label');
      const filtered=$('#patients [data-modality-group="patients"] .medilab-scan-buttons button');
@@ -106,6 +108,7 @@ async function run(){
    assert('No 10.4.14 JavaScript page errors '+width,ownErrors.length===0,ownErrors);
    await page.close();
   }
+  if(failures.length)throw Error(failures.length+' UI regression failures: '+failures.join(', '));
   console.log('PASS MediLab X 10.4.14 UI regression smoke test');
  } finally {await browser.close()}
 }
