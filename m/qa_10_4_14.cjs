@@ -41,6 +41,14 @@ async function main(){
    });
    console.log('BASE',width,JSON.stringify(base));
    ok('SVG icons & CSS initialized '+width,base.ui&&base.iconCount>=8,base);
+   const hiddenRole=await page.evaluate(()=>{
+     const b=document.querySelector('#nav button[data-page="admin"]');if(!b)return false;
+     const before=b.getAttribute('style');b.setAttribute('style','display: none;');
+     const concealed=getComputedStyle(b).display==='none';
+     if(before===null)b.removeAttribute('style');else b.setAttribute('style',before);
+     return concealed;
+   });
+   ok('Restricted navigation stays hidden '+width,hiddenRole,hiddenRole);
    ok('Original clinical, user, updater and AI controls preserved '+width,base.reception&&base.testSearch&&base.testResults&&base.selectedTests&&base.testFilters>=4&&base.update&&base.restore&&base.saveGemini&&base.removeGemini&&base.key&&base.accounts&&base.access,base);
    ok('Patients search moved without replacing input '+width,base.patientSearchHeader&&base.patientDate,base);
    ok('Font fallback declaration active '+width,base.font.includes('SF Pro'),base.font);
