@@ -99,7 +99,7 @@
  }
  function onSettingsClick(event){
   const tab=event.target.closest('#settings .px-tabs button[data-px-key],#settings .px-more-menu button[data-px-key]');
-  if(tab){lastSettingsKey=tab.dataset.pxKey;setTimeout(settingsReady,115);return}
+  if(tab){lastSettingsKey=tab.dataset.pxKey;setTimeout(settingsReady,0);setTimeout(settingsReady,115);setTimeout(settingsReady,165);setTimeout(settingsReady,310);return}
   if(event.target.closest('#nav button[data-page="settings"]')){
    lastSettingsKey='';
    // Earlier 10.4.7 welcome timers run at 170/280ms. Override only the visual selection.
