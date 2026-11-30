@@ -103,7 +103,7 @@ async function main(){
       const root=document.getElementById('settings');
       const group=document.getElementById('adc85GeminiKey')?.closest('.adc-settings-group');
       const pane=group?.closest('[data-setting-view]');
-      return {pane:pane?.dataset.settingView,shown:pane&&!pane.hidden,exists:!!group};
+      return {pane:pane?.dataset.settingView,shown:pane&&!pane.hidden,exists:!!group,settingsActive:root.classList.contains('active'),selectedTabs:[...root.querySelectorAll('.px-tabs [aria-selected="true"]')].map(x=>x.dataset.pxKey)};
     });
     if(ai)ok('AI configuration visible when selected',aiState.exists&&aiState.shown,aiState);
     await page.evaluate(()=>document.body.classList.add('adc-dark-mode'));
