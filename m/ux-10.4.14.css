@@ -242,3 +242,13 @@
   html body #app .medilab-scan-buttons button,
   html body #adc85UpdateOverlay #ml10UpdateIndicator{transition:none!important;animation:none!important}
 }
+
+
+/* Override legacy versions that intentionally hid SVG nav icons. */
+html body.mlx1045 #app aside.sidebar #nav button[data-page] .adc-nav-icon,
+html body.mlx1045 #app aside.sidebar #nav button[data-page] .adc-nav-icon svg{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+}
+html body.mlx1045 #app aside.sidebar #nav button[data-page] .adc-nav-icon svg{
+ display:block!important;width:18px!important;height:18px!important;
+}
