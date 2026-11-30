@@ -21,7 +21,7 @@ html body.mlx10414 #app :is(h1,h2,h3){letter-spacing:-.018em!important;font-weig
 html body.mlx10414 #app :is(input,select,textarea,button){line-height:1.3}
 /* Every existing navigation button keeps its original data-page and event handler. */
 html body.mlx10414 #nav button[data-page]{
-  display:flex!important;align-items:center!important;gap:12px!important;
+  align-items:center!important;gap:12px!important;
   min-height:40px!important;transition:background .2s ease,transform .2s ease,border-color .2s ease!important;
 }
 html body.mlx10414 #nav button[data-page]:not([hidden]):hover{transform:translateX(3px)!important}
