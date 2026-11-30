@@ -5,6 +5,7 @@ html body.mlx10414{
   --mlx14-line:#d7e1ef;--mlx14-muted:#506681;--mlx14-subtle:#f5f8fc;
   --mlx14-nav:#172e51;--mlx14-accent:#235da6;
   --mlx14-font:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;
+  --px-font:var(--mlx14-font);
 }
 html body.mlx10414:is(.adc-dark-mode,[data-mlx101-mode="dark"],[data-mlx-theme="graphite"],[data-mlx-theme="midnight"]){
   --mlx14-surface:#1a293e;--mlx14-canvas:#142235;--mlx14-ink:#f2f6fc;
@@ -16,6 +17,11 @@ html body.mlx10414,html body.mlx10414 #app,
 html body.mlx10414 :is(form,div,button,input,textarea,select,option,label,legend,h1,h2,h3,h4,h5,p,small,span,table,th,td),
 html body.mlx10414 :is(#loginScreen,#adcWelcome,#startupSplash,#adc85UpdateOverlay) *{
   font-family:var(--mlx14-font)!important;font-synthesis:none;
+}
+html body.mlx10414 #app#app :is(input,textarea,select,button,form,label,p,span,h1,h2,h3,h4,h5,th,td),
+html body.mlx10414 #loginScreen#loginScreen :is(input,button,label,p,span,h1,h2,h3),
+html body.mlx10414 #adc85UpdateOverlay#adc85UpdateOverlay :is(button,p,span,h2,h3,small){
+ font-family:var(--mlx14-font)!important;font-synthesis:none!important;
 }
 html body.mlx10414 #app :is(h1,h2,h3){letter-spacing:-.018em!important;font-weight:700!important}
 html body.mlx10414 #app :is(input,select,textarea,button){line-height:1.3}
