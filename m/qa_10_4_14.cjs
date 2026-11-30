@@ -48,6 +48,18 @@ async function main(){
      if(before===null)b.removeAttribute('style');else b.setAttribute('style',before);
      return concealed;
    });
+   const cssDebug=await page.evaluate(()=>{
+     const style=document.getElementById('mlx10414-style');
+     const b=document.querySelector('#nav button[data-page="admin"]');
+     const prev=b.getAttribute('style');b.setAttribute('style','display: none;');
+     const v={styleLength:style?.textContent.length||0,cssRules:style?.sheet?.cssRules?.length||0,
+       matches:b.matches('html body.mlx10414 #app #nav button[data-page][style*="display: none"]'),
+       computed:getComputedStyle(b).display,inline:b.style.cssText,
+       body:document.body.className,font:getComputedStyle(document.getElementById('pName')).fontFamily};
+     if(prev===null)b.removeAttribute('style');else b.setAttribute('style',prev);
+     return v;
+   });
+   console.log('CSS-DEBUG',width,JSON.stringify(cssDebug));
    ok('Restricted navigation stays hidden '+width,hiddenRole,hiddenRole);
    ok('Original clinical, user, updater and AI controls preserved '+width,base.reception&&base.testSearch&&base.testResults&&base.selectedTests&&base.testFilters>=4&&base.update&&base.restore&&base.saveGemini&&base.removeGemini&&base.key&&base.accounts&&base.access,base);
    ok('Patients search moved without replacing input '+width,base.patientSearchHeader&&base.patientDate,base);
