@@ -266,3 +266,22 @@ html body.mlx1045 #app .page :is(h1,h2,h3,h4){
  font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;
 }
 }
+
+
+/* Compact the actual nested Patient Records heading row in 10.4.x. */
+@media screen {
+html body.mlx1050 #app #patients .panel-head .row .adc-patient-search,
+html body.mlx1050 #app #patients .panel-head>.adc-patient-search{
+ flex:0 1 270px!important;width:270px!important;min-width:185px!important;max-width:280px!important;
+ min-height:32px!important;height:32px!important;padding:0 9px!important;
+ border-radius:9px!important;box-shadow:none!important;
+}
+html body.mlx1050 #app #patients .panel-head .adc-patient-search #patientSearch{
+ height:30px!important;min-height:30px!important;padding:4px 0!important;font-size:11px!important;
+}
+html body.mlx1050 #app #patients .panel-head .medilab-filter-position .medilab-filter-wrap .medilab-scan-buttons button,
+html body.mlx1050 #app #patients [data-modality-group] .medilab-scan-buttons button{
+ box-sizing:border-box!important;height:26px!important;min-height:26px!important;
+ padding:2px 8px!important;line-height:18px!important;font-size:11px!important;border-radius:8px!important;
+}
+}
