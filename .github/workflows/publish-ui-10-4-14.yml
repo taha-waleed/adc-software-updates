@@ -1,0 +1,47 @@
+name: Publish MediLab X 10.4.14 - Safe UI Patch
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'm/ux-10.4.14.css'
+      - 'm/ux-10.4.14.js'
+      - 'm/build_ui_10_4_14.py'
+      - '.github/workflows/publish-ui-10-4-14.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: medilabx-html-10414
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build SHA256-gated update HTML from 10.4.13
+        run: python3 m/build_ui_10_4_14.py --qa --qa-output /tmp/MediLabX-10.4.14-QA.html
+      - name: Install Chromium for release gate
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install chromium --with-deps
+      - name: Browser release quality gate
+        run: node m/qa_10_4_14.cjs /tmp/MediLabX-10.4.14-QA.html
+      - name: Generate new HTML and SHA256 update manifest
+        run: python3 m/build_ui_10_4_14.py
+      - name: Publish only verified UI and manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "medilab-release-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medilabx-ui-10.4.14/MediLabX.html m/update.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish MediLab X 10.4.14: improved consistent UI"
+            git push origin HEAD:main
+          fi

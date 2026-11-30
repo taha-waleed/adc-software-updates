@@ -1,0 +1,223 @@
+/* MediLab X 10.4.14 — UI consistency patch; visual only, no clinical or updater data writes. */
+@media screen {
+html body.mlx10414{
+  --mlx14-surface:#fff;--mlx14-canvas:#f4f6fa;--mlx14-ink:#14243a;
+  --mlx14-line:#d7e1ef;--mlx14-muted:#506681;--mlx14-subtle:#f5f8fc;
+  --mlx14-nav:#172e51;--mlx14-accent:#235da6;
+  --mlx14-font:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;
+  --px-font:var(--mlx14-font);
+}
+html body.mlx10414:is(.adc-dark-mode,[data-mlx101-mode="dark"],[data-mlx-theme="graphite"],[data-mlx-theme="midnight"]){
+  --mlx14-surface:#1a293e;--mlx14-canvas:#142235;--mlx14-ink:#f2f6fc;
+  --mlx14-line:#334963;--mlx14-muted:#c2d0e3;--mlx14-subtle:#20334a;
+  --mlx14-nav:#112644;--mlx14-accent:#7caeeb;
+}
+/* Native Apple font when installed; Windows falls back cleanly without bundling Apple files. */
+html body.mlx10414,html body.mlx10414 #app,
+html body.mlx10414 :is(form,div,button,input,textarea,select,option,label,legend,h1,h2,h3,h4,h5,p,small,span,table,th,td),
+html body.mlx10414 :is(#loginScreen,#adcWelcome,#startupSplash,#adc85UpdateOverlay) *{
+  font-family:var(--mlx14-font)!important;font-synthesis:none;
+}
+html body.mlx10414 #app#app :is(input,textarea,select,button,form,label,p,span,h1,h2,h3,h4,h5,th,td),
+html body.mlx10414 #loginScreen#loginScreen :is(input,button,label,p,span,h1,h2,h3),
+html body.mlx10414 #adc85UpdateOverlay#adc85UpdateOverlay :is(button,p,span,h2,h3,small){
+ font-family:var(--mlx14-font)!important;font-synthesis:none!important;
+}
+html body.mlx10414 #app :is(h1,h2,h3){letter-spacing:-.018em!important;font-weight:700!important}
+html body.mlx10414 #app :is(input,select,textarea,button){line-height:1.3}
+/* Every existing navigation button keeps its original data-page and event handler. */
+html body.mlx10414 #nav button[data-page]{
+  align-items:center!important;gap:12px!important;
+  min-height:40px!important;transition:background .2s ease,transform .2s ease,border-color .2s ease!important;
+}
+html body.mlx10414 #app #nav button[data-page][hidden],
+html body.mlx10414 #app #nav button[data-page][style*="display: none"]{display:none!important}
+html body.mlx10414 #nav button[data-page]:not([hidden]):hover{transform:translateX(3px)!important}
+html body.mlx10414 #nav button[data-page] .adc-nav-icon{
+  display:inline-flex!important;flex:0 0 21px!important;align-items:center;justify-content:center;
+  width:21px;height:21px;border:0!important;border-radius:0!important;
+  padding:0!important;line-height:1!important;background:transparent!important;
+  box-shadow:none!important;filter:none!important;opacity:.95;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s ease!important;
+}
+html body.mlx10414 #nav button[data-page] .adc-nav-icon svg{
+  display:block!important;width:19px!important;height:19px!important;
+  stroke:currentColor!important;fill:none!important;stroke-width:1.85!important;
+  stroke-linecap:round;stroke-linejoin:round;overflow:visible;
+}
+html body.mlx10414 #nav button[data-page]:hover .adc-nav-icon{
+  transform:translateY(-2px) rotate(-4deg) scale(1.08)!important;filter:none!important;
+}
+html body.mlx10414 #nav button[data-page].active .adc-nav-icon{transform:scale(1.03)!important}
+html body.mlx10414 #nav button[data-page] .adc-nav-label{
+  flex:1!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+/* Compact patient registration: allow safe scrolling on genuinely short windows. */
+html body.mlx10414 #reception .panel{padding:13px 15px!important}
+html body.mlx10414 #reception #patientForm{display:block}
+html body.mlx10414 #reception .panel-head{margin-bottom:8px!important;padding-bottom:4px!important}
+html body.mlx10414 #reception .panel-head>h2{font-size:18px!important}
+html body.mlx10414 #reception .ml85-lookup{
+  display:flex!important;align-items:center!important;gap:7px!important;
+  max-width:650px!important;padding:6px 8px!important;margin:0 0 5px!important;
+  border-radius:11px!important;min-height:0!important;
+}
+html body.mlx10414 #reception .ml85-lookup .field{margin:0!important;min-width:0!important}
+html body.mlx10414 #reception .ml85-lookup label{font-size:10.5px!important;margin-bottom:3px!important}
+html body.mlx10414 #reception .ml85-lookup-ic{font-size:14px!important;flex:0 0 16px!important}
+html body.mlx10414 #reception .ml85-lookup input,
+html body.mlx10414 #reception .ml85-lookup button{height:31px!important;min-height:31px!important;font-size:12px!important;padding:6px 9px!important}
+html body.mlx10414 #reception #patientForm>.row{gap:9px!important;margin-top:7px!important}
+html body.mlx10414 #reception #patientForm>.row .field,
+html body.mlx10414 #reception #patientForm>.field{margin-bottom:0!important}
+html body.mlx10414 #reception #patientForm :is(input:not([type="checkbox"]),select){
+  min-height:34px!important;
+}
+html body.mlx10414 #reception #patientForm label{margin-bottom:3px!important}
+html body.mlx10414 #reception #patientForm>.panel-head{margin-top:13px!important;margin-bottom:7px!important}
+html body.mlx10414 #reception #testSearch{height:35px!important;min-height:35px!important;margin:2px 0 7px!important}
+html body.mlx10414 #reception #testResults .result,
+html body.mlx10414 #reception #testResults .test-row{padding-block:6px!important}
+html body.mlx10414 #reception #mlxScanSelect-reception button{
+  border-radius:8px!important;padding:5px 9px!important;min-height:27px!important;
+  height:27px!important;font-size:11px!important;
+}
+html body.mlx10414 #reception #testCount{font-size:11px!important}
+html body.mlx10414 #reception #selectedTests{margin-top:3px!important}
+/* Small, softly rounded modality toggles everywhere; preserve active states and click listeners. */
+html body.mlx10414 #app [data-modality-group] .medilab-scan-buttons,
+html body.mlx10414 #app .medilab-scan-buttons{gap:3px!important}
+html body.mlx10414 #app [data-modality-group] .medilab-scan-buttons button{
+  border-radius:8px!important;font-size:11px!important;
+  height:29px!important;min-height:29px!important;padding:4px 10px!important;
+  box-shadow:none!important;transition:transform .18s ease,background .18s ease!important;
+}
+html body.mlx10414 #app [data-modality-group] .medilab-scan-buttons button:hover{transform:translateY(-1px)!important}
+html body.mlx10414 #patients .panel-head{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:9px!important;padding-bottom:9px!important;
+}
+html body.mlx10414 #patients .panel-head>h2{font-size:19px!important;flex:0 0 100%!important;margin:0!important}
+html body.mlx10414 #patients .panel-head>.medilab-filter-position{flex:0 1 auto!important;margin:0!important}
+html body.mlx10414 #patients .panel-head>.adc-patient-search{
+  order:5;flex:0 1 265px!important;max-width:265px!important;margin-left:auto!important;
+  min-height:32px!important;height:32px!important;border-radius:9px!important;
+}
+html body.mlx10414 #patients .panel-head>.adc-patient-search input{
+  width:100%!important;height:30px!important;min-height:30px!important;font-size:12px!important;
+}
+html body.mlx10414 #patients .mlx1050-contacts-slot button,
+html body.mlx10414 #patients #ml10ContactExport{
+  height:29px!important;min-height:29px!important;padding:5px 10px!important;
+  font-size:11px!important;border-radius:8px!important;
+}
+html body.mlx10414 #patients .panel-head>.row{
+  flex:1 1 100%!important;min-width:0!important;gap:9px!important;
+  align-items:end!important;margin:0!important;
+}
+html body.mlx10414 #patients .panel-head>.row>.adc-patient-search{display:none!important}
+html body.mlx10414 #patients .panel-head>.row :is(input[type="date"],button){min-height:32px!important}
+html body.mlx10414 #patients .medilab-filter-label{font-size:10px!important}
+/* Settings: prevent old welcome render/first-click flash and remove nested dark rectangles. */
+html body.mlx10414 #settings #px47-welcome,
+html body.mlx10414 #settings.px47-welcome-active #px47-welcome{display:none!important}
+html body.mlx10414 #settings.px47-welcome-active #adcSettingsViews{display:block!important}
+html body.mlx10414 #settings .px-content,
+html body.mlx10414 #settings .px-content #adcSettingsViews,
+html body.mlx10414 #settings .px-content .adc-setting-view:not([hidden]){
+  background:var(--mlx14-surface)!important;color:var(--mlx14-ink)!important;
+  background-image:none!important;box-shadow:none!important;border-color:var(--mlx14-line)!important;
+}
+html body.mlx10414 #settings .px-content .adc-setting-view:not([hidden]){
+  padding:15px 17px!important;border-radius:8px!important;
+}
+html body.mlx10414 #settings .px-content :is(.adc-settings-group,.mlx1050-ai-panel){
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;border-color:var(--mlx14-line)!important;
+}
+html body.mlx10414 #settings .px-tabs button,
+html body.mlx10414 #settings .px-more-menu button{
+  border-radius:9px!important;padding:7px 11px!important;min-height:32px!important;
+  font-size:12px!important;
+}
+html body.mlx10414 #settings :is(.adc-settings-shell,.px-content){border-radius:11px!important}
+html body.mlx10414 #settings .px-content{padding:12px!important}
+html body.mlx10414 #settings .px-content .adc-setting-view h2{margin:5px 0 12px!important}
+html body.mlx10414 #settings .px-content .adc-setting-view[hidden]{display:none!important}
+/* Admin centered and balanced without replacing access controls or permissions. */
+html body.mlx10414 #admin{width:100%!important;max-width:1250px!important;margin-inline:auto!important}
+html body.mlx10414 #admin .adc-admin-onecol,
+html body.mlx10414 #admin .ml10-admin-panel,
+html body.mlx10414 #admin>.panel{
+  width:100%!important;max-width:1140px!important;margin-left:auto!important;margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+html body.mlx10414 #admin .adc-admin-onecol>.panel{width:100%!important;max-width:100%!important}
+html body.mlx10414 #admin #userForm{max-width:100%!important}
+html body.mlx10414 #admin #userForm .row{gap:10px!important}
+html body.mlx10414 #admin .adc-permission-list{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))!important;
+  gap:7px!important;
+}
+html body.mlx10414 #admin .adc-permission-list label{
+  min-width:0!important;margin:0!important;padding:8px!important;
+  border:1px solid var(--mlx14-line)!important;border-radius:9px!important;
+  background:var(--mlx14-subtle)!important;
+}
+html body.mlx10414 #admin .adc-permissions{border-radius:11px!important;padding:13px!important}
+html body.mlx10414 #admin .panel{border-radius:12px!important}
+/* Refresh update/install dialogs only. Existing native handlers and progress are untouched. */
+html body.mlx10414 #adc85UpdateOverlay.adc85-modal-overlay{
+  background:rgba(5,17,33,.62)!important;backdrop-filter:blur(8px)!important;
+}
+html body.mlx10414 #adc85UpdateOverlay .adc85-modal{
+  width:min(500px,calc(100vw - 32px))!important;max-width:500px!important;
+  border:1px solid var(--mlx14-line)!important;border-radius:17px!important;
+  overflow:hidden!important;background:var(--mlx14-surface)!important;
+  box-shadow:0 28px 75px rgba(2,12,25,.36)!important;
+}
+html body.mlx10414 #adc85UpdateOverlay .adc85-modal-head{
+  padding:22px 24px!important;background:linear-gradient(120deg,#193760,#245b93)!important;
+  color:#fff!important;gap:14px!important;
+}
+html body.mlx10414 #adc85UpdateOverlay .adc85-modal-head h2{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font-size:22px!important;font-weight:700!important;line-height:1.2!important;
+}
+html body.mlx10414 #adc85UpdateOverlay .adc85-modal-head small{
+  color:#d8e8fa!important;-webkit-text-fill-color:#d8e8fa!important;
+}
+html body.mlx10414 #adc85UpdateOverlay .adc85-modal-content{
+  padding:21px 24px 24px!important;background:var(--mlx14-surface)!important;
+  color:var(--mlx14-ink)!important;font-size:13px!important;
+}
+html body.mlx10414 #adc85UpdateOverlay #ml10UpdateProgress{
+  background:var(--mlx14-surface)!important;padding:14px 24px 5px!important;
+}
+html body.mlx10414 #adc85UpdateOverlay #ml10UpdateProgress .track{
+  height:7px!important;border-radius:999px!important;overflow:hidden!important;
+}
+html body.mlx10414 #adc85UpdateOverlay #ml10UpdateIndicator{
+  border-radius:999px!important;transition:width .3s ease!important;
+}
+html body.mlx10414 #adc85UpdateOverlay .adc85-modal-actions{gap:9px!important;flex-wrap:wrap!important}
+html body.mlx10414 #adc85UpdateOverlay .adc85-modal-actions button{border-radius:9px!important}
+@media(max-width:1050px){
+  html body.mlx10414 #patients .panel-head>.adc-patient-search{
+    order:10!important;flex-basis:100%!important;max-width:100%!important;margin-left:0!important;
+  }
+}
+@media(max-width:700px){
+  html body.mlx10414 #reception .ml85-lookup{max-width:100%!important}
+  html body.mlx10414 #patients .panel-head>.medilab-filter-position{max-width:100%!important}
+  html body.mlx10414 #patients .panel-head>.row{flex-wrap:wrap!important}
+  html body.mlx10414 #admin .adc-permission-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body.mlx10414 #nav button[data-page],
+  html body.mlx10414 #nav .adc-nav-icon,
+  html body.mlx10414 #app [data-modality-group] .medilab-scan-buttons button{
+    transition:none!important;transform:none!important;animation:none!important;
+  }
+}
+}
