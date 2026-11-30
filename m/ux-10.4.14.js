@@ -85,16 +85,19 @@
   if(!tabs.length||!views.length)return;
   const selected=tabs.find(t=>t.getAttribute('aria-selected')==='true');
   const key=lastSettingsKey||selected?.dataset.pxKey||tabs[0]?.dataset.pxKey;
-  const target=views.find(v=>v.dataset.settingView===key)||views[0];
+  if(key==='gemini'||key==='mlxaicustom')aiGroup(key);
+  const keyField=$('adc85GeminiKey');
+  const target=(key==='mlxaicustom'||key==='gemini'
+   ?views.find(v=>v.dataset.settingView===key&&v.contains(keyField)):null)
+   ||views.find(v=>v.dataset.settingView===key)||views[0];
   if(!target)return;
   repairing=true;
   try{
    root.classList.remove('px47-welcome-active');
-   const container=$('adcSettingsViews');if(container)container.hidden=false;
-   for(const v of views)v.hidden=v!==target;
+   const container=$('adcSettingsViews');if(container?.hidden)container.hidden=false;
+   for(const v of views){const shouldHide=v!==target;if(v.hidden!==shouldHide)v.hidden=shouldHide;}
    for(const t of tabs){const active=t.dataset.pxKey===target.dataset.settingView;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1}
-   if(key==='gemini'||key==='mlxaicustom')aiGroup(key);
-   else removeDuplicateAINotes(root.querySelector('[data-setting-view="mlxaicustom"]'));
+   if(key!=='gemini'&&key!=='mlxaicustom')removeDuplicateAINotes(root.querySelector('[data-setting-view="mlxaicustom"]'));
   }finally{repairing=false}
  }
  function onSettingsClick(event){
@@ -118,6 +121,15 @@
     if(active&&!wasActive){lastSettingsKey='';setTimeout(settingsReady,0);setTimeout(settingsReady,320)}
     wasActive=active;
    }).observe(settings,{attributes:true,attributeFilter:['class']});
+  }
+  const settingsViews=$('adcSettingsViews');
+  if(settings&&settingsViews){
+   let queued=false;
+   new MutationObserver(()=>{
+    if(queued||!settings.classList.contains('active'))return;
+    queued=true;
+    queueMicrotask(()=>{queued=false;settingsReady(true)});
+   }).observe(settingsViews,{subtree:true,attributes:true,attributeFilter:['hidden']});
   }
   if(settings?.classList.contains('active'))setTimeout(settingsReady,100);
  }
