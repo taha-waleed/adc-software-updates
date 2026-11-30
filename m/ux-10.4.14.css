@@ -1,0 +1,244 @@
+/* MediLab X 10.4.14 — UI-only refinement; base 10.4.13. Keep native event handlers. */
+@media screen {
+  /* SF Pro uses a locally installed licensed face; Windows fallback remains native. */
+  html body #app,html body #loginScreen,html body #app button,
+  html body #app :is(input,textarea,select,table,label,h1,h2,h3,h4,p,small,span){
+    font-family:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;
+    font-synthesis:none;
+  }
+  html body #app :is(h1,h2,h3,.panel-head h2),html body #loginScreen :is(h1,h2){
+    font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif!important;
+    letter-spacing:-.018em!important;
+  }
+  /* SVG nav icons; existing button actions and destinations stay attached. */
+  html body #app aside.sidebar #nav button[data-page]{
+    display:flex!important;align-items:center!important;gap:11px!important;
+    transition:background-color .18s ease,border-color .18s ease,transform .18s ease!important;
+  }
+  html body #app aside.sidebar #nav button[data-page] .adc-nav-icon{
+    display:inline-flex!important;position:relative!important;flex:0 0 19px!important;
+    width:19px!important;height:19px!important;align-items:center!important;justify-content:center!important;
+    padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;opacity:.86!important;
+    color:inherit!important;-webkit-text-fill-color:currentColor!important;line-height:1!important;
+    transition:transform .24s cubic-bezier(.2,.9,.2,1),opacity .2s ease!important;
+  }
+  html body #app aside.sidebar #nav button[data-page] .adc-nav-icon svg{
+    width:18px!important;height:18px!important;display:block!important;fill:none!important;
+    stroke:currentColor!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+    background:transparent!important;
+  }
+  html body #app aside.sidebar #nav button[data-page]:hover .adc-nav-icon{
+    transform:translateX(3px) translateY(-1px) scale(1.09)!important;opacity:1!important;
+  }
+  html body #app aside.sidebar #nav button[data-page].active .adc-nav-icon{opacity:1!important}
+  html body #app aside.sidebar #nav button[data-page]:focus-visible{
+    outline:2px solid #8bbdff!important;outline-offset:2px!important;
+  }
+  /* Compact global modality chips, retaining actual button identities/listeners. */
+  html body #app .medilab-filter-wrap{
+    min-height:30px!important;padding:2px 5px!important;border-radius:10px!important;
+    display:inline-flex!important;align-items:center!important;gap:4px!important;
+    box-shadow:none!important;
+  }
+  html body #app .medilab-filter-label{font-size:9px!important;letter-spacing:.045em!important}
+  html body #app .medilab-scan-buttons{gap:3px!important;align-items:center!important;flex-wrap:wrap!important}
+  html body #app .medilab-scan-buttons button,
+  html body #app #mlxScanSelect-reception>button{
+    min-height:26px!important;height:26px!important;padding:3px 9px!important;
+    border-radius:8px!important;font-size:11px!important;line-height:1!important;
+    font-weight:650!important;transition:transform .15s ease,background-color .15s ease!important;
+  }
+  html body #app .medilab-scan-buttons button:hover,
+  html body #app #mlxScanSelect-reception>button:hover{transform:translateY(-1px)!important}
+  /* Reception: reduce wasted space, never cut off payment or patient controls. */
+  html body #app #reception .panel{padding:13px 16px!important}
+  html body #app #reception .panel-head{margin-bottom:7px!important}
+  html body #app #reception #patientForm>.ml85-lookup{
+    max-width:620px!important;width:100%!important;min-height:0!important;
+    padding:6px 9px!important;margin:0 0 7px!important;
+    display:flex!important;align-items:center!important;gap:8px!important;border-radius:11px!important;
+  }
+  html body #app #reception #patientForm>.ml85-lookup .field{
+    min-width:0!important;margin:0!important;
+  }
+  html body #app #reception #patientForm>.ml85-lookup label{
+    display:block!important;margin:0 0 4px!important;font-size:10px!important;
+  }
+  html body #app #reception #patientForm>.ml85-lookup input{height:34px!important;min-height:34px!important}
+  html body #app #reception #patientForm>.ml85-lookup button{
+    flex:0 0 auto!important;min-height:34px!important;padding:7px 10px!important;font-size:11px!important;
+  }
+  html body #app #reception #patientForm>.row{gap:9px!important;margin-top:7px!important}
+  html body #app #reception #patientForm>.row .field label{
+    font-size:11px!important;margin-bottom:4px!important;
+  }
+  html body #app #reception #patientForm>.row :is(input,select){
+    min-height:35px!important;height:35px!important;padding:7px 10px!important;
+  }
+  html body #app #reception #patientForm>.panel-head.mlx10413-filters-heading{
+    margin-top:12px!important;margin-bottom:6px!important;padding-bottom:6px!important;gap:6px 10px!important;
+  }
+  html body #app #reception #patientForm #testSearch{
+    min-height:34px!important;height:34px!important;margin:3px 0 7px!important;
+  }
+  html body #app #reception #testResults .result,
+  html body #app #reception #testResults .test-row{
+    min-height:39px!important;padding-top:6px!important;padding-bottom:6px!important;
+  }
+  html body #app #reception #patientForm>#selectedTests{margin-top:0!important}
+  /* Patients header: filters on left, compact search at right. */
+  html body #app #patients>.panel>.panel-head{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    align-items:center!important;gap:8px 12px!important;
+  }
+  html body #app #patients>.panel>.panel-head>h2{
+    grid-column:1/-1!important;margin:0!important;
+  }
+  html body #app #patients>.panel>.panel-head>.medilab-filter-position{
+    grid-column:1!important;min-width:0!important;
+  }
+  html body #app #patients>.panel>.panel-head>.adc-patient-search{
+    grid-column:2!important;width:clamp(185px,22vw,280px)!important;
+    max-width:100%!important;min-width:0!important;height:32px!important;margin:0!important;
+  }
+  html body #app #patients>.panel>.panel-head>.adc-patient-search input{
+    min-width:0!important;width:100%!important;height:31px!important;min-height:31px!important;
+  }
+  html body #app #patients .mlx1050-contacts-slot button,
+  html body #app #patients #ml10ContactExport{
+    min-height:29px!important;padding:5px 9px!important;font-size:11px!important;border-radius:9px!important;
+  }
+  html body #app #patients>.panel>.row{margin-top:8px!important;gap:9px!important}
+  /* Settings: one consistent surface, only the content region scrolls. */
+  html body #app #settings .adc-settings-shell,
+  html body #app #settings .px-content,
+  html body #app #settings #adcSettingsViews,
+  html body #app #settings .adc-setting-view,
+  html body #app #settings .mlx-pref-design,
+  html body #app #settings .adc-settings-group{
+    background:var(--px-surface,var(--panel))!important;background-image:none!important;
+    box-shadow:none!important;filter:none!important;
+  }
+  html body #app #settings .adc-settings-shell{padding:12px 16px!important}
+  html body #app #settings .adc-settings-lead{margin-bottom:6px!important;padding:12px 0!important}
+  html body #app #settings .px-tabs{
+    padding:9px 0 11px!important;gap:6px!important;
+    border-bottom:1px solid var(--px-line,var(--line))!important;
+  }
+  html body #app #settings .px-tabs button[data-px-key],
+  html body #app #settings .px-more button{
+    min-height:32px!important;padding:6px 11px!important;border-radius:9px!important;
+    font-size:11px!important;
+  }
+  html body #app #settings .px-content{
+    padding:13px 0!important;scroll-behavior:smooth!important;
+  }
+  html body #app #settings .adc-setting-view .adc-settings-group{
+    border-color:var(--px-line,var(--line))!important;border-radius:10px!important;
+  }
+  html body #app #settings :is(.px-card,.mlx-pref-row,.mlx-settings-group,.mlx-pref-box){
+    background:transparent!important;box-shadow:none!important;
+  }
+  html body #app #settings #px47-welcome{display:none!important}
+  html body #app #settings.px47-welcome-active #adcSettingsViews{display:block!important}
+  html body #app #settings.px47-welcome-active .px-content{visibility:visible!important}
+  /* Gemini panel: remove "empty overlay" look without hiding real key controls. */
+  html body #app #settings [data-setting-view="mlxaicustom"]{padding:0!important;min-height:0!important}
+  html body #app #settings [data-setting-view="mlxaicustom"] .adc-settings-group{
+    max-width:850px!important;margin:12px 0!important;padding:15px!important;
+  }
+  /* Admin: undo left-offset rail layout, center original panels, retain native categories. */
+  html body #app #admin.mlx-admin-selected{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    padding:12px 18px 20px!important;min-width:0!important;width:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+  }
+  html body #app #admin.mlx-admin-selected>.mlx-admin-title,
+  html body #app #admin.mlx-admin-selected>#px-admin-tabs,
+  html body #app #admin.mlx-admin-selected>.adc-admin-onecol,
+  html body #app #admin.mlx-admin-selected>.panel,
+  html body #app #admin.mlx-admin-selected>#px47-hr-container{
+    width:min(100%,1200px)!important;max-width:1200px!important;
+    margin-left:auto!important;margin-right:auto!important;
+  }
+  html body #app #admin.mlx-admin-selected>.mlx-admin-title{
+    min-height:62px!important;margin-bottom:10px!important;padding:12px 16px!important;
+  }
+  html body #app #admin.mlx-admin-selected>#px-admin-tabs{
+    position:static!important;display:flex!important;justify-content:center!important;flex-wrap:wrap!important;
+    gap:6px!important;margin-bottom:11px!important;padding:9px!important;
+  }
+  html body #app #admin.mlx-admin-selected>#px-admin-tabs button{
+    border-radius:9px!important;min-height:31px!important;padding:6px 10px!important;font-size:11px!important;
+  }
+  html body #app #admin.mlx-admin-selected>#ml10AdminNav{
+    position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;
+    overflow:hidden!important;opacity:0!important;pointer-events:none!important;
+  }
+  html body #app #admin.mlx-admin-selected>.adc-admin-onecol,
+  html body #app #admin.mlx-admin-selected>.panel{
+    flex:0 0 auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;padding:0!important;margin-bottom:10px!important;
+  }
+  html body #app #admin.mlx-admin-selected>.adc-admin-onecol>.panel,
+  html body #app #admin.mlx-admin-selected>.panel{
+    border-radius:12px!important;box-shadow:none!important;
+  }
+  html body #app #admin #userForm .field{min-width:0!important}
+  html body #app #admin #userForm :is(input,select){height:36px!important;min-height:36px!important}
+  html body #app #admin #adcPermissionPicker{margin-top:12px!important;padding:10px!important;border-radius:10px!important}
+  html body #app #admin #adcPermissionOptions{gap:6px!important}
+  html body #app #admin #adcPermissionOptions label{
+    min-height:36px!important;padding:6px 8px!important;border-radius:8px!important;
+    font-size:11px!important;
+  }
+  /* Update notification & progress modal visual refresh, native transport unchanged. */
+  html body #adc85UpdateOverlay .adc85-modal{
+    width:min(440px,calc(100vw - 28px))!important;border:1px solid var(--px-line,#d5e0ef)!important;
+    border-radius:15px!important;box-shadow:0 24px 72px #06142b50!important;
+    background:var(--px-surface,#fff)!important;overflow:hidden!important;
+  }
+  html body #adc85UpdateOverlay .adc85-modal-head{
+    padding:18px 20px!important;background:#193251!important;background-image:none!important;
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body #adc85UpdateOverlay .adc85-modal-head :is(h2,small){
+    color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body #adc85UpdateOverlay .adc85-modal-content{
+    background:var(--px-surface,#fff)!important;color:var(--px-ink,#1b2d45)!important;
+    padding:17px 20px!important;
+  }
+  html body #adc85UpdateOverlay .adc85-modal-actions{
+    display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:14px!important;
+  }
+  html body #adc85UpdateOverlay .adc85-modal-actions button{
+    min-height:36px!important;border-radius:9px!important;padding:8px 13px!important;
+  }
+  html body #adc85UpdateOverlay #ml10UpdateProgress{
+    padding:13px 20px 8px!important;background:var(--px-surface,#fff)!important;
+  }
+  html body #adc85UpdateOverlay #ml10UpdateIndicator{
+    border-radius:999px!important;transition:width .22s ease!important;
+  }
+  html body #adc85UpdateOverlay #ml10UpdateProgressText{
+    font-size:12px!important;line-height:1.5!important;
+    color:var(--px-muted,#5e728c)!important;-webkit-text-fill-color:var(--px-muted,#5e728c)!important;
+  }
+}
+@media screen and (max-width:760px){
+  html body #app #patients>.panel>.panel-head{grid-template-columns:minmax(0,1fr)!important}
+  html body #app #patients>.panel>.panel-head :is(.medilab-filter-position,.adc-patient-search){
+    grid-column:1!important;width:100%!important;
+  }
+  html body #app #reception #patientForm>.ml85-lookup{max-width:100%!important}
+  html body #app #admin.mlx-admin-selected{padding:8px!important}
+  html body #app #admin.mlx-admin-selected>.mlx-admin-title{margin-left:auto!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #app aside.sidebar #nav button[data-page],
+  html body #app aside.sidebar #nav .adc-nav-icon,
+  html body #app .medilab-scan-buttons button,
+  html body #adc85UpdateOverlay #ml10UpdateIndicator{transition:none!important;animation:none!important}
+}
