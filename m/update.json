@@ -1,15 +1,19 @@
 {
   "schema": 1,
-  "version": "10.4.13",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.13/MediLabX.html",
-  "sha256": "94f314328d2615717ee8043770d65f2c90ae8194bac697342908e76d0cbe81af",
+  "version": "10.4.14",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.14/MediLabX.html",
+  "sha256": "bf864066b029d6ab25bd4a31ed7c7c4d16a69fdf0cb1cadc7ce8fccfb600f60e",
   "notes": [
-    "MediLab X 10.4.13: Reception modality filters moved beside Add tests / services heading instead of underneath Selected tests.",
-    "Smaller Soft Capsule All/CT/X-Ray/Ultrasound/Other filters; existing buttons moved, not duplicated, so old selection listeners and active filter remain available.",
-    "Responsive spacing: 28px high filter chips, same-row alignment when room allows; compact wrap on smaller windows.",
-    "Light and Dark mode button contrast and focus states improved; test search, Add, Show all tests, selected services and patient billing logic unchanged.",
-    "Current HTML UI release display updated to 10.4.13 in the existing version-synchronization script; Windows executable version remains separately managed.",
-    "Existing patient and doctor records, test catalogue, original desktop update engine, receipts and print styles preserved.",
-    "Chrome UI tests run against the production-sourced HTML and a synthetic filter fixture. Native Windows/physical printing and clinical end-to-end checks still require workstation testing. Back up data first."
+    "MediLab X 10.4.14: animated line-style SVG sidebar icons with accessible hover and reduced-motion support.",
+    "Reception registration spacing compressed; returning-patient search and test filters stay attached to the original working controls.",
+    "Patients and Receipts: smaller category chips, compact Export Contacts and original patient search moved to the right of the header.",
+    "Settings opens the selected section directly: the delayed legacy welcome view no longer covers the active settings pane.",
+    "Settings and Appearance use a more uniform surface with fewer nested background boxes in both themes.",
+    "AI Personalization removes duplicate Gemini setup messages and retains the original API-key settings and privacy guidance.",
+    "Admin and Users workspace recentred, reducing horizontal offsets and compacting permission controls.",
+    "Update Available and Updating progress dialogs restyled; native confirmation, SHA-256 check, recovery and retry behavior unchanged.",
+    "Global typography prefers locally installed licensed SF Pro, with Segoe UI and Inter as system fallbacks; no font files are redistributed.",
+    "UI-only update layered over verified 10.4.13; data records, accounts, reporting, receipts, saved rates and original event listeners preserved.",
+    "Automated Chromium UI smoke tests are synthetic and cannot replace Windows acceptance testing. Back up records before installing."
   ]
 }
