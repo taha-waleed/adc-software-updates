@@ -77,9 +77,9 @@
   }
  }
  let repairing=false;
- function settingsReady(){
+ function settingsReady(force=false){
   if(repairing)return;
-  const root=$('settings');if(!root||!root.classList.contains('active'))return;
+  const root=$('settings');if(!root||(!force&&!root.classList.contains('active')))return;
   const tabs=[...root.querySelectorAll('.px-tabs button[data-px-key],.px-more-menu button[data-px-key]')];
   const views=[...root.querySelectorAll('#adcSettingsViews .adc-setting-view')];
   if(!tabs.length||!views.length)return;
@@ -99,7 +99,7 @@
  }
  function onSettingsClick(event){
   const tab=event.target.closest('#settings .px-tabs button[data-px-key],#settings .px-more-menu button[data-px-key]');
-  if(tab){lastSettingsKey=tab.dataset.pxKey;setTimeout(settingsReady,0);setTimeout(settingsReady,115);setTimeout(settingsReady,165);setTimeout(settingsReady,310);return}
+  if(tab){lastSettingsKey=tab.dataset.pxKey;for(const ms of [0,115,165,310])setTimeout(()=>settingsReady(true),ms);return}
   if(event.target.closest('#nav button[data-page="settings"]')){
    lastSettingsKey='';
    // Earlier 10.4.7 welcome timers run at 170/280ms. Override only the visual selection.
