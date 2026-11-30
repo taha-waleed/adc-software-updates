@@ -13,7 +13,7 @@ html body.mlx10414:is(.adc-dark-mode,[data-mlx101-mode="dark"],[data-mlx-theme="
 }
 /* Native Apple font when installed; Windows falls back cleanly without bundling Apple files. */
 html body.mlx10414,html body.mlx10414 #app,
-html body.mlx10414 :is(button,input,textarea,select,option,label,legend,h1,h2,h3,h4,h5,p,small,span,table,th,td),
+html body.mlx10414 :is(form,div,button,input,textarea,select,option,label,legend,h1,h2,h3,h4,h5,p,small,span,table,th,td),
 html body.mlx10414 :is(#loginScreen,#adcWelcome,#startupSplash,#adc85UpdateOverlay) *{
   font-family:var(--mlx14-font)!important;font-synthesis:none;
 }
