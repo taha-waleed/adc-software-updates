@@ -28,7 +28,7 @@
  }
  function movePatientSearch(){
   const page=$('#patients');if(!page)return;
-  const header=$(':scope > .panel > .panel-head',page);
+  const header=$('.medilab-filter-position',page)?.closest('.panel-head')||$('.panel-head',page);
   const field=$('label.adc-patient-search',page);
   if(header&&field&&!header.contains(field)){
     header.appendChild(field); // move original element; retains search listeners
