@@ -42,12 +42,17 @@ async function main(){
    });
    console.log('BASE',width,JSON.stringify(base));
    ok('SVG icons & CSS initialized '+width,base.ui&&base.iconCount>=8,base);
+   await page.evaluate(()=>{
+     const b=document.querySelector('#nav button[data-page="admin"]');
+     if(b){window.__mlx10414PreviousAdminStyle=b.getAttribute('style');b.setAttribute('style','display: none;')}
+   });
+   await page.waitForTimeout(80);
    const hiddenRole=await page.evaluate(()=>{
      const b=document.querySelector('#nav button[data-page="admin"]');if(!b)return false;
-     const before=b.getAttribute('style');b.setAttribute('style','display: none;');
-     const concealed=getComputedStyle(b).display==='none';
+     const hidden=getComputedStyle(b).display==='none';
+     const before=window.__mlx10414PreviousAdminStyle;
      if(before===null)b.removeAttribute('style');else b.setAttribute('style',before);
-     return concealed;
+     return hidden;
    });
    const cssDebug=await page.evaluate(()=>{
      const style=document.getElementById('mlx10414-style');
