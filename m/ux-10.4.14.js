@@ -27,6 +27,19 @@
    span.innerHTML='<svg viewBox="0 0 24 24" role="presentation" aria-hidden="true">'+markup+'</svg>';
   }
  }
+ function protectNavPermissions(){
+  const nav=$('nav');if(!nav)return;
+  function apply(){
+   nav.querySelectorAll('button[data-page]').forEach(b=>{
+    if((b.hidden||b.style.display==='none')&&b.style.getPropertyPriority('display')!=='important'){
+      b.style.setProperty('display','none','important');
+    }
+   });
+  }
+  apply();
+  const watcher=new MutationObserver(apply);
+  watcher.observe(nav,{subtree:true,attributes:true,attributeFilter:['hidden','style']});
+ }
  function patientControls(){
   const root=$('patients');if(!root)return;
   const head=root.querySelector('.panel-head');
@@ -95,7 +108,7 @@
  }
  function boot(){
   document.body.classList.add('mlx10414');
-  icons();patientControls();aiGroup('mlxaicustom');
+  icons();protectNavPermissions();patientControls();aiGroup('mlxaicustom');
   document.addEventListener('click',onSettingsClick,true);
   const settings=$('settings');
   if(settings){
