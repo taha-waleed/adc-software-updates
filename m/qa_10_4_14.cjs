@@ -98,7 +98,7 @@ async function main(){
       const tab=root.querySelector('[data-px-key="mlxaicustom"]')||root.querySelector('[data-px-key="gemini"]');
       tab?.click();return !!tab;
     });
-    await page.waitForTimeout(190);
+    await page.waitForTimeout(380);
     const aiState=await page.evaluate(()=>{
       const root=document.getElementById('settings');
       const group=document.getElementById('adc85GeminiKey')?.closest('.adc-settings-group');
