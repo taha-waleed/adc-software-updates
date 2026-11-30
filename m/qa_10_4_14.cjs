@@ -5,7 +5,8 @@
 const fs=require('node:fs');
 const {chromium}=require('playwright');
 const source=fs.readFileSync(process.argv[2]||'/tmp/MediLabX-10.4.14-QA.html','utf8');
-function ok(message,valid,info){if(!valid)throw new Error('FAIL '+message+' '+JSON.stringify(info));console.log('PASS '+message)}
+const failures=[];
+function ok(message,valid,info){if(!valid){failures.push(message);console.error('FAIL '+message+' '+JSON.stringify(info));return}console.log('PASS '+message)}
 async function main(){
  ok('Version source and safe patch present',source.includes("const VERSION='10.4.14';")&&source.includes('id="mlx10414-script"'));
  const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
@@ -127,6 +128,7 @@ async function main(){
    ok('No 10.4.14 runtime exception '+width,errors.filter(e=>/mlx10414|patientControls|settingsReady|aiGroup/.test(e)).length===0,errors);
    await page.close();
   }
+  if(failures.length)throw new Error('Regression failures: '+failures.join('; '));
   console.log('MediLab X 10.4.14 browser UI checks passed');
  }finally{await browser.close()}
 }
