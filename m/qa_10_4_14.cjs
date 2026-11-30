@@ -40,7 +40,7 @@ async function run(){
                 'adc85RestoreUpdate','adc85UpdateOverlay','adc85GeminiKey'].every(id=>!!document.getElementById(id)),
        version:$('#adc85UpdateHeading')?.textContent||'',
        iconsSvg:!!svg,iconsDisplay:nav?getComputedStyle(nav).display:null,
-       patientsSearchOriginal:!!search&&searchLabel?.parentElement===patients,
+       patientsSearchOriginal:!!search&&!!patients&&patients.contains(searchLabel),
        patientsSearch:info(searchLabel),
        filterHeight:info(filtered)?.height||0,
        lookup:info(lookup),panel:info(panel),
@@ -53,10 +53,20 @@ async function run(){
    assert('Retain original clinical and update controls '+width,results.exists,results);
    assert('Injected CSS and JS, version updated '+width,results.css&&results.script&&results.version.includes('10.4.14'),results);
    assert('SVG icons visible in sidebar '+width,results.iconsSvg&&results.iconsDisplay!=='none',results);
-   assert('Original patient search moved into header '+width,results.patientsSearchOriginal,results);
+   assert('Original patient search remains inside header '+width,results.patientsSearchOriginal,results);
+   assert('Patient search is compact '+width,results.patientsSearch&&results.patientsSearch.width<=289,results.patientsSearch);
    assert('Patients category chips compact '+width,results.filterHeight<=32,results);
    assert('Reception returning search stays within panel '+width,results.lookup&&results.panel&&results.lookup.width<=results.panel.width+3,results);
    assert('SF Pro preferred while keeping fallback '+width,results.font.includes('SF Pro'),results.font);
+   await page.evaluate(()=>{
+     document.querySelectorAll('#app .page').forEach(p=>p.classList.toggle('active',p.id==='reception'));
+   });
+   const reception=await page.evaluate(()=>{
+     const panel=document.querySelector('#reception .panel')?.getBoundingClientRect();
+     const lookup=document.querySelector('#reception #patientForm>.ml85-lookup')?.getBoundingClientRect();
+     return {panelWidth:panel?.width||0,lookupWidth:lookup?.width||0};
+   });
+   assert('Reception returning search is visibly compact '+width,reception.panelWidth>0&&reception.lookupWidth>0&&reception.lookupWidth<=reception.panelWidth+3,reception);
    await page.evaluate(()=>{
      document.querySelectorAll('#app .page').forEach(p=>p.classList.toggle('active',p.id==='settings'));
      const root=document.getElementById('settings');
