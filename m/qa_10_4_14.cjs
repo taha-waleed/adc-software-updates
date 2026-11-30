@@ -36,7 +36,7 @@ async function main(){
       update:!!$('adc85UpdateNow'),restore:!!$('adc85RestoreUpdate'),
       saveGemini:!!$('adc85GeminiSave'),removeGemini:!!$('adc85GeminiRemove'),key:!!$('adc85GeminiKey'),
       accounts:!!$('userForm'),access:!!$('adcPermissionOptions'),
-      font:getComputedStyle($('patientForm')).fontFamily
+      font:getComputedStyle($('pName')).fontFamily
     }
    });
    console.log('BASE',width,JSON.stringify(base));
