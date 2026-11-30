@@ -43,7 +43,7 @@ def build():
     js=(ROOT/'m/ux-10.4.14.js').read_text(encoding='utf-8')
     if not css.startswith('/* MediLab X 10.4.14') or css.count('{')!=css.count('}'):
         raise RuntimeError('CSS patch missing or structurally invalid')
-    for p in ['function icons()', 'function settingsReady()', 'function patientControls()', 'function aiGroup(key)']:
+    for p in ['function icons()', 'function settingsReady(force=false)', 'function patientControls()', 'function aiGroup(key)']:
         if p not in js:raise RuntimeError('Incomplete UI patch: '+p)
     for p in ['fetch(', 'XMLHttpRequest(', 'saveDB(', 'localStorage.', 'indexedDB.',
               'installOnline(', 'window.adcDesktop.', 'document.write(', 'eval(']:
