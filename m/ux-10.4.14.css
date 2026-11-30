@@ -24,6 +24,8 @@ html body.mlx10414 #nav button[data-page]{
   align-items:center!important;gap:12px!important;
   min-height:40px!important;transition:background .2s ease,transform .2s ease,border-color .2s ease!important;
 }
+html body.mlx10414 #nav button[data-page][hidden],
+html body.mlx10414 #nav button[data-page][style*="display: none"]{display:none!important}
 html body.mlx10414 #nav button[data-page]:not([hidden]):hover{transform:translateX(3px)!important}
 html body.mlx10414 #nav button[data-page] .adc-nav-icon{
   display:inline-flex!important;flex:0 0 21px!important;align-items:center;justify-content:center;
