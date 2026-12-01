@@ -90,6 +90,7 @@ async function main(){
    check('Stable 10.4.15 UI version '+width,initial.versionHeading.includes('10.4.15'),initial);
    let st=await switchPage(page,'reception');
    console.log('VIEW',width,'reception',JSON.stringify(st));
+   check('Active menu label stays regular '+width,+st.labelWeight<=500,st.labelWeight);
    check('Reception is only visible page '+width,st.active.length===1&&st.active[0]==='reception'
      &&st.visible.length===1&&st.visible[0]==='reception',st);
    check('Clinical search, billing & tests accessible '+width,await page.evaluate(()=>{
@@ -120,14 +121,24 @@ async function main(){
    check('History shows current + exactly four published previous versions '+width,st.historyItems===5,st);
    const ver=await page.locator('#mlx15VersionHistory .mlx15-timeline strong').allTextContents();
    check('History uses true release numbers '+width,JSON.stringify(ver)===JSON.stringify(['v10.4.15','v10.4.14','v10.4.13','v10.4.12','v10.4.11']),ver);
-   await page.locator('#mlx15RestoreButton').click();
+   await page.evaluate(()=>{
+     const tab=document.querySelector('#settings .px-tabs button[data-px-key="updates"]')
+       ||document.querySelector('#settings .px-more-menu button[data-px-key="updates"]');
+     tab?.click(); // Software Updates tab must be active before testing its controls
+   });
+   await page.waitForTimeout(410);
+   await page.locator('#mlx15RestoreButton').click({timeout:4000});
    const restoreText=await page.locator('#mlx15RestoreStatus').textContent();
    check('Browser preview does not fake rollback '+width,restoreText.includes('Windows desktop'),restoreText);
    const tabs=page.locator('#settings .px-tabs button[data-px-key]');
    const keys=await tabs.evaluateAll(nodes=>nodes.map(n=>n.dataset.pxKey));
    const aiKey=keys.includes('mlxaicustom')?'mlxaicustom':keys.includes('gemini')?'gemini':null;
    check('AI personalization tab exists '+width,!!aiKey,keys);
-   await page.locator('#settings .px-tabs button[data-px-key="'+aiKey+'"]').click();
+   await page.evaluate(key=>{
+     const tab=document.querySelector('#settings .px-tabs button[data-px-key="'+key+'"]')
+       ||document.querySelector('#settings .px-more-menu button[data-px-key="'+key+'"]');
+     tab?.click();
+   },aiKey);
    await page.waitForTimeout(650);
    const ai=await page.evaluate(()=>{
      const key=document.getElementById('adc85GeminiKey');
