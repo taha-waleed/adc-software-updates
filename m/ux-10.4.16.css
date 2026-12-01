@@ -19,7 +19,9 @@
   }
   /* Do not re-enable the unwanted duplicate Rate List rail button. */
   html body #app aside.sidebar #nav button[data-page="ratelist"],
-  html body.mlx1047 #app #nav button[data-page="ratelist"] {
+  html body.mlx1047 #app #nav button[data-page="ratelist"],
+  html body #app aside.sidebar #nav button[data-page="rate-list"],
+  html body #app aside.sidebar #nav button[data-page="radiology-rates"] {
     display:none!important;visibility:hidden!important;
   }
   html body #app aside.sidebar #nav button[data-page] .adc-nav-label,
