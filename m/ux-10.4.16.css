@@ -256,3 +256,92 @@
     transition:none!important;animation:none!important;
   }
 }
+
+
+/* Cascade layer: important rules in a layer beat the old unlayered
+   important declarations without changing print or clinical templates. */
+@layer mlx16FixedWorkspace {
+ @media screen {
+  body, body *:not(svg,svg *) {
+   font-family:"Samsung Sans","SamsungOne","Segoe UI Variable Text","Segoe UI",Arial,sans-serif!important;
+  }
+  body #app #nav button[data-page="ratelist"] {display:none!important;visibility:hidden!important;}
+  body #app #nav button[data-page] .adc-nav-label {font-weight:400!important;font-size:15px!important;}
+  body #app #settings,body #app #settings :is(.adc-settings-shell,.adc-setting-view,#adcSettingsViews,.px-content) {
+   animation:none!important;transition:none!important;transform:none!important;
+  }
+  body #app #settings .adc-setting-view[hidden],body #app .page:not(.active){display:none!important;}
+  body #app #settings .px-tabs {overflow:visible!important;flex-wrap:wrap!important;}
+  body #app #settings.active .adc-settings-lead{min-height:0!important;padding:5px 0 9px!important;}
+  body #app #settings.active .px-tabs{padding:8px 0!important;gap:5px!important;}
+  body #app #settings.active:has([data-setting-view="updates"]:not([hidden])) .px-content {
+   flex:1 1 0!important;height:auto!important;min-height:0!important;overflow:hidden!important;padding:8px 0 0!important;
+  }
+  body #app #settings.active:has([data-setting-view="updates"]:not([hidden])) #adcSettingsViews {
+   display:block!important;box-sizing:border-box!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;padding:0!important;margin:0!important;
+  }
+  body #app #settings [data-setting-view="updates"]:not([hidden]) {
+   display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;padding:0!important;margin:0!important;
+  }
+  body #app #settings [data-setting-view="updates"] > :not(.mlx16-updates-grid){display:none!important;}
+  body #app #settings [data-setting-view="updates"] .mlx16-updates-grid{
+   display:grid!important;grid-template-columns:minmax(0,1fr) minmax(235px,30%)!important;gap:12px!important;
+   align-items:start!important;align-content:start!important;flex:1 1 0!important;min-height:0!important;height:100%!important;padding:0!important;overflow:hidden!important;
+  }
+  body #app #settings .mlx16-updates-main{height:auto!important;min-height:0!important;overflow:visible!important;}
+  body #app #settings .mlx16-updates-main #adc85UpdateCentre{
+   box-sizing:border-box!important;display:flex!important;flex-direction:column!important;gap:7px!important;height:auto!important;min-height:0!important;max-height:none!important;
+   margin:0!important;padding:12px!important;overflow:visible!important;
+  }
+  body #app #settings #adc85UpdateCentre .mlx1050-updates-header{
+   background:#1d385e!important;grid-template-columns:minmax(0,1fr) auto!important;padding:11px 12px!important;margin:0!important;min-height:0!important;gap:8px!important;border-radius:9px!important;
+  }
+  body #app #settings #adc85UpdateCentre .mlx1050-updates-header h3{font-size:15px!important;line-height:1.3!important;margin:0!important;}
+  body #app #settings #adc85UpdateCentre .mlx1050-updates-header p{font-size:11px!important;line-height:1.3!important;margin:3px 0 0!important;}
+  body #app #settings #adc85UpdateCentre .mlx1050-updates-header button{min-height:32px!important;padding:6px 9px!important;font-size:11px!important;}
+  body #app #settings #adc85UpdateCentre .mlx1050-updates-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:0!important;}
+  body #app #settings #adc85UpdateCentre .mlx1050-stat{padding:7px 8px!important;min-height:0!important;}
+  body #app #settings #adc85UpdateCentre .mlx1050-stat strong{margin-top:2px!important;font-size:14px!important;line-height:1.25!important;}
+  body #app #settings #adc85UpdateCentre .adc85-update-status{padding:8px 10px!important;margin:0!important;min-height:0!important;}
+  body #app #settings #adc85UpdateCentre :is(.mlx1050-update-detail,.mlx-release-intro,.adc854-current-notes,#adc854DeactivateUpdate,#adc85NotesToggle,#adc85ReleaseNotes){display:none!important;}
+  body #app #settings #adc85UpdateCentre > p.muted{display:none!important;}
+  body #app #settings #adc85UpdateCentre #adc85UpdateOffer[hidden]{display:none!important;}
+  body #app #settings #adc85UpdateCentre #adc85UpdateOffer:not([hidden]){padding:0!important;margin:0!important;min-height:0!important;}
+  body #app #settings #adc85UpdateCentre #adc85UpdateOffer .adc85-release-top{display:none!important;}
+  body #app #settings #adc85UpdateCentre #adc85UpdateOffer .adc85-update-actions{margin:0!important;padding:0!important;gap:5px!important;}
+  body #app #settings #adc85UpdateCentre.mlx10411-has-offer > .adc85-update-actions{display:none!important;}
+  body #app #settings #adc85UpdateCentre .adc85-update-actions button{min-height:32px!important;padding:6px 9px!important;font-size:11px!important;}
+  body #app #settings #mlx15VersionHistory{
+   box-sizing:border-box!important;height:auto!important;max-height:none!important;min-height:0!important;align-self:start!important;padding:12px!important;overflow:visible!important;
+  }
+  body #app #settings #mlx15VersionHistory .mlx15-history-heading{font-size:15px!important;line-height:1.3!important;margin:0 0 3px!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-history-sub{font-size:11px!important;line-height:1.3!important;margin:0 0 9px!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-timeline{flex:none!important;margin:0 0 8px 4px!important;padding:0 0 0 18px!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-timeline li{min-height:0!important;margin:0 0 8px!important;padding:0!important;line-height:1.15!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-timeline li:last-child{margin-bottom:0!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-timeline strong{font-size:12px!important;line-height:1.2!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-release-desc{font-size:10.5px!important;line-height:1.3!important;margin:2px 0 0!important;}
+  body #app #settings #mlx15VersionHistory #mlx15RestoreButton{min-height:31px!important;padding:5px 8px!important;font-size:11px!important;}
+  body #app #settings #mlx15VersionHistory #mlx15RestoreStatus{font-size:10px!important;line-height:1.3!important;margin:6px 0 0!important;}
+  /* Long release notes open as a bounded overlay, not a scrolling Updates page. */
+  body #app #settings #mlx1049WhatsNew{margin:0!important;overflow:visible!important;}
+  body #app #settings #mlx1049WhatsNew[open] .mlx1049-notes-body{
+   position:fixed!important;z-index:2147482000!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;
+   width:min(620px,75vw)!important;max-height:65vh!important;overflow:auto!important;padding:18px!important;border:1px solid var(--px-line)!important;border-radius:12px!important;
+   background:var(--px-surface)!important;color:var(--px-ink)!important;box-shadow:0 12px 70px #0005!important;
+  }
+ }
+ @media screen and (max-height:820px){
+  body #app #settings #mlx15VersionHistory{padding:9px!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-timeline li{margin-bottom:5px!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-release-desc{font-size:10px!important;line-height:1.2!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-history-sub{margin-bottom:6px!important;}
+  body #app #settings .mlx16-updates-main #adc85UpdateCentre{padding:9px!important;gap:5px!important;}
+ }
+ @media screen and (max-height:730px){
+  body #app #settings.active .adc-settings-shell{padding:8px 12px!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-timeline li{margin-bottom:3px!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-release-desc{font-size:10px!important;line-height:1.15!important;}
+  body #app #settings #mlx15VersionHistory .mlx15-history-sub{font-size:10px!important;}
+ }
+}
