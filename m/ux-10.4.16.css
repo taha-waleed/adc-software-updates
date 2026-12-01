@@ -1,0 +1,256 @@
+/* MediLab X 10.4.16 — fixed Software Updates workspace and Samsung Sans typography.
+   Screen-only: printing, receipts, clinical data and updater engine are unchanged. */
+@media screen {
+  /* Prefer a user-installed, properly licensed Samsung Sans on every UI surface.
+     Retain Segoe UI fallbacks; do not bundle a commercial font. */
+  html body, html body :is(div,section,article,aside,main,header,footer,nav,dialog,button,input,select,textarea,label,
+      h1,h2,h3,h4,h5,h6,p,small,strong,b,em,span,a,li,td,th,table,summary,option,form,fieldset,legend),
+  html body.mlx1045 #app :is(div,section,article,aside,main,header,footer,nav,button,input,select,textarea,label,
+      h1,h2,h3,h4,h5,h6,p,small,strong,b,em,span,a,li,td,th,table,summary),
+  html body.mlx1047 #app :is(h1,h2,h3,h4,h5,button,input,select,textarea,small,label,span,table,.panel,.mlx-op-shell,.mlx-op-tab),
+  html body #adc85UpdateOverlay :is(div,h2,h3,small,p,button,span),
+  html body #loginScreen :is(div,h1,h2,h3,input,button,span,small),
+  html body #app aside.sidebar #nav button[data-page] .adc-nav-label {
+    font-family:"Samsung Sans","SamsungOne","Segoe UI Variable Text","Segoe UI",Inter,Arial,sans-serif!important;
+    font-synthesis:none!important;
+  }
+  html body #app :is(h1,h2,h3,h4), html body #loginScreen :is(h1,h2,h3) {
+    font-family:"Samsung Sans","SamsungOne","Segoe UI Variable Display","Segoe UI",Inter,Arial,sans-serif!important;
+  }
+  /* Do not re-enable the unwanted duplicate Rate List rail button. */
+  html body #app aside.sidebar #nav button[data-page="ratelist"],
+  html body.mlx1047 #app #nav button[data-page="ratelist"] {
+    display:none!important;visibility:hidden!important;
+  }
+  html body #app aside.sidebar #nav button[data-page] .adc-nav-label,
+  html body.mlx1047 #app aside.sidebar #nav button[data-page] .adc-nav-label {
+    font-size:15px!important;font-weight:400!important;letter-spacing:0!important;
+  }
+  html body #app aside.sidebar #nav button[data-page].active .adc-nav-label{
+    font-weight:500!important;
+  }
+  /* Smooth transitions on controls only; never animate entire Settings pages. */
+  html body #app :is(button,input,select,textarea) {
+    transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease!important;
+  }
+  html body #app aside.sidebar #nav button[data-page] .adc-nav-icon{
+    transition:transform .19s cubic-bezier(.2,.8,.2,1),opacity .19s ease!important;
+  }
+  html body #app #settings :is(.adc-setting-view,#adcSettingsViews,.px-content,.adc-settings-shell,#px47-welcome){
+    animation:none!important;transition:none!important;transform:none!important;
+  }
+  html body #app #settings #px47-welcome{display:none!important;}
+  html body #app #settings .adc-setting-view[hidden]{display:none!important;}
+  html body #app .page:not(.active){display:none!important;visibility:hidden!important;}
+  html body #app #settings.active{overflow:hidden!important;}
+  /* Only the Settings content pane scrolls on other tabs. Software Updates locks it. */
+  html body #app #settings.active:has(.adc-setting-view[data-setting-view="updates"]:not([hidden])) .px-content,
+  html body.mlx1045 #app #settings.active:has(.adc-setting-view[data-setting-view="updates"]:not([hidden])) .px-content{
+    height:100%!important;max-height:100%!important;min-height:0!important;
+    padding:7px 0 9px!important;
+    overflow:hidden!important;overflow-x:hidden!important;overflow-y:hidden!important;
+    scrollbar-width:none!important;overscroll-behavior:none!important;
+  }
+  html body #app #settings.active:has(.adc-setting-view[data-setting-view="updates"]:not([hidden])) .px-content::-webkit-scrollbar {
+    display:none!important;
+  }
+  html body #app #settings.active:has(.adc-setting-view[data-setting-view="updates"]:not([hidden])) #adcSettingsViews,
+  html body #app #settings.active:has(.adc-setting-view[data-setting-view="updates"]:not([hidden])) #adcSettingsViews:not([hidden]){
+    display:block!important;height:100%!important;max-height:100%!important;
+    min-height:0!important;overflow:hidden!important;
+  }
+  html body #app #settings.active [data-setting-view="updates"]:not([hidden]){
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+    padding:0!important;margin:0!important;overflow:hidden!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  html body #app #settings [data-setting-view="updates"] > :is(h2,.adc-settings-back,#medilabLocalReleaseNotes,.adc-admin-update){
+    display:none!important;
+  }
+  /* Two-column desktop composition: main updater left, timeline right. */
+  html body #app #settings [data-setting-view="updates"] > .mlx16-updates-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(270px,320px)!important;
+    gap:14px!important;
+    flex:1 1 0!important;height:100%!important;min-height:0!important;max-height:100%!important;
+    align-items:stretch!important;align-content:start!important;
+    padding:3px 0 7px!important;
+    overflow:hidden!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx16-updates-main{
+    min-width:0!important;min-height:0!important;height:100%!important;
+    display:flex!important;flex-direction:column!important;overflow:hidden!important;
+    padding:0!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateCentre{
+    flex:1 1 auto!important;min-height:0!important;height:100%!important;
+    width:100%!important;max-width:100%!important;
+    margin:0!important;padding:13px!important;
+    display:flex!important;flex-direction:column!important;
+    gap:8px!important;
+    border:1px solid var(--px-line,var(--line))!important;
+    border-radius:12px!important;background:var(--px-surface,var(--panel))!important;
+    overflow:hidden!important;box-shadow:none!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-header{
+    flex:0 0 auto!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;
+    min-height:0!important;padding:12px 14px!important;
+    margin:0!important;gap:12px!important;align-items:center!important;
+    border-radius:10px!important;box-shadow:none!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-header h3{
+    font-size:16px!important;line-height:1.25!important;font-weight:640!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-header p{
+    font-size:11px!important;line-height:1.3!important;margin:3px 0 0!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-header button{
+    min-height:34px!important;padding:7px 10px!important;font-size:11px!important;
+    border-radius:8px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-cards{
+    flex:0 0 auto!important;display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:7px!important;margin:0!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-cards .mlx1050-stat{
+    min-height:54px!important;padding:8px 10px!important;margin:0!important;border-radius:9px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-cards small{
+    font-size:10px!important;letter-spacing:0!important;font-weight:500!important;line-height:1.3!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-cards strong{
+    font-size:15px!important;line-height:1.5!important;font-weight:650!important;
+  }
+  /* The next two paragraphs restate the same information as the banner and
+     version timeline; condense rather than duplicate them. */
+  html body #app #settings [data-setting-view="updates"] :is(.mlx1050-update-detail,
+      #adc85UpdateCentre > p.muted,.adc854-current-notes){
+    display:none!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .adc85-update-status{
+    display:flex!important;gap:9px!important;align-items:center!important;
+    min-height:45px!important;margin:0!important;padding:9px 12px!important;
+    border-radius:9px!important;flex:0 0 auto!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .adc85-update-status strong{
+    font-size:12px!important;line-height:1.4!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .adc85-update-status p{
+    margin:2px 0 0!important;font-size:10px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateCentre > .adc85-update-actions{
+    display:flex!important;flex:0 0 auto!important;gap:7px!important;
+    margin:0!important;padding:0!important;flex-wrap:wrap!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateCentre > .adc85-update-actions button{
+    min-height:34px!important;padding:7px 10px!important;margin:0!important;
+    font-size:11px!important;border-radius:8px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx1049WhatsNew{
+    flex:0 0 auto!important;max-height:100%!important;overflow:hidden!important;
+    margin:0!important;padding:0!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx1049WhatsNew summary{
+    min-height:30px!important;padding:6px 9px!important;font-size:11px!important;
+  }
+  /* Keep the real available-update "Update Now" and native recovery controls
+     unobstructed when an offer is present. */
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateOffer:not([hidden]){
+    flex:0 0 auto!important;max-width:100%!important;min-width:0!important;
+    padding:6px!important;margin:0!important;
+    background:var(--px-surface,var(--panel))!important;
+    border-radius:9px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateOffer .adc85-release-top{
+    padding:5px 7px!important;margin:0!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateOffer .adc85-update-actions{
+    gap:7px!important;padding:5px 0!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateOffer .adc85-update-actions button{
+    min-height:33px!important;padding:7px 10px!important;
+  }
+  /* Version history is a true right-hand companion, not a block above updates. */
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;max-width:none!important;
+    min-width:0!important;max-height:100%!important;height:fit-content!important;
+    margin:0!important;padding:14px!important;
+    border:1px solid var(--px-line,var(--line))!important;border-radius:12px!important;
+    background:var(--px-surface,var(--panel))!important;
+    overflow:hidden!important;align-self:start!important;box-shadow:none!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-history-heading{
+    margin:0 0 3px!important;font-size:15px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-history-sub{
+    margin:0 0 11px!important;font-size:11px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-timeline{
+    flex:1 1 auto!important;margin:0 0 9px 4px!important;padding-left:19px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-timeline li{
+    margin:0 0 9px!important;min-height:34px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-timeline li::before{
+    left:-27px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-timeline strong{
+    font-size:12px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-release-desc{
+    font-size:10px!important;line-height:1.32!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory #mlx15RestoreButton{
+    min-height:33px!important;padding:6px 9px!important;font-size:11px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory #mlx15RestoreStatus{
+    margin-top:7px!important;line-height:1.35!important;font-size:10px!important;
+  }
+}
+/* Narrow windows: still split if physically possible. */
+@media screen and (max-width:1040px) {
+  html body #app #settings [data-setting-view="updates"] > .mlx16-updates-grid{
+    grid-template-columns:minmax(0,1fr) minmax(220px,260px)!important;gap:9px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateCentre{
+    padding:9px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory{
+    padding:10px!important;
+  }
+}
+/* Short screens: compress notes rather than unlock page scrolling. */
+@media screen and (max-height:765px) {
+  html body #app #settings.active .adc-settings-shell{padding:7px 13px!important;}
+  html body #app #settings.active .adc-settings-lead{margin:0!important;padding:4px 0!important;}
+  html body #app #settings.active .px-tabs{padding:5px 0 7px!important;}
+  html body #app #settings.active:has([data-setting-view="updates"]:not([hidden])) .px-content{
+    padding:4px 0!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #adc85UpdateCentre{gap:5px!important;}
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-header{
+    padding:7px 9px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] .mlx1050-updates-cards .mlx1050-stat{
+    min-height:44px!important;padding:5px 8px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-timeline li{
+    margin-bottom:4px!important;min-height:29px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory .mlx15-history-sub{
+    margin-bottom:7px!important;
+  }
+  html body #app #settings [data-setting-view="updates"] #mlx15VersionHistory #mlx15RestoreStatus{
+    font-size:9px!important;
+  }
+}
+@media screen and (prefers-reduced-motion:reduce){
+  html body #app :is(button,input,select,textarea),
+  html body #app aside.sidebar #nav button[data-page] .adc-nav-icon{
+    transition:none!important;animation:none!important;
+  }
+}
