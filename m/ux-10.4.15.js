@@ -18,6 +18,14 @@
   about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>'
  };
  function icons(){
+  const duplicate=$('#app #nav button[data-page="ratelist"]');
+  if(duplicate){
+    duplicate.hidden=true;
+    duplicate.setAttribute('aria-hidden','true');
+    duplicate.tabIndex=-1;
+    duplicate.style.setProperty('display','none','important');
+    // Original bottom Rate List shortcut stays intact.
+  }
   for(const btn of $$('#app #nav button[data-page]')){
    const span=$('.adc-nav-icon',btn),body=glyphs[btn.dataset.page];
    if(span&&body&&span.dataset.mlx15Done!=='yes'){
