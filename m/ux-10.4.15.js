@@ -1,0 +1,98 @@
+/* MediLab X 10.4.15 — idempotent UI repair from 10.4.13 source. */
+(()=>{
+ 'use strict';
+ if(window.__mlx10415Repair)return;
+ window.__mlx10415Repair=true;
+ const $=(q,root=document)=>root.querySelector(q);
+ const $$=(q,root=document)=>Array.from(root.querySelectorAll(q));
+ const glyphs={
+  dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  reception:'<path d="M12 3v18M3 12h18"/>',
+  patients:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2c0-3 2-5 6-5s6 2 6 5v2M17 10a3 3 0 1 0-1-5M17 14c3 .3 4 2.1 4 4v2"/>',
+  reports:'<path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7"/>',
+  daily:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h4M8 18h8"/>',
+  expenses:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/>',
+  earnings:'<path d="M3 20h18M6 16V9M11 16V5M16 16v-4M20 16V7"/>',
+  admin:'<circle cx="8.5" cy="8" r="3"/><path d="M3 20v-2c0-3 2-5 5.5-5 2 0 3.5.5 4.6 1.5M17 12v8M13 16h8"/>',
+  settings:'<path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="2"/>',
+  about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>'
+ };
+ function icons(){
+  for(const btn of $$('#app #nav button[data-page]')){
+   const span=$('.adc-nav-icon',btn),body=glyphs[btn.dataset.page];
+   if(span&&body&&span.dataset.mlx15Done!=='yes'){
+    span.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+body+'</svg>';
+    span.dataset.mlx15Done='yes';
+   }
+  }
+ }
+ function settings(){
+  const root=$('#settings');
+  if(!root)return;
+  root.classList.remove('px47-welcome-active');
+  const views=$('#adcSettingsViews',root);
+  const current=$('.adc-setting-view:not([hidden])',views||root);
+  // The native 10.4.5 settings controller selects its own pane.
+  // Only choose a default once if no pane is visible; never click tabs in an observer.
+  if(!current && !root.dataset.mlx15InitialSelection){
+    const centre=$('.px-tabs button[data-px-key="centre"]',root)||
+                 $('.px-tabs button[data-px-key="appearance"]',root);
+    if(centre){root.dataset.mlx15InitialSelection='yes';centre.click();}
+  }
+ }
+ function gemini(){
+  const root=$('#settings');
+  const ai=root&&$('[data-setting-view="mlxaicustom"]',root);
+  const original=root&&$('[data-setting-view="gemini"]',root);
+  if(!ai||!original)return;
+  // Move, never clone, the original Gemini controls: keep their desktop
+  // configure/status listeners and encrypted key storage bridge intact.
+  const key=$('#adc85GeminiKey',root);
+  let group=key?.closest('.adc-settings-group')||$('.adc-settings-group',original);
+  if(group&&!ai.contains(group)){
+   group.classList.add('mlx1050-ai-panel');
+   ai.appendChild(group);
+  }
+  const heading=$(':scope > h2',ai);
+  if(heading)heading.textContent='Gemini AI Configuration';
+  // Legacy UI may re-add an explanatory sentence on navigation.
+  const duplicateText='Configure a Gemini API key to enable supported AI features. Never include patient information in online requests.';
+  const matches=$$('p',ai).filter(n=>n.textContent.trim()===duplicateText);
+  for(const excess of matches.slice(1))excess.remove();
+  const oldMessage=$('#mlx15GeminiIntro',ai);
+  if(!oldMessage){
+   const note=document.createElement('p');
+   note.id='mlx15GeminiIntro';
+   note.className='muted';
+   note.textContent='Connect Gemini using your own API key. Save and disconnect use the existing MediLab desktop integration. Never send patient identifiers or medical details to online AI services.';
+   const first=$(':scope > h2',ai);
+   if(first)first.insertAdjacentElement('afterend',note);
+   else ai.prepend(note);
+  }
+  const save=$('#adc85GeminiSave',ai);
+  const remove=$('#adc85GeminiRemove',ai);
+  const status=$('#adc85GeminiStatus',ai);
+  // Do not simulate success in web preview. If Electron is missing, native
+  // handlers already report "Windows desktop app required".
+  if(save)save.disabled=false;
+  if(remove)remove.disabled=false;
+  if(status)status.setAttribute('aria-live','polite');
+ }
+ function boot(){
+  icons();settings();gemini();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
+ else boot();
+ // Legacy UI pieces mount after DOMContentLoaded; idempotent static retries only.
+ setTimeout(boot,240);
+ setTimeout(boot,850);
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#app #nav button[data-page="settings"]')){
+   // At most once per navigation, after native page transition.
+   setTimeout(()=>{settings();gemini()},45);
+  }
+  if(e.target.closest('#settings .px-tabs button[data-px-key="mlxaicustom"],#settings .px-more-menu button[data-px-key="mlxaicustom"]')){
+   setTimeout(gemini,90);
+  }
+ },true);
+})();
