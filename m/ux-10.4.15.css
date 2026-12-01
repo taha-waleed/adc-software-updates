@@ -251,3 +251,5 @@
  html body #app aside.sidebar #nav .adc-nav-icon,
  html body #app aside.sidebar #nav button[data-page]{animation:none!important;transition:none!important}
 }
+
+@media screen{html body #app aside.sidebar #nav button[data-page="ratelist"]{display:none!important;visibility:hidden!important}}
