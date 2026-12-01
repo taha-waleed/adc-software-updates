@@ -23,7 +23,7 @@ async function inspect(page){
   const metrics=e=>e?{scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,overflowY:getComputedStyle(e).overflowY}:null;
   const visuallyVisible=e=>{if(!e)return false;let n=e;while(n&&n!==document.body){const s=getComputedStyle(n);if(s.display==='none'||s.visibility==='hidden'||n.hidden)return false;n=n.parentElement}const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
   return {
-   currentView:$$never(),
+   currentView:[...document.querySelectorAll('#adcSettingsViews > .adc-setting-view:not([hidden])')].map(x=>x.dataset.settingView),
    settingsActive:$('#settings')?.classList.contains('active'),
    gridColumns:grid?getComputedStyle(grid).gridTemplateColumns:null,
    main:rect(main),history:rect(history),centre:rect(centre),
@@ -53,14 +53,30 @@ async function main(){
    const page=await b.newPage({viewport:{width,height}});
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   await page.setContent(source,{waitUntil:'domcontentloaded',timeout:60000});
-   await page.waitForTimeout(1450);
-   await page.evaluate(()=>{
-    document.getElementById('app')?.style.setProperty('display','block','important');
-    for(const s of ['#adcWelcome','#loginScreen','#startupSplash'])document.querySelector(s)?.style.setProperty('display','none','important');
-    document.querySelectorAll('#app .page').forEach(el=>el.classList.toggle('active',el.id==='settings'));
+   // Authenticate through the original login form using a throwaway local account.
+   // This isolated browser context contains no actual centre or patient records.
+   await page.route('**/*',route=>route.request().url()==='https://medilab-qa.invalid/'?
+      route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:source}):route.abort());
+   await page.goto('https://medilab-qa.invalid/',{waitUntil:'domcontentloaded',timeout:60000});
+   await page.waitForTimeout(3500);
+   const login=await page.evaluate(()=>{
+    const u='QA_TEST_ADMIN',p='QA_TEST_ONLY_10416';
+    db.users=[{name:'Synthetic QA',username:u,password:p,role:'admin'}];
+    localStorage.setItem(KEY,JSON.stringify(db));
+    document.getElementById('loginUser').value=u;
+    document.getElementById('loginPass').value=p;
+    document.getElementById('loginForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    return {ok:document.getElementById('app').classList.contains('authenticated'),error:document.getElementById('loginError')?.textContent};
    });
-   await page.waitForTimeout(110);
+   assert('Original authentication succeeds '+width,login.ok,login);
+   await page.waitForTimeout(450);
+   const rate=await page.evaluate(()=>{
+    const e=document.querySelector('#nav button[data-page="ratelist"]'),dock=document.getElementById('mlx1013RatesDock');
+    return {hidden:!e||getComputedStyle(e).display==='none',dock:!!dock&&getComputedStyle(dock).display!=='none'&&dock.getBoundingClientRect().height>0};
+   });
+   assert('Rate List duplicate stays hidden AFTER login; dock retained '+width,rate.hidden&&rate.dock,rate);
+   await page.locator('#nav button[data-page="settings"]').click({timeout:5000});
+   await page.waitForTimeout(100);
    const tabInfo=await page.evaluate(()=>{
     const tabs=[...document.querySelectorAll('#settings .px-tabs button[data-px-key],#settings .px-more-menu button[data-px-key]')];
     const tab=tabs.find(x=>x.dataset.pxKey==='updates');
@@ -91,6 +107,7 @@ async function main(){
      state.visible.check&&state.visible.restore&&state.visible.nativeRestore
       &&state.check.bottom<height+2&&state.restore.bottom<height+2&&state.nativeRestore.bottom<height+2,state);
    assert('No duplicate welcome or Settings reset '+width,!state.welcome,state);
+   assert('Only Software Updates pane is active '+width,JSON.stringify(state.currentView)===JSON.stringify(['updates']),state.currentView);
    // Repeated Settings pane selection must not produce a welcome-state jump.
    const tabs=await page.evaluate(()=>{
     const appearance=document.querySelector('#settings .px-tabs button[data-px-key="appearance"]');
@@ -104,6 +121,22 @@ async function main(){
     assert('Switching Settings tabs remains stable '+width,
       !st.welcome&&st.grid&&st.main&&st.history&&st.content.overflowY==='hidden',st);
    }
+   // Verify actual navigation away and back, observing frames rather than only
+   // checking a final screenshot after delayed callbacks have finished.
+   await page.locator('#nav button[data-page="reception"]').click({timeout:5000});
+   const frames=await page.evaluate(async()=>{
+    const nav=document.querySelector('#nav button[data-page="settings"]');
+    nav.click();
+    const samples=[];
+    const start=performance.now();
+    while(performance.now()-start<650){
+     await new Promise(requestAnimationFrame);
+     const panes=[...document.querySelectorAll('#adcSettingsViews > .adc-setting-view:not([hidden])')];
+     samples.push({active:document.getElementById('settings').classList.contains('active'),keys:panes.map(x=>x.dataset.settingView),welcome:document.getElementById('settings').classList.contains('px47-welcome-active')});
+    }
+    return samples;
+   });
+   assert('Real Settings re-entry never clears or swaps active pane '+width,frames.length>0&&frames.every(x=>x.active&&!x.welcome&&x.keys.length===1&&x.keys[0]==='updates'),frames.filter(x=>!x.active||x.welcome||x.keys.length!==1||x.keys[0]!=='updates').slice(0,8));
    // Test "available update" transient pane with synthetic data only.
    await page.evaluate(()=>{
     const offer=document.getElementById('adc85UpdateOffer');
