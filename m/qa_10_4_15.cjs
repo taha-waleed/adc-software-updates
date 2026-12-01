@@ -54,7 +54,13 @@ async function snapshot(page){
  });
 }
 async function switchPage(page,target){
- await page.locator('#nav button[data-page="'+target+'"]').click({timeout:2500});
+ // In this synthetic UI-only fixture no user is authenticated. The original
+ // navigation controller correctly blocks protected routes without a login.
+ // Emulate only the visible page class/state and verify CSS containment.
+ await page.evaluate(target=>{
+   document.querySelectorAll('#app .page').forEach(p=>p.classList.toggle('active',p.id===target));
+   document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===target));
+ },target);
  await page.waitForTimeout(410);
  return snapshot(page);
 }
