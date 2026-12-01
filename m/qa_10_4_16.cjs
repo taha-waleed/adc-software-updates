@@ -63,7 +63,10 @@ async function main(){
     const u='QA_TEST_ADMIN',p='QA_TEST_ONLY_10416';
     db.users=[{name:'Synthetic QA',username:u,password:p,role:'admin'}];
     localStorage.setItem(KEY,JSON.stringify(db));
-    document.getElementById('loginUser').value=u;
+    document.getElementById('adcBackProfiles').click();
+    const tile=[...document.querySelectorAll('#adcUserTiles .adc-profile-tile')].find(e=>e.textContent.includes('Synthetic QA'));
+    if(!tile)throw Error('Synthetic profile tile not found');
+    tile.click();
     document.getElementById('loginPass').value=p;
     document.getElementById('loginForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
     return {ok:document.getElementById('app').classList.contains('authenticated'),error:document.getElementById('loginError')?.textContent};
