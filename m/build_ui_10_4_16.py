@@ -17,6 +17,7 @@ NOTES=[
  'Software Updates has no page or content-panel scroll on tested desktop windows; primary update controls remain reachable.',
  'Settings flicker reduced by removing overlapping delayed native tab selection, legacy reset on navigation and the obsolete delayed fallback.',
  'Samsung Sans preferred throughout the desktop UI, login, popups, and Settings when legally installed; Segoe UI fallback otherwise.',
+ 'Duplicate Rate List navigation item remains hidden after real login; bottom Rate List action retained.',
  'Smooth lightweight control transitions without full-page animations; reduced-motion support.',
  'Update Available, Update Now, rollback, version verification, Gemini API and patient workflows retain native controls and existing handlers.',
  'Version History lists current 10.4.16 and the four real previous published UI releases 10.4.15, 10.4.14, 10.4.13, 10.4.12.',
@@ -47,7 +48,7 @@ def build():
  # second/third renders from overlapping older settings UI.
  s=replace_once(s,
   'const el=button(label,()=>{btn.click();setTimeout(()=>select(key),0);setTimeout(()=>select(key,false),130)});',
-  'const el=button(label,()=>{btn.click();select(key);});',
+  'const el=button(label,()=>{btn.click();});',
   'delayed settings tab selection')
  s=replace_once(s,
   'const nav=document.querySelector(\'#nav\');nav?.addEventListener(\'click\',e=>{if(e.target.closest(\'[data-page="settings"]\'))settingBack()});',
@@ -57,6 +58,24 @@ def build():
   'core();suggestPhone();extendReturningSearch();tabsFallback();',
   'core();suggestPhone();extendReturningSearch();',
   'delayed duplicate settings fallback')
+ s=replace_once(s,"btn.hidden=!adcHasAccess(btn.dataset.page);btn.style.display=adcHasAccess(btn.dataset.page)?'':'none'","if(btn.dataset.page==='ratelist'){btn.hidden=true;btn.setAttribute('aria-hidden','true');btn.tabIndex=-1;btn.style.setProperty('display','none','important');return}btn.hidden=!adcHasAccess(btn.dataset.page);btn.style.display=adcHasAccess(btn.dataset.page)?'':'none'",'source repair 1')
+ s=replace_once(s,"function settingBack(){if(!settingsList||!views)return;","function settingBack(){if(document.querySelector('#settings .px-tabs'))return;if(!settingsList||!views)return;",'source repair 2')
+ s=replace_once(s,"function chosen(key,reset){\n if(!ready()||busy)return false;","function chosen(key,reset){\n if(document.querySelector('#settings .px-tabs'))return false;\n if(!ready()||busy)return false;",'source repair 3')
+ s=replace_once(s,"function fit(){\n const root=settings();","function fit(){\n if(document.querySelector('#settings .px-tabs'))return;\n const root=settings();",'source repair 4')
+ s=replace_once(s,"settingsList.hidden=true;views.hidden=false;views.querySelectorAll('[data-setting-view]').forEach(el=>el.hidden=el!==view);window.scrollTo({top:0,behavior:'instant'});","if(!document.querySelector('#settings .px-tabs')){settingsList.hidden=true;views.hidden=false;views.querySelectorAll('[data-setting-view]').forEach(el=>el.hidden=el!==view);window.scrollTo({top:0,behavior:'instant'});}",'source repair 5')
+ s=replace_once(s,"setTimeout(()=>select(k),0);setTimeout(()=>select(k,false),125)","select(k)",'source repair 6')
+ s=replace_once(s,"document.addEventListener('click',e=>{if(e.target.closest('#nav [data-page=\"settings\"]'))setTimeout(()=>{settingsFit();select(current,false)},100)},{passive:true});","document.addEventListener('click',e=>{if(e.target.closest('#nav [data-page=\"settings\"]')){settingsFit();select(current,false)}},{passive:true});",'source repair 7')
+ s=replace_once(s,"new MutationObserver(m=>{if(m.some(x=>x.attributeName==='class'&&root.classList.contains('active')))setTimeout(()=>{settingsFit();select(current,false)},80)}).observe(root,{attributes:true,attributeFilter:['class']});","new MutationObserver(()=>{if(root.classList.contains('active')){settingsFit();select(current,false)}}).observe(root,{attributes:true,attributeFilter:['class']});",'source repair 8')
+ s=replace_once(s,"try{views.hidden=false;$(':scope > .adc-setting-view',views).forEach(x=>x.hidden=x!==pane);","try{if(views.hidden)views.hidden=false;$(':scope > .adc-setting-view',views).forEach(x=>{if(x.hidden!==(x!==pane))x.hidden=x!==pane});",'source repair 9')
+ s=replace_once(s,"if(key==='doctors')renderDoctors();if(key==='rates')renderRates();","if(key==='doctors'&&reset)renderDoctors();if(key==='rates'&&reset)renderRates();",'source repair 10')
+ s=replace_once(s,"for(const key of keep){const b=tabs.querySelector('button[data-px-key=\"'+key+'\"]');if(b)tabs.insertBefore(b,more)}","const ordered=keep.map(key=>tabs.querySelector('button[data-px-key=\"'+key+'\"]')).filter(Boolean);if(ordered.some((b,i)=>tabs.children[i]!==b)){for(const b of ordered)tabs.insertBefore(b,more)}",'source repair 11')
+ s=replace_once(s,"more.querySelector('summary').textContent=name?'More · '+name:'More settings';","const summary=more.querySelector('summary'),caption=name?'More · '+name:'More settings';if(summary.textContent!==caption)summary.textContent=caption;",'source repair 12')
+ s=replace_once(s,"const VERSION='10.4.10';\n const BUILD='2026.11.28';","const VERSION='10.4.16';\n const BUILD='2026.12.01';",'source repair 13')
+ s=replace_once(s,"stable.textContent=`UI ${VERSION}`;","if(stable.textContent!==`UI ${VERSION}`)stable.textContent=`UI ${VERSION}`;",'source repair 14')
+ s=replace_once(s,"if(title){const newVer=getLatest();title.textContent=newVer?`MediLab X ${newVer} is available`:'MediLab X Software Updates';if(desc)desc.textContent=newVer?`Installed UI ${VERSION} · Review the update before installing`:`MediLab X UI ${VERSION} · Last checked using your existing updater`}","if(title){const newVer=getLatest(),a=newVer?`MediLab X ${newVer} is available`:'MediLab X Software Updates',b=newVer?`Installed UI ${VERSION} · Review the update before installing`:`MediLab X UI ${VERSION} · Secure update checks`;if(title.textContent!==a)title.textContent=a;if(desc&&desc.textContent!==b)desc.textContent=b}",'source repair 15')
+ s=replace_once(s,"if(summary&&!getLatest())summary.textContent=`What's New in MediLab X ${VERSION}`;\n  if(summary&&getLatest())summary.textContent=`What's New in MediLab X (${getLatest()})`;","if(summary){const ver=getLatest()||VERSION,caption=`What's New in MediLab X ${ver}`;if(summary.textContent!==caption)summary.textContent=caption;}",'source repair 16')
+ s=replace_once(s,"if(other&&other.querySelector('#adc85GeminiKey')==null){","if(other&&native.querySelector('#adc85GeminiKey')&&!other.querySelector('#adc85GeminiKey')){",'source repair 17')
+ s=replace_once(s,"   other.insertBefore(note,other.firstChild);","   if(!other.querySelector('#mlx15GeminiIntro')&&!Array.from(other.querySelectorAll('p')).some(p=>p.textContent===note.textContent))other.insertBefore(note,other.firstChild);",'source repair 18')
  css=(ROOT/'m/ux-10.4.16.css').read_text(encoding='utf8')
  js=(ROOT/'m/ux-10.4.16.js').read_text(encoding='utf8')
  if css.count('{')!=css.count('}') or '@media screen' not in css:raise RuntimeError('Invalid CSS structure')
