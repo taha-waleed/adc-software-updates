@@ -26,7 +26,7 @@
     duplicate.style.setProperty('display','none','important');
     // Original bottom Rate List shortcut stays intact.
   }
-  for(const btn of $('#app #nav button[data-page]')){
+  for(const btn of document.querySelectorAll('#app #nav button[data-page]')){
    const label=$('.adc-nav-label',btn);
    if(label)label.style.setProperty('font-weight','400','important');
    const span=$('.adc-nav-icon',btn),body=glyphs[btn.dataset.page];
