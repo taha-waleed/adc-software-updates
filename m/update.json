@@ -1,21 +1,19 @@
 {
   "schema": 1,
-  "version": "10.4.15",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.15/MediLabX.html",
-  "sha256": "f9b8d6df9960ef273aaec46d240cb1136205eb5ef0cf76927ebe03b2521690cd",
+  "version": "10.4.16",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.16/MediLabX.html",
+  "sha256": "e42e9753da24885ee5281ac79337daa7a0c8c578059781a91adc0b063e74c3ce",
   "notes": [
-    "MediLab X 10.4.15 repairs Settings flicker from conflicting delayed welcome timers. Native category selection no longer gets reset.",
-    "Restores one-visible-page navigation; inactive Admin Workspace cannot appear below Reception or Settings.",
-    "Admin and Settings use fixed viewport workspaces with their own content-pane scrolling, not a full document scrollbar.",
-    "Samsung Sans is preferred if locally installed and licensed; system Segoe UI fallback is used otherwise. No proprietary font files shipped.",
-    "Sidebar navigation text enlarged and changed to regular weight; lightweight animated SVG icons retained.",
-    "Duplicate Radiology Rate List sidebar navigation icon hidden; original bottom Rate List shortcut remains available.",
-    "Gemini AI Configuration displays original API-key input, Save, Disconnect and status controls together without cloning or replacing IPC handlers.",
-    "Version History timeline shows current UI version and four previous officially published GitHub releases, with real dates and short descriptions.",
-    "Previous version button delegates to the original Windows desktop rollback action and only restores an available local recovery snapshot.",
-    "Reception search and fields remain compact, Patients and Receipts category chips stay minimal, with smaller right-aligned search and Export Contacts.",
-    "Settings and update-dialog surfaces refined for Light/Dark mode while preserving original updater and SHA-256 verification.",
-    "Built from production-sourced 10.4.13 clinical UI: existing patient data, accounts, reports, billing, rate catalog, receipts and print styles untouched.",
-    "Automated Chromium smoke tests are synthetic; real Windows installation and medical/printing workflows still need workstation acceptance. Back up first."
+    "MediLab X 10.4.16: Software Updates redesigned as a locked two-column dashboard with original update controls left and Version History right.",
+    "Software Updates has no page or content-panel scroll on tested desktop windows; primary update controls remain reachable.",
+    "Settings flicker reduced by removing overlapping delayed native tab selection, legacy reset on navigation and the obsolete delayed fallback.",
+    "Samsung Sans preferred throughout the desktop UI, login, popups, and Settings when legally installed; Segoe UI fallback otherwise.",
+    "Duplicate Rate List navigation item remains hidden after real login; bottom Rate List action retained.",
+    "Smooth lightweight control transitions without full-page animations; reduced-motion support.",
+    "Update Available, Update Now, rollback, version verification, Gemini API and patient workflows retain native controls and existing handlers.",
+    "Version History lists current 10.4.16 and the four real previous published UI releases 10.4.15, 10.4.14, 10.4.13, 10.4.12.",
+    "Previous version button invokes only the genuine local recovery snapshot if one is available.",
+    "Release is a verified 10.4.15 UI-only patch. No medical records, billing, receipts, printing or updater installation engine changes.",
+    "Automated browser checks do not replace Windows workstation acceptance. Back up patient data before updating."
   ]
 }
