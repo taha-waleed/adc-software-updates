@@ -124,17 +124,17 @@
  }
  html body #app aside.sidebar #nav button[data-page]{
    display:flex!important;align-items:center!important;gap:11px!important;
-   font-family:"SF Pro Text","Segoe UI",Inter,Arial,sans-serif!important;
-   font-size:14.5px!important;font-weight:500!important;line-height:1.35!important;
+   font-family:"Samsung Sans","SamsungOne","Segoe UI Variable Text","Segoe UI",Inter,Arial,sans-serif!important;
+   font-size:15px!important;font-weight:400!important;line-height:1.35!important;
    letter-spacing:0!important;transition:background-color .15s ease!important;
  }
  html body #app aside.sidebar #nav button[data-page] .adc-nav-label{
-   font-family:"SF Pro Text","Segoe UI",Inter,Arial,sans-serif!important;
-   font-size:14.5px!important;font-weight:500!important;line-height:1.35!important;
+   font-family:"Samsung Sans","SamsungOne","Segoe UI Variable Text","Segoe UI",Inter,Arial,sans-serif!important;
+   font-size:15px!important;font-weight:400!important;line-height:1.35!important;
    letter-spacing:0!important;text-shadow:none!important;
  }
  html body #app aside.sidebar #nav button[data-page].active .adc-nav-label{
-   font-weight:550!important;
+   font-weight:500!important;
  }
  html body #app aside.sidebar #nav button[data-page] .adc-nav-icon,
  html body.mlx1045 #app aside.sidebar #nav button[data-page] .adc-nav-icon{
@@ -153,15 +153,15 @@
  html body #app aside.sidebar #nav button[data-page]:hover .adc-nav-icon{
    transform:translateX(3px) translateY(-1px)!important;opacity:1!important;
  }
- /* Global SF Pro when licensed locally, native fallback otherwise. */
+ /* Samsung Sans is chosen only when locally installed with proper licensing; no font bytes are bundled. */
  html body #app,html body #loginScreen,html body.mlx1045 #app .page,
  html body #app :is(input,select,textarea,button,.panel,table,label,p,span,small),
  html body #loginScreen :is(h1,h2,input,button){
-   font-family:"SF Pro Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif!important;
+   font-family:"Samsung Sans","SamsungOne","Segoe UI Variable Text","Segoe UI",Inter,Arial,sans-serif!important;
    font-synthesis:none!important;
  }
  html body #app :is(h1,h2,h3,h4){
-   font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif!important;
+   font-family:"Samsung Sans","SamsungOne","Segoe UI Variable Display","Segoe UI",Inter,sans-serif!important;
    letter-spacing:-.015em!important;
  }
  /* Reception: compress only spacing, never clip clinical fields. */
@@ -253,3 +253,80 @@
 }
 
 @media screen{html body #app aside.sidebar #nav button[data-page="ratelist"]{display:none!important;visibility:hidden!important}}
+
+
+/* Version timeline styled like the approved reference; all items are published
+   release facts, not simulated installed backups. */
+@media screen {
+ html body #app #settings #mlx15VersionHistory{
+  display:block!important;width:min(100%,465px)!important;
+  max-width:465px!important;margin:14px 0 19px!important;
+  padding:16px 17px 14px!important;background:var(--px-surface,var(--panel))!important;
+  border:1px solid var(--px-line,var(--line))!important;
+  border-radius:12px!important;box-shadow:none!important;
+  color:var(--px-ink,var(--ink))!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-history-heading{
+  display:flex!important;gap:10px!important;align-items:center!important;margin-bottom:2px!important;
+  font-size:16px!important;font-weight:650!important;color:var(--px-ink,var(--ink))!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-history-heading svg{
+  width:19px!important;height:19px!important;stroke:currentColor!important;
+  fill:none!important;stroke-width:1.9!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-history-sub{
+  font-size:12px!important;margin:1px 0 16px!important;
+  color:var(--px-muted,var(--muted))!important;line-height:1.5!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-timeline{
+  list-style:none!important;margin:0 0 12px 4px!important;padding:0 0 0 22px!important;
+  border-left:2px solid var(--px-line,#dce5f2)!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-timeline li{
+  display:block!important;position:relative!important;
+  margin:0 0 16px!important;padding:0!important;
+  min-height:37px!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-timeline li:last-child{
+  margin-bottom:0!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-timeline li::before{
+  content:""!important;position:absolute!important;left:-30px!important;top:3px!important;
+  width:13px!important;height:13px!important;border:3px solid #286ddd!important;
+  background:var(--px-surface,var(--panel))!important;border-radius:50%!important;
+  box-sizing:border-box!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-timeline strong{
+  display:inline-block!important;font-size:14px!important;font-weight:650!important;line-height:1.35!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-current{
+  display:inline-block!important;margin-left:7px!important;
+  border-radius:999px!important;padding:3px 9px!important;
+  background:#e5faf0!important;color:#0d8b56!important;
+  -webkit-text-fill-color:#0d8b56!important;font-size:10px!important;font-weight:650!important;
+ }
+ html body #app #settings #mlx15VersionHistory .mlx15-release-desc{
+  display:block!important;margin-top:3px!important;
+  font-size:11.5px!important;line-height:1.55!important;
+  color:var(--px-muted,var(--muted))!important;
+ }
+ html body #app #settings #mlx15VersionHistory #mlx15RestoreButton{
+  display:inline-flex!important;align-items:center!important;gap:9px!important;
+  min-height:36px!important;padding:8px 12px!important;border-radius:10px!important;
+  background:var(--px-surface,var(--panel))!important;
+  color:var(--px-ink,var(--ink))!important;-webkit-text-fill-color:var(--px-ink,var(--ink))!important;
+  border:1px solid var(--px-line,#dce5f2)!important;
+  font-weight:600!important;font-size:12px!important;
+ }
+ html body #app #settings #mlx15VersionHistory #mlx15RestoreButton:hover{
+  border-color:#7a9fda!important;
+ }
+ html body #app #settings #mlx15VersionHistory #mlx15RestoreButton svg{
+  width:16px!important;height:16px!important;
+  stroke:currentColor!important;fill:none!important;
+ }
+ html body #app #settings #mlx15VersionHistory #mlx15RestoreStatus{
+  font-size:11px!important;color:var(--px-muted,var(--muted))!important;
+  line-height:1.55!important;margin:9px 0 0!important;
+ }
+}
