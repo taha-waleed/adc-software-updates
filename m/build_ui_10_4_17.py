@@ -16,7 +16,8 @@ assert sha(raw)==SHA,'Base checksum mismatch'
 s=raw.decode('utf-8')
 # Reserve first layer priority before all historical CSS. Screen rules only.
 css=(ROOT/'m/ux-10.4.17.css').read_text(encoding='utf8')
-s=once(s,'<head>','<head><style id="mlx10417-compact-css">\n'+css+'\n</style>')
+assert s.index('<head>')<100,'Unexpected document head'
+s=s.replace('<head>','<head><style id="mlx10417-compact-css">\n'+css+'\n</style>',1)
 # Remove actual dashboard shortcut panel, leaving all primary navigation and chart actions.
 s,n=re.subn(r'  <div class="panel mlx-quick-panel">.*?</div></div>\n','',s,count=1)
 assert n==1
