@@ -1,19 +1,16 @@
 {
   "schema": 1,
-  "version": "10.4.16",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.16/MediLabX.html",
-  "sha256": "e42e9753da24885ee5281ac79337daa7a0c8c578059781a91adc0b063e74c3ce",
+  "version": "10.4.17",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.17/MediLabX.html",
+  "sha256": "60048d2f16cfbb6ad819e2ab68b04046404de0c0833fd7868be08ae84a37e808",
   "notes": [
-    "MediLab X 10.4.16: Software Updates redesigned as a locked two-column dashboard with original update controls left and Version History right.",
-    "Software Updates has no page or content-panel scroll on tested desktop windows; primary update controls remain reachable.",
-    "Settings flicker reduced by removing overlapping delayed native tab selection, legacy reset on navigation and the obsolete delayed fallback.",
-    "Samsung Sans preferred throughout the desktop UI, login, popups, and Settings when legally installed; Segoe UI fallback otherwise.",
-    "Duplicate Rate List navigation item remains hidden after real login; bottom Rate List action retained.",
-    "Smooth lightweight control transitions without full-page animations; reduced-motion support.",
-    "Update Available, Update Now, rollback, version verification, Gemini API and patient workflows retain native controls and existing handlers.",
-    "Version History lists current 10.4.16 and the four real previous published UI releases 10.4.15, 10.4.14, 10.4.13, 10.4.12.",
-    "Previous version button invokes only the genuine local recovery snapshot if one is available.",
-    "Release is a verified 10.4.15 UI-only patch. No medical records, billing, receipts, printing or updater installation engine changes.",
-    "Automated browser checks do not replace Windows workstation acceptance. Back up patient data before updating."
+    "Compact Full HD desktop workspace: smaller typography, controls, sidebar spacing and Now Brief.",
+    "Removed Dashboard Quick Actions; original navigation and chart interactions retained.",
+    "Returning patient lookup moved into registration header; original MR, receipt and phone handlers retained.",
+    "Patients & Receipts: compact action buttons and adaptive row heights, full test names, sticky header and internal table scrolling.",
+    "Reception uses compact fields and internally scrollable test lists; smaller windows can scroll the content to keep all controls accessible.",
+    "Samsung Sans remains preferred when installed; otherwise system font fallback.",
+    "Existing Settings, Software Updates, Gemini, clinical records, billing and desktop updater retained. Current plus four previous versions.",
+    "Browser QA uses synthetic data. Back up records before updating; actual Windows workstation acceptance remains necessary."
   ]
 }
