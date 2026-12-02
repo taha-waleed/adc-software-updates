@@ -1,0 +1,113 @@
+/* 10.4.17: compact screen UI; no print styles or data changes.
+   First declared layer has priority for important legacy CSS. */
+@layer mlx17Compact {
+ @media screen {
+  #app .main > .top {padding:10px 16px!important;min-height:56px!important;margin:0 0 10px!important;flex:0 0 auto!important;}
+  #app #pageTitle {font-size:20px!important;line-height:1.2!important;margin:0 0 3px!important;font-weight:650!important;}
+  #app #pageSub {font-size:11px!important;line-height:1.3!important;}
+  #app .page .panel-head h2 {font-size:16px!important;line-height:1.25!important;font-weight:650!important;}
+  #app .page:not(#reports) .field label {font-size:12px!important;font-weight:500!important;line-height:1.25!important;}
+  #app .page:not(#reports) .field {gap:4px!important;}
+  #app .page:not(#reports) .field :is(input:not([type=checkbox]):not([type=radio]),select) {font-size:13px!important;min-height:32px!important;padding:5px 8px!important;}
+  #app .page:not(#reports) :is(button.primary,button.secondary,button.danger) {font-size:12px!important;font-weight:550!important;}
+  #app .page:not(#reports) :is(.muted,.hint) {font-size:11px!important;}
+  #app .main > .top button {font-size:12px!important;}
+  #app #nav button[data-page] .adc-nav-label {font-size:14px!important;font-weight:400!important;line-height:1.25!important;}
+  #app #nav button[data-page] .adc-nav-icon {width:17px!important;height:17px!important;min-width:17px!important;}
+  #app #nav button[data-page] .adc-nav-icon svg {width:17px!important;height:17px!important;}
+  #app #nav button[data-page="ratelist"] {display:none!important;}
+  #app .sidebar .brand {flex:0 0 auto!important;padding:5px 8px 10px!important;margin:0 0 5px!important;min-height:0!important;}
+  #app .sidebar .brand img {width:44px!important;height:44px!important;object-fit:contain!important;}
+  #app .sidebar #nav {display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;flex:1 1 0!important;min-height:0!important;gap:2px!important;padding:0!important;margin:0!important;overflow-y:auto!important;overflow-x:hidden!important;}
+  #app #nav .ml-nav-group {flex:0 0 auto!important;font-size:10px!important;line-height:1.2!important;margin:10px 0 2px!important;padding:3px 9px!important;letter-spacing:.08em!important;}
+  #app #nav button[data-page] {flex:0 0 auto!important;min-height:32px!important;height:32px!important;margin:0 2px!important;padding:5px 9px!important;gap:9px!important;}
+  #app .sidebar .sidebar-foot {flex:0 0 auto!important;font-size:10px!important;line-height:1.35!important;padding:8px!important;margin:6px 0 0!important;}
+  #app .sidebar #logoutBtn {font-size:12px!important;min-height:27px!important;padding:4px 9px!important;margin-top:5px!important;}
+  #app .sidebar #mlx1013RatesDock {flex:0 0 auto!important;min-height:30px!important;height:30px!important;margin:5px 2px!important;font-size:12px!important;}
+  #app #adc85NowBrief {flex:0 0 auto!important;min-height:60px!important;height:auto!important;padding:9px 15px!important;margin:0 0 10px!important;gap:12px!important;border-radius:12px!important;}
+  #app #adc85NowBrief .adc85-brief-symbol {width:36px!important;height:36px!important;min-width:36px!important;}
+  #app #adc85NowBrief :is(.adc85-brief-message,.adc85-brief-text) {font-size:14px!important;line-height:1.3!important;}
+  #app #dashboard .mlx-quick-panel {display:none!important;}
+  #app #dashboard .mlx-kpi-grid {gap:10px!important;margin:0 0 10px!important;}
+  #app #dashboard .mlx-kpi-grid .stat {min-height:0!important;padding:12px 14px!important;}
+  #app #dashboard .mlx-kpi-grid .stat .label {font-size:12px!important;}
+  #app #dashboard .mlx-kpi-grid .stat .value {font-size:24px!important;line-height:1.15!important;margin:5px 0 3px!important;}
+  #app #dashboard .mlx-overview-grid {gap:12px!important;}
+  #app #dashboard .mlx-overview-grid > .panel {padding:14px!important;border-radius:12px!important;}
+  #app #dashboard .mlx-graph-heading {margin-bottom:8px!important;}
+  #app #dashboard .mlx-graph-controls {gap:6px!important;margin:0 0 8px!important;}
+  #app #dashboard .mlx-switch button {font-size:11px!important;min-height:28px!important;padding:4px 8px!important;}
+  #app #dashboard .mlx-chart-shell {height:clamp(170px,27vh,285px)!important;}
+  #app #dashboard .mlx-recent-item {padding:7px 5px!important;min-height:0!important;}
+  #app #dashboard .mlx-recent-wrap {max-height:clamp(160px,32vh,340px)!important;}
+  #app #reception .split {gap:12px!important;}
+  #app #reception .split .panel {padding:12px!important;margin-bottom:10px!important;}
+  #app #reception .mlx17-reception-head {display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:7px!important;margin:0 0 8px!important;padding:0 0 7px!important;min-height:0!important;}
+  #app #reception .mlx17-reception-head h2 {margin-right:auto!important;white-space:nowrap!important;}
+  #app #reception .mlx17-reception-head > .pill {display:none!important;}
+  #app #reception .mlx17-reception-head .ml85-lookup {display:flex!important;align-items:flex-end!important;flex:0 1 340px!important;width:340px!important;max-width:100%!important;min-width:0!important;gap:5px!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:transparent!important;}
+  #app #reception .mlx17-reception-head .ml85-lookup .ml85-lookup-ic {display:none!important;}
+  #app #reception .mlx17-reception-head .ml85-lookup .field {min-width:0!important;gap:2px!important;}
+  #app #reception .mlx17-reception-head .ml85-lookup label {font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;}
+  #app #reception .mlx17-reception-head :is(#ml85RecallMR,#ml85RecallButton,#mlx1011ReceptionRates) {height:30px!important;min-height:30px!important;padding:4px 7px!important;font-size:11px!important;line-height:1.2!important;white-space:nowrap!important;}
+  #app #reception #patientForm > .row {gap:8px!important;margin-top:6px!important;}
+  #app #reception #patientForm > .row .field {min-width:0!important;}
+  #app #reception #patientForm > .row :is(input,select) {height:32px!important;min-height:32px!important;}
+  #app #reception #patientForm > .panel-head {margin:10px 0 5px!important;padding-bottom:5px!important;}
+  #app #reception #testSearch {height:31px!important;min-height:31px!important;font-size:12px!important;margin:3px 0 5px!important;padding:5px 8px!important;}
+  #app #reception #testResults {max-height:clamp(130px,22vh,220px)!important;overflow-y:auto!important;min-height:0!important;}
+  #app #reception #testResults .result {min-height:0!important;padding:5px 8px!important;gap:6px!important;font-size:12px!important;}
+  #app #reception #testResults .result :is(b,strong) {font-size:12px!important;}
+  #app #reception #testResults .result .muted {font-size:10px!important;}
+  #app #reception #testResults .result button {height:27px!important;min-height:27px!important;padding:3px 9px!important;font-size:11px!important;}
+  #app #reception #mlx10412TestExpand {min-height:27px!important;padding:4px 8px!important;margin:4px 0!important;font-size:11px!important;}
+  #app #reception #selectedTests {max-height:clamp(70px,16vh,160px)!important;overflow:auto!important;}
+  #app #reception #selectedTests .selected {padding:5px 7px!important;margin:2px 0!important;min-height:0!important;}
+  #app #reception #selectedTests .empty {padding:10px!important;min-height:0!important;font-size:12px!important;}
+  #app #reception #ml85RecallResults {max-height:160px!important;overflow:auto!important;}
+  #app #reception .total-line {font-size:13px!important;padding:6px 0!important;margin:4px 0!important;}
+  #app #reception #savePatient {min-height:34px!important;margin-top:8px!important;font-size:12px!important;padding:7px 10px!important;}
+  #app #reception .note {font-size:11px!important;padding:9px 12px!important;}
+  #app #patients > .panel:first-child {padding:12px!important;margin:0!important;min-height:0!important;}
+  #app #patients > .panel:first-child > .panel-head {gap:6px!important;margin:0 0 8px!important;padding:0 0 6px!important;}
+  #app #patients .panel-head .row {gap:8px!important;margin:4px 0 0!important;}
+  #app #patients .panel-head .row .adc-patient-search {flex:0 1 310px!important;width:310px!important;max-width:100%!important;min-width:180px!important;height:30px!important;min-height:30px!important;}
+  #app #patients #patientSearch {font-size:12px!important;height:28px!important;min-height:28px!important;}
+  #app #patients #patientFilterDate {height:30px!important;min-height:30px!important;}
+  #app #patients :is(#exportCsv,#ml10ContactExport) {font-size:11px!important;min-height:28px!important;height:28px!important;padding:4px 8px!important;}
+  #app #patients .medilab-scan-buttons button {min-height:25px!important;height:25px!important;font-size:11px!important;padding:3px 7px!important;}
+  #app #patients .table-wrap {overflow:auto!important;min-height:0!important;max-width:100%!important;}
+  #app #patients .table-wrap table {width:100%!important;min-width:1030px!important;table-layout:auto!important;border-collapse:separate!important;border-spacing:0!important;}
+  #app #patients .table-wrap th {position:sticky!important;top:0!important;z-index:2!important;font-size:11px!important;padding:8px 7px!important;white-space:nowrap!important;}
+  #app #patientRows tr {height:auto!important;min-height:0!important;}
+  #app #patientRows td {font-size:12px!important;line-height:1.35!important;padding:5px 7px!important;vertical-align:middle!important;height:auto!important;min-height:0!important;}
+  #app #patientRows td:is(:nth-child(1),:nth-child(2),:nth-child(4),:nth-child(5),:nth-child(7),:nth-child(8),:nth-child(9)) {white-space:nowrap!important;}
+  #app #patientRows td:nth-child(6),#app #patientRows td:nth-child(6) span {white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;}
+  #app #patientRows td:last-child {width:350px!important;min-width:340px!important;}
+  #app #patientRows .actions {display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:center!important;gap:3px!important;margin:0!important;padding:0!important;}
+  #app #patientRows .actions button {flex:0 0 auto!important;min-height:26px!important;height:26px!important;min-width:0!important;padding:3px 6px!important;font-size:11px!important;font-weight:550!important;line-height:1.2!important;border-radius:6px!important;white-space:nowrap!important;margin:0!important;}
+  #app #patients #receiptDetail:not(.hidden) {min-height:0!important;max-height:45%!important;overflow:auto!important;margin:8px 0 0!important;}
+ }
+ @media screen and (min-width:1000px) {
+  #app .main {padding:14px 20px!important;}
+  #app .main:has(> :is(#dashboard,#reception,#patients).active) {box-sizing:border-box!important;display:flex!important;flex-direction:column!important;min-height:0!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;}
+  html.medilab-desktop #app .main:has(> :is(#dashboard,#reception,#patients).active) {height:calc(100dvh - 38px)!important;max-height:calc(100dvh - 38px)!important;}
+  #app :is(#dashboard,#reception).active {flex:1 1 0!important;min-height:0!important;overflow:auto!important;padding:0!important;margin:0!important;}
+  #app #patients.active {display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;}
+  #app #patients.active > .panel:first-child {display:flex!important;flex-direction:column!important;flex:0 1 auto!important;max-height:100%!important;overflow:hidden!important;}
+  #app #patients.active > .panel:first-child > .panel-head {flex:0 0 auto!important;}
+  #app #patients.active > .panel:first-child > .table-wrap {flex:0 1 auto!important;}
+ }
+ @media screen and (min-width:1450px) {
+  #app #patientRows td:last-child {width:390px!important;min-width:385px!important;}
+ }
+ @media screen and (max-width:1250px) {
+  #app #reception .mlx17-reception-head .ml85-lookup {flex-basis:270px!important;width:270px!important;}
+ }
+ @media screen and (max-height:760px) {
+  #app #nav .ml-nav-group {margin:5px 0 1px!important;padding:2px 8px!important;}
+  #app #nav button[data-page] {height:29px!important;min-height:29px!important;}
+  #app .sidebar .brand img {width:34px!important;height:34px!important;}
+  #app .sidebar .brand {padding:3px 5px 6px!important;}
+ }
+}
