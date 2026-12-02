@@ -1,0 +1,47 @@
+name: Publish MediLab X 10.4.17 — Compact Full HD UI
+on:
+  push:
+    branches: [main]
+    paths:
+      - m/ux-10.4.17.css
+      - m/build_ui_10_4_17.py
+      - m/qa_10_4_17.cjs
+      - .github/workflows/publish-ui-10-4-17.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: medilabx-ui-10417
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build SHA-256 pinned 10.4.17 QA HTML
+        run: python3 m/build_ui_10_4_17.py --qa
+      - name: Install Chromium and browser test runner
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Check compact dashboard, patient rows, reception and updater regressions
+        run: node m/qa_10_4_17.cjs /tmp/MediLabX-10.4.17-QA.html
+      - name: Build release HTML and verified update.json only after tests pass
+        run: python3 m/build_ui_10_4_17.py
+      - name: Publish verified update to GitHub main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "medilab-release-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medilabx-ui-10.4.17/MediLabX.html m/update.json
+          if ! git diff --cached --quiet; then
+            git commit -m "MediLab X 10.4.17: compact Full HD workspace and adaptive patient rows"
+            git push origin HEAD:main
+          fi
