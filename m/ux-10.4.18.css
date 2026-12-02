@@ -164,4 +164,22 @@
   #app #daily.active #dailyPrintable {flex:none!important;overflow:visible!important;}
   #app #daily.active .mlx18-daily-lists {overflow:visible!important;}
  }
+
+ @media screen and (min-width:1000px) {
+  /* A real minimum content width prevents actions wrapping and test names collapsing
+     into a one-word column. Only the table can scroll on smaller displays. */
+  #app #patients .table-wrap table:has(#patientRows .actions) {table-layout:fixed!important;min-width:1220px!important;}
+  #app #patients .table-wrap table:has(#patientRows .actions) th {box-sizing:border-box!important;}
+  #app #patients .table-wrap table:has(#patientRows .actions) th:nth-child(1) {width:68px!important;}
+  #app #patients .table-wrap table:has(#patientRows .actions) th:nth-child(2) {width:118px!important;}
+  #app #patients .table-wrap table:has(#patientRows .actions) th:nth-child(3) {width:130px!important;}
+  #app #patients .table-wrap table:has(#patientRows .actions) th:nth-child(4) {width:104px!important;}
+  #app #patients .table-wrap table:has(#patientRows .actions) th:nth-child(5) {width:44px!important;}
+  #app #patients .table-wrap table:has(#patientRows .actions) th:is(:nth-child(7),:nth-child(8),:nth-child(9)) {width:68px!important;}
+  #app #patients .table-wrap table:has(#patientRows .actions) th:last-child {width:430px!important;}
+  #app #patientRows td:last-child {width:430px!important;min-width:430px!important;}
+  #app #patientRows .actions {flex-wrap:nowrap!important;}
+  #app #patientRows td:nth-child(3) {white-space:normal!important;overflow-wrap:anywhere!important;}
+  #app #patientRows td:nth-child(2) {white-space:normal!important;}
+ }
 }
