@@ -1,0 +1,67 @@
+name: Publish verified MediLab X 10.4.20
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-ui-10-4-20.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: medilabx-ui-10420-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build from verified production base and embedded asset
+        run: python3 m/build_ui_10_4_20.py
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Gate production on regression tests
+        run: |
+          node m/qa_10_4_20.cjs /tmp/MediLabX-10.4.20-QA.html
+          node m/qa_desktop_10_4_20.cjs
+      - name: Upload test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: medilabx-10.4.20-desktop-screenshots
+          path: /tmp/medilab20-*.png
+          if-no-files-found: ignore
+      - name: Publish only the tested bytes and guarded manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          m=Path('m/update.json')
+          meta=json.loads(m.read_text())
+          assert meta['version']=='10.4.19' and meta['sha256']=='4b3afd37ad663325c73fc408646d7e2fe30217ddf5ad5e5a8f71c20777b50d87', 'Production manifest changed; refusing to overwrite'
+          data=Path('/tmp/MediLabX-10.4.20-QA.html').read_bytes()
+          target=Path('medilabx-ui-10.4.20/MediLabX.html')
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_bytes(data)
+          meta.update(version='10.4.20',htmlUrl='https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.20/MediLabX.html',sha256=hashlib.sha256(data).hexdigest(),notes=[
+            'Corrected One UI Capsule and Studio colors using the actual application theme.',
+            'Titlebar-safe centered Studio with Overview, Assistant, Content and Preferences tabs.',
+            'Privacy Screen mouse ON/OFF switch in Settings > Appearance; preference persists after restart.',
+            'Preserved original Privacy Screen, clinical records, receipt and update logic.',
+            'Local Now Brief commands only; live AI and media playback remain unchanged.'
+          ])
+          m.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n')
+          print('RELEASE SHA256',meta['sha256'])
+          PY
+          git config user.name "medilab-release-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medilabx-ui-10.4.20/MediLabX.html m/update.json
+          git commit -m "Publish verified MediLab X 10.4.20"
+          git push origin HEAD:main
