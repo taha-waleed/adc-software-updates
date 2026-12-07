@@ -65,3 +65,5 @@ jobs:
           git add medilabx-ui-10.4.20/MediLabX.html m/update.json
           git commit -m "Publish verified MediLab X 10.4.20"
           git push origin HEAD:main
+
+# Retry after Studio mount ordering correction.
