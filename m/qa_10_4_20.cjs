@@ -52,7 +52,7 @@ async function main(){
   for(const [width,height] of sizes){
    const page=await b.newPage({viewport:{width,height}});
    const errors=[];
-   page.on('pageerror',e=>errors.push(e.message));
+   page.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.stack||e.message)});
    // Authenticate through the original login form using a throwaway local account.
    // This isolated browser context contains no actual centre or patient records.
    await page.route('**/*',route=>route.request().url()==='https://medilab-qa.invalid/'?
