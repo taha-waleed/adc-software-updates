@@ -1,15 +1,14 @@
 {
   "schema": 1,
-  "version": "10.4.18",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.18/MediLabX.html",
-  "sha256": "3c2c55cad3145815328073fd57f8c62dead72862fe1069cfa5c90a590e2ea913",
+  "version": "10.4.19",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.19/MediLabX.html",
+  "sha256": "4b3afd37ad663325c73fc408646d7e2fe30217ddf5ad5e5a8f71c20777b50d87",
   "notes": [
-    "Balanced Reception: comfortable field and button sizes, returning patient search remains in the header.",
-    "Restored original styling for unrelated pages instead of globally shrinking controls.",
-    "Daily Summary: date and actions in header, compact eight metrics, centre heading hidden on screen only.",
-    "Daily patient and expense details scroll internally only when needed; original print/PDF heading and totals retained.",
-    "Patients & Receipts retains compact adaptive rows, original actions and internal scrolling.",
-    "Removed unnecessary reserved scrollbar gutters; small windows retain accessible scrolling.",
-    "Existing data, billing, Settings, Gemini, rollback and update functions retained. Back up records before updating."
+    "Adaptive sidebar spacing; full test catalogue remains searchable and scrollable without the expand button.",
+    "Roomier Software Updates and English version history; small windows retain accessible internal scrolling.",
+    "Interactive One UI Capsule with saved local content, previous/next, pause, progress, pin, like, remove and Studio.",
+    "Embedded transparent mouse animation on the existing Privacy Screen. Original unlock behavior retained.",
+    "Live Gemini actions, live news/weather retrieval and direct music playback are not included in this UI update.",
+    "Original clinical data and receipt logic retained. Back up records before updating."
   ]
 }
