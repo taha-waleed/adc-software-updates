@@ -1,14 +1,13 @@
 {
   "schema": 1,
-  "version": "10.4.19",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.19/MediLabX.html",
-  "sha256": "4b3afd37ad663325c73fc408646d7e2fe30217ddf5ad5e5a8f71c20777b50d87",
+  "version": "10.4.20",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.20/MediLabX.html",
+  "sha256": "47db05ccaabaac9a8f971b4d0f602872de965c2a1cf2eacd79309f366cd09fbb",
   "notes": [
-    "Adaptive sidebar spacing; full test catalogue remains searchable and scrollable without the expand button.",
-    "Roomier Software Updates and English version history; small windows retain accessible internal scrolling.",
-    "Interactive One UI Capsule with saved local content, previous/next, pause, progress, pin, like, remove and Studio.",
-    "Embedded transparent mouse animation on the existing Privacy Screen. Original unlock behavior retained.",
-    "Live Gemini actions, live news/weather retrieval and direct music playback are not included in this UI update.",
-    "Original clinical data and receipt logic retained. Back up records before updating."
+    "Corrected One UI Capsule and Studio colors using the actual application theme.",
+    "Titlebar-safe centered Studio with Overview, Assistant, Content and Preferences tabs.",
+    "Privacy Screen mouse ON/OFF switch in Settings > Appearance; preference persists after restart.",
+    "Preserved original Privacy Screen, clinical records, receipt and update logic.",
+    "Local Now Brief commands only; live AI and media playback remain unchanged."
   ]
 }
