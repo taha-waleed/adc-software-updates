@@ -1,0 +1,24 @@
+@layer mlx21 {
+@media screen {
+html body #app aside.sidebar #nav button[data-page] .adc-nav-label {font-size:clamp(14px,calc(12px + .25vh + .10vw),17px)!important;font-weight:400!important;line-height:1.25!important;white-space:normal!important;min-width:0!important;overflow-wrap:normal!important}
+html body #app aside.sidebar #nav button[data-page] {position:relative!important;align-items:center!important;min-width:0!important}
+html body #app #nav button[data-page="settings"]{padding-right:25px!important}
+html body #app #nav button[data-page="settings"] .adc85-notify-dot{display:none!important}
+html body #app #nav button[data-page="settings"] .mlx21-update-dot{position:absolute!important;top:50%!important;right:10px!important;transform:translateY(-50%)!important;display:block!important;width:10px!important;height:10px!important;min-width:10px!important;max-width:10px!important;padding:0!important;margin:0!important;flex:none!important;border-radius:50%!important;border:1px solid #fff!important;background:#51d8ff!important;box-shadow:0 0 0 3px #51d8ff38,0 0 9px #51d8ff80!important;opacity:1!important;visibility:visible!important;pointer-events:none!important;z-index:3!important}
+html body #app #nav button[data-page="settings"] .mlx21-update-dot[hidden]{display:none!important}
+html body #app #adc85NowBrief.mlx19-capsule .mlx19-art :is(svg,path,circle,line,polyline,rect){color:var(--nb20-accent)!important;stroke:var(--nb20-accent)!important;fill:none!important;opacity:1!important;visibility:visible!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body #app #adc85NowBrief.mlx19-capsule .mlx19-controls :is(svg,path,circle,line,polyline,rect){color:var(--nb20-text)!important;stroke:var(--nb20-text)!important;fill:none!important;opacity:1!important;visibility:visible!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body #app #adc85NowBrief.mlx19-capsule :is(.mlx19-art,.mlx19-controls) svg{display:block!important;width:19px!important;height:19px!important;flex:none!important;overflow:visible!important;background:transparent!important}
+html body #app #adc85NowBrief.mlx19-capsule .mlx19-controls button{background:var(--nb20-control)!important;border-color:var(--nb20-line)!important;min-width:34px!important;height:34px!important;box-shadow:none!important}
+html body #app #settings .mlx-pref-design{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important}
+html body #app #settings .mlx-pref-design .mlx-pref-row{background:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--nb20-line)!important;border-radius:0!important;min-height:clamp(54px,7vh,70px)!important;padding:10px 0!important}
+html body #app #settings .mlx-pref-design .mlx-pref-row:has(.mlx-pref-colors){display:none!important}
+html body #app #settings .mlx-pref-design .mlx-pref-row .mlx-pref-switch{box-sizing:border-box!important;display:block!important;position:relative!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;max-width:42px!important;height:24px!important;min-height:24px!important;max-height:24px!important;padding:0!important;margin:0!important;border:1px solid var(--nb20-line)!important;border-radius:999px!important;background:#8191a5!important;box-shadow:none!important;overflow:visible!important}
+html body #app #settings .mlx-pref-design .mlx-pref-row .mlx-pref-switch[aria-checked="true"]{background:#285581!important}
+html body[data-mlx101-mode="dark"] #app #settings .mlx-pref-design .mlx-pref-row .mlx-pref-switch[aria-checked="true"]{background:#477ab5!important}
+html body #app #settings .mlx-pref-design .mlx-pref-row .mlx-pref-switch::before{content:""!important;position:absolute!important;display:block!important;left:3px!important;top:50%!important;width:18px!important;height:18px!important;border-radius:50%!important;background:#fff!important;box-shadow:none!important;transform:translate(0,-50%)!important;margin:0!important}
+html body #app #settings .mlx-pref-design .mlx-pref-row .mlx-pref-switch[aria-checked="true"]::before{transform:translate(16px,-50%)!important}
+html body #app #settings .mlx-pref-design .mlx-pref-row .mlx-pref-switch::after{display:none!important;content:none!important}
+@media(max-height:800px){html body #app aside.sidebar #nav button[data-page] .adc-nav-label{font-size:14px!important}html body #app #settings .mlx-pref-design .mlx-pref-row{min-height:48px!important;padding:7px 0!important}}
+@media(max-width:1100px){html body #app aside.sidebar #nav button[data-page] .adc-nav-label{font-size:14px!important}}
+}}
