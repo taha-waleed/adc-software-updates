@@ -1,0 +1,4 @@
+@layer mlx22{@media screen{
+html body #app aside.sidebar #nav button[data-page] .adc-nav-label{font-size:clamp(14px,calc(13px + .1vw),15px)!important;font-weight:400!important;line-height:1.25!important}
+@media(max-width:1100px),(max-height:800px){html body #app aside.sidebar #nav button[data-page] .adc-nav-label{font-size:14px!important}}
+}}
