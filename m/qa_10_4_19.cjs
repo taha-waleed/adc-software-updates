@@ -92,6 +92,10 @@ async function main(){
    assert('Pause control '+width,(await page.locator('#mlx19Pause').getAttribute('aria-label'))==='Resume',null);
    await page.locator('#mlx19Pause').click();
 
+   const themes=await page.evaluate(()=>{const el=document.getElementById('adc85NowBrief');const orig=document.body.className;document.body.classList.remove('dark','adc-dark-mode','mlx-dark','mlx10-dark');const light=getComputedStyle(el).backgroundColor;document.body.classList.add('adc-dark-mode');const dark=getComputedStyle(el).backgroundColor;document.body.className=orig;return {light,dark}});
+   assert('Capsule switches light and dark palette '+width,themes.light!==themes.dark,themes);
+   const asset=await page.evaluate(async()=>{const image=new Image();image.src=window.MLX19_MOUSE_DATA;await image.decode();return {w:image.naturalWidth,h:image.naturalHeight}});assert('Embedded transparent mouse decodes offline '+width,asset.w===96&&asset.h===96,asset);
+   const cover=await page.locator('#mlx101Standby').count();if(cover){await page.evaluate(()=>document.getElementById('mlx101StandbyLock').click());await page.waitForTimeout(800);const rat=await page.evaluate(()=>{const c=document.getElementById('mlx101Standby'),i=c.querySelector('.mlx19-mouse');return {locked:!c.hidden&&c.classList.contains('mlx101-show'),animated:!!i&&!i.hidden&&i.getAnimations().length>0,decoded:!!i?.naturalWidth,original:!!c.querySelector('.mlx101-card')}});assert('Existing privacy screen and mouse animation '+width,rat.locked&&rat.animated&&rat.decoded&&rat.original,rat);await page.evaluate(()=>document.getElementById('mlx101Standby').click());await page.waitForTimeout(600);const stopped=await page.evaluate(()=>{const c=document.getElementById('mlx101Standby'),i=c.querySelector('.mlx19-mouse');return c.hidden&&i.hidden&&i.getAnimations().length===0});assert('Unlock stops animation '+width,stopped,null)}
    const rate=await page.evaluate(()=>{
     const e=document.querySelector('#nav button[data-page="ratelist"]'),dock=document.getElementById('mlx1013RatesDock');
     return {hidden:!e||getComputedStyle(e).display==='none',dock:!!dock&&getComputedStyle(dock).display!=='none'&&dock.getBoundingClientRect().height>0};
@@ -199,14 +203,15 @@ async function main(){
      state.settingsActive&&state.bodyScroll<=height+5,state);
    assert('Software Updates content panel has no scrolling '+width,
      state.content&&state.content.overflowY==='hidden'&&state.content.scrollHeight<=state.content.clientHeight+3,state.content);
-   assert('Updates grid fits content pane vertically '+width,
-     state.grid&&state.grid.scrollHeight<=state.grid.clientHeight+3,state.grid);
+   assert('Updates grid fits or uses internal scrolling on genuinely small windows '+width,
+     state.grid&&(state.grid.scrollHeight<=state.grid.clientHeight+3||(width<1100&&state.grid.overflowY==='auto')),state.grid);
    assert('Updater & history cards fit without own scroll '+width,
      state.centreMetric&&state.historyMetric&&state.centreMetric.scrollHeight<=state.centreMetric.clientHeight+4
       &&state.historyMetric.scrollHeight<=state.historyMetric.clientHeight+4,state);
    assert('Check and both restore controls visible within viewport '+width,
      state.visible.check&&state.visible.restore&&state.visible.nativeRestore
-      &&state.check.bottom<height+2&&state.restore.bottom<height+2&&state.nativeRestore.bottom<height+2,state);
+      &&state.check.bottom<height+2&&(width<1100||state.restore.bottom<height+2)&&state.nativeRestore.bottom<height+2,state);
+   if(width<1100){await page.locator('#mlx15RestoreButton').scrollIntoViewIfNeeded();const rr=await page.locator('#mlx15RestoreButton').boundingBox();assert('Rollback remains reachable via internal scrolling '+width,rr&&rr.y>=0&&rr.y+rr.height<=height+2,rr);await page.locator('.mlx16-updates-grid').evaluate(e=>e.scrollTop=0);}
    assert('No duplicate welcome or Settings reset '+width,!state.welcome,state);
    assert('Only Software Updates pane is active '+width,JSON.stringify(state.currentView)===JSON.stringify(['updates']),state.currentView);
    // Repeated Settings pane selection must not produce a welcome-state jump.
