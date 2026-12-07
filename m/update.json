@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "10.4.21",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.21/MediLabX.html",
-  "sha256": "5ed16da85a49c4ac17e633d813bd94835b32cc4d3cd53a5fbf59f3b33f73f1b1",
+  "version": "10.4.22",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.22/MediLabX.html",
+  "sha256": "1f5f104234c4a95a3715a5062b8779a1e4f49b3e6c2c2344f93034ec5d35060b",
   "notes": [
-    "Adaptive regular sidebar font based on window dimensions.",
-    "Visible Now Brief SVG controls and icons in both themes.",
-    "Visible Settings update dot synchronized with the native update offer.",
-    "Clean Appearance rows and three identical switches including Privacy Screen mouse.",
-    "Original clinical and update logic retained. Local Now Brief commands unchanged."
+    "Balanced regular sidebar typography capped at 15px; smaller windows stay readable.",
+    "Removed the Alfaaz default card and migrated previously saved Alfaaz music cards.",
+    "Now Brief Kharian weather from MET Norway, updated through a shared public forecast cache; source, forecast time and offline status shown.",
+    "Weather cache refresh scheduled every 30 minutes, subject to provider cache headers and GitHub Actions availability.",
+    "Original clinical, mouse, theme, Studio and update logic retained."
   ]
 }
