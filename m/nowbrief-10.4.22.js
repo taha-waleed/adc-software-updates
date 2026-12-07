@@ -22,7 +22,7 @@ const svg=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[n]+'</svg>';
 function render(){if(!host)return;const a=feed();if(idx>=a.length)idx=0;const c=a.find(x=>x.id===state.pin)||a[idx];displayed=c||null;
 $('mlx19Kicker').textContent='NOW BRIEF · '+(c?.cat||'EMPTY').toUpperCase();$('mlx19Title').textContent=c?.title||'No active content';$('mlx19Desc').textContent=c?.desc||'Open Studio to add or enable content.';$('mlx19Count').textContent=a.length?(a.indexOf(c)+1)+'/'+a.length:'0/0';$('mlx19Pause').innerHTML=svg(paused?'play':'pause');$('mlx19Pause').setAttribute('aria-label',paused?'Resume':'Pause');
 }
-function step(d){const a=feed();if(!a.length)return;idx=(a.indexOf(displayed)+d+a.length)%a.length;state.pin=null;elapsed=0;save();render()}
+function step(d){const a=feed();if(!a.length)return;idx=(a.findIndex(c=>c.id===displayed?.id)+d+a.length)%a.length;state.pin=null;elapsed=0;save();render()}
 function add(title,desc='',cat=cats[2],url=''){if(!title.trim())return false;state.items.push({id:'user-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),cat,title:title.slice(0,150),desc:desc.slice(0,500),url:/^https:\/\//.test(url)?url:''});if(!state.enabled.includes(cat))state.enabled.push(cat);state.pin=null;save();idx=feed().findIndex(x=>x.id===state.items[state.items.length-1].id);elapsed=0;render();library();return true}
 function msg(t){$('mlx19Status').textContent=t}
 function library(){if(!drawer)return;const list=$('mlx19Library');list.replaceChildren();for(const c of feed()){const b=document.createElement('button');b.type='button';b.textContent=(state.pin===c.id?'Pinned · ':'')+c.title;b.onclick=()=>{state.pin=null;idx=feed().findIndex(x=>x.id===c.id);elapsed=0;save();render();details()};list.append(b)}}
