@@ -1,0 +1,72 @@
+name: Publish verified MediLab X 10.4.22
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-ui-10-4-22.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: medilabx-ui-10422-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build from verified production base and embedded asset
+        run: python3 m/build_ui_10_4_22.py
+      - name: Verify live forecast provider and prepare initial cache
+        run: python3 m/refresh_weather_kharian.py
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Gate production on regression tests
+        run: |
+          node m/qa_10_4_22.cjs /tmp/MediLabX-10.4.22-QA.html
+          node m/qa_desktop_10_4_22.cjs
+          node m/qa_weather_10_4_22.cjs
+      - name: Upload test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: medilabx-10.4.22-desktop-screenshots
+          path: /tmp/medilab22-*.png
+          if-no-files-found: ignore
+      - name: Publish only the tested bytes and guarded manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          m=Path('m/update.json')
+          meta=json.loads(m.read_text())
+          assert meta['version']=='10.4.21' and meta['sha256']=='5ed16da85a49c4ac17e633d813bd94835b32cc4d3cd53a5fbf59f3b33f73f1b1', 'Production manifest changed; refusing to overwrite'
+          data=Path('/tmp/MediLabX-10.4.22-QA.html').read_bytes()
+          target=Path('medilabx-ui-10.4.22/MediLabX.html')
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_bytes(data)
+          meta.update(version='10.4.22',htmlUrl='https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.22/MediLabX.html',sha256=hashlib.sha256(data).hexdigest(),notes=[
+            'Balanced regular sidebar typography capped at 15px; smaller windows stay readable.',
+            'Removed the Alfaaz default card and migrated previously saved Alfaaz music cards.',
+            'Now Brief Kharian weather from MET Norway, updated through a shared public forecast cache; source, forecast time and offline status shown.',
+            'Weather cache refresh scheduled every 30 minutes, subject to provider cache headers and GitHub Actions availability.',
+            'Original clinical, mouse, theme, Studio and update logic retained.'
+          ])
+          m.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n')
+          print('RELEASE SHA256',meta['sha256'])
+          PY
+          git config user.name "medilab-release-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medilabx-ui-10.4.22/MediLabX.html m/update.json m/weather-kharian.json
+          git commit -m "Publish verified MediLab X 10.4.22"
+          git push origin HEAD:main
+
+
