@@ -37,14 +37,11 @@ css=(ROOT/'m/ux-10.4.19.css').read_text()
 css+='\n@layer mlx19 {@media screen {#app #adc85NowBrief.mlx19-capsule #mlxAiFeedChip{display:none!important}#mlx101Standby .mlx19-mouse{left:0;top:0}}}'
 once('<head><style id="mlx10418-balanced-css">','<head><style id="mlx10419-adaptive-css">\n'+css+'\n</style><style id="mlx10418-balanced-css">')
 # Asset must be supplied as a reviewed transparent animated WebP before production use.
-asset=ROOT/'m/medilabx-mouse.webp'
-payload=''
-if asset.exists():
- data=asset.read_bytes()
- assert len(data)<1500000 and data[:4]==b'RIFF' and data[8:12]==b'WEBP','Invalid asset'
- payload='<script>window.MLX19_MOUSE_DATA='+json.dumps('data:image/webp;base64,'+base64.b64encode(data).decode())+'</script>'
-else:
- print('BLOCKER: reviewed transparent mouse asset is not present. Staging only.')
+asset=ROOT/'m/medilabx-mouse.webp.b64'
+data=base64.b64decode(asset.read_text().strip(),validate=True)
+assert hashlib.sha256(data).hexdigest()=='6255524efd76b7a591e6a580109ae250c7f460edbeb1048366a767a28c600b91','Mouse asset checksum mismatch'
+assert data[:4]==b'RIFF' and data[8:12]==b'WEBP' and data.count(b'ANMF')==4
+payload='<script>window.MLX19_MOUSE_DATA='+json.dumps('data:image/webp;base64,'+base64.b64encode(data).decode())+'</script>'
 js=(ROOT/'m/nowbrief-10.4.19.js').read_text()
 assert '</script>' not in js
 i=s.lower().rfind('</body>')
