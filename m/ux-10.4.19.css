@@ -1,0 +1,61 @@
+/* 10.4.19 scoped adaptive layout, first important layer */
+@layer mlx19 {
+@media screen {
+#app .sidebar #nav {gap:clamp(4px,1.05vh,12px)!important}
+#app .sidebar #nav button[data-page]{min-height:clamp(35px,4.4vh,48px)!important}
+#app .sidebar #nav :is(.adc-nav-group,.nav-group,.nav-section){margin-top:clamp(5px,1.2vh,14px)!important}
+#app #reception #testResults{overflow-y:auto!important;max-height:clamp(125px,25vh,260px)!important;scrollbar-width:thin!important}
+#app #reception #testResults::-webkit-scrollbar{display:block!important;width:7px!important}
+#app #reception #testResults > .result{display:flex!important}
+#app #reception #mlx10412TestExpand{display:none!important}
+body #app #settings [data-setting-view="updates"] .mlx16-updates-grid{gap:clamp(12px,1.4vw,24px)!important;overflow-y:auto!important;align-content:start!important;grid-template-columns:minmax(0,1fr) minmax(250px,32%)!important}
+body #app #settings .mlx16-updates-main #adc85UpdateCentre{padding:clamp(12px,2vh,24px)!important;gap:clamp(8px,1.65vh,20px)!important}
+body #app #settings #adc85UpdateCentre .mlx1050-updates-header{padding:clamp(12px,2vh,24px)!important}
+body #app #settings #adc85UpdateCentre .mlx1050-updates-header h3{font-size:clamp(15px,1.25vw,22px)!important}
+body #app #settings #adc85UpdateCentre .mlx1050-updates-header p{font-size:clamp(11px,.85vw,14px)!important}
+body #app #settings #adc85UpdateCentre .mlx1050-stat{padding:clamp(8px,1.8vh,20px)!important}
+body #app #settings #adc85UpdateCentre .mlx1050-stat strong{font-size:clamp(14px,1.2vw,20px)!important}
+body #app #settings #adc85UpdateCentre .adc85-update-status{padding:clamp(10px,1.9vh,22px)!important}
+body #app #settings #adc85UpdateCentre :is(.mlx1050-updates-header,.adc85-update-actions) button{min-height:clamp(32px,4.2vh,44px)!important;font-size:clamp(11px,.85vw,14px)!important}
+body #app #settings #mlx15VersionHistory{padding:clamp(12px,2vh,24px)!important}
+body #app #settings #mlx15VersionHistory .mlx15-history-heading{font-size:clamp(15px,1.25vw,22px)!important}
+body #app #settings #mlx15VersionHistory .mlx15-history-sub{font-size:clamp(11px,.85vw,14px)!important}
+body #app #settings #mlx15VersionHistory .mlx15-timeline li{margin-bottom:clamp(8px,2.2vh,26px)!important}
+body #app #settings #mlx15VersionHistory .mlx15-timeline strong{font-size:clamp(12px,1vw,17px)!important}
+body #app #settings #mlx15VersionHistory .mlx15-release-desc{font-size:clamp(11px,.85vw,14px)!important;line-height:1.5!important}
+body #app #settings #mlx15VersionHistory #mlx15RestoreButton{min-height:36px!important;font-size:13px!important}
+body #app #settings #mlx15VersionHistory #mlx15RestoreStatus{font-size:12px!important}
+#app #adc85NowBrief.mlx19-capsule{--nb-bg:#e7effb;--nb-ink:#203d61;--nb-muted:#48617c;--nb-button:#f8fbff;--nb-border:#d6e2f1;--nb-accent:#3269b5;display:flex!important;align-items:center!important;position:relative!important;overflow:hidden!important;isolation:isolate!important;gap:12px!important;padding:10px 14px 12px!important;min-height:68px!important;height:auto!important;border-radius:22px!important;background:var(--nb-bg)!important;color:var(--nb-ink)!important;border:1px solid var(--nb-border)!important;box-shadow:none!important;animation:none!important}
+body:is(.dark,.adc-dark-mode,.mlx-dark,.mlx10-dark) #app #adc85NowBrief.mlx19-capsule,html[data-theme="dark"] #app #adc85NowBrief.mlx19-capsule{--nb-bg:#202f48;--nb-ink:#eff6ff;--nb-muted:#b5c6df;--nb-button:#2d405d;--nb-border:#3a4e69;--nb-accent:#87b8ff}
+#app #adc85NowBrief.mlx19-capsule::before,#app #adc85NowBrief.mlx19-capsule::after{display:none!important}
+#app #adc85NowBrief.mlx19-capsule > .mlx19-legacy{display:none!important}
+#app #adc85NowBrief.mlx19-capsule > .mlx19-shell{display:flex!important;align-items:center!important;gap:12px;width:100%;min-width:0;color:var(--nb-ink)!important}
+#app .mlx19-art{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;background:var(--nb-border);color:var(--nb-accent)!important}
+#app .mlx19-art svg,#app .mlx19-controls svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#app .mlx19-copy{flex:1;min-width:0;cursor:pointer;text-align:left;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:block!important}
+#app .mlx19-copy > span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#app .mlx19-copy .mlx19-kicker{color:var(--nb-muted)!important;font-size:10px!important;letter-spacing:.1em;font-weight:650!important}
+#app .mlx19-copy .mlx19-title{color:var(--nb-ink)!important;font-size:15px!important;font-weight:650!important;margin:3px 0}
+#app .mlx19-copy .mlx19-desc{color:var(--nb-muted)!important;font-size:12px!important;font-weight:400!important}
+#app .mlx19-controls{display:flex;align-items:center;gap:5px;flex:none;color:var(--nb-muted)!important}
+#app .mlx19-controls button{display:flex!important;justify-content:center;align-items:center;gap:5px;min-width:32px!important;height:32px!important;padding:5px 8px!important;background:var(--nb-button)!important;color:var(--nb-ink)!important;border:1px solid var(--nb-border)!important;border-radius:30px!important;box-shadow:none!important;font-size:12px!important}
+#app .mlx19-progress{position:absolute;bottom:0;left:18px;right:18px;height:3px;background:var(--nb-border);cursor:pointer}
+#app .mlx19-progress i{display:block;height:100%;width:0;background:var(--nb-accent);transition:width .15s linear}
+#mlx19Studio{position:fixed;inset:0 0 0 auto;width:min(440px,100vw);height:100dvh;z-index:2147482100;background:var(--panel,#fff)!important;color:var(--ink,#172338)!important;border:0;border-left:1px solid var(--line,#cad6e5);box-shadow:-10px 0 36px #0003;display:flex;flex-direction:column;padding:20px;gap:12px;overflow:auto;box-sizing:border-box}
+#mlx19Studio[hidden]{display:none!important}#mlx19Studio header{display:flex;align-items:center;justify-content:space-between}
+#mlx19Studio h2{font-size:20px;margin:0}#mlx19Studio h3{font-size:15px;margin:8px 0}
+#mlx19Studio p{font-size:13px;line-height:1.5;margin:5px 0}#mlx19Studio label{display:block;font-size:13px;margin:4px 0}
+#mlx19Studio input:not([type=checkbox]),#mlx19Studio textarea,#mlx19Studio select{width:100%;box-sizing:border-box}
+#mlx19Studio .mlx19-row{display:flex;flex-wrap:wrap;gap:7px}#mlx19Studio .mlx19-card{border:1px solid var(--line);padding:12px;border-radius:12px}
+#mlx19Studio .mlx19-status{font-size:12px;color:var(--muted)}#mlx19Studio button{cursor:pointer}
+#mlx101Standby .mlx19-mouse{position:absolute;width:clamp(90px,11vw,160px);height:auto;pointer-events:none;z-index:0;filter:drop-shadow(5px 7px 5px #0007);will-change:transform}
+#mlx101Standby .mlx101-card{z-index:1}
+@media(max-width:1100px),(max-height:740px){
+#app .sidebar #nav{gap:4px!important}
+#app .sidebar #nav button[data-page]{min-height:35px!important}
+body #app #settings #mlx15VersionHistory .mlx15-timeline li{margin-bottom:8px!important}
+body #app #settings .mlx16-updates-main #adc85UpdateCentre{gap:8px!important;padding:12px!important}
+}
+@media(max-width:800px){body #app #settings [data-setting-view="updates"] .mlx16-updates-grid{grid-template-columns:minmax(0,1fr)!important}#app .mlx19-controls .mlx19-count{display:none!important}#app .mlx19-copy .mlx19-desc{display:none!important}#app .mlx19-shell{gap:6px!important}}
+@media(prefers-reduced-motion:reduce){#app .mlx19-progress i{transition:none!important}#mlx101Standby .mlx19-mouse{display:none!important}}
+}}
