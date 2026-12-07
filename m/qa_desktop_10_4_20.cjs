@@ -1,0 +1,31 @@
+const fs=require('node:fs'),{chromium}=require('playwright');
+const source=fs.readFileSync('/tmp/MediLabX-10.4.20-QA.html','utf8');
+function check(n,v,d){if(!v)throw Error('FAIL '+n+' '+JSON.stringify(d));console.log('PASS '+n)}
+(async()=>{const b=await chromium.launch({args:['--no-sandbox']});try{
+for(const [width,height] of [[1920,1080],[1536,900],[1280,760],[990,700]]){
+const p=await b.newPage({viewport:{width,height}});let errors=[];p.on('pageerror',e=>errors.push(e.message));
+await p.route('**/*',r=>r.request().url()==='https://medilab-qa.invalid/?medilabDesktop=1'?r.fulfill({contentType:'text/html; charset=utf-8',body:source}):r.abort());
+const login=async()=>{await p.goto('https://medilab-qa.invalid/?medilabDesktop=1',{waitUntil:'domcontentloaded'});await p.waitForTimeout(3500);await p.evaluate(()=>{db.users=[{name:'Synthetic QA',username:'QA_TEST_ADMIN',password:'QA_TEST_ONLY_10416',role:'admin'}];localStorage.setItem(KEY,JSON.stringify(db));document.getElementById('adcBackProfiles').click();[...document.querySelectorAll('#adcUserTiles .adc-profile-tile')].find(e=>e.textContent.includes('Synthetic QA')).click();document.getElementById('loginPass').value='QA_TEST_ONLY_10416';document.getElementById('loginForm').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))});await p.waitForTimeout(650);check('desktop login '+width,await p.locator('#app').evaluate(e=>e.classList.contains('authenticated')))};
+const appearance=async()=>{await p.locator('#nav button[data-page=settings]').click();await p.evaluate(()=>document.querySelector('#settings [data-px-key=appearance]').click());await p.waitForTimeout(250)};
+const reception=async()=>{await p.locator('#nav button[data-page=reception]').click();await p.waitForTimeout(100)};
+const metrics=()=>p.evaluate(()=>{const $=id=>document.getElementById(id),r=e=>{const q=e.getBoundingClientRect();return {top:q.top,bottom:q.bottom,left:q.left,right:q.right,height:q.height}},color=(e)=>({bg:getComputedStyle(e).backgroundColor,fg:getComputedStyle(e).color,fill:getComputedStyle(e).webkitTextFillColor});const d=$('mlx19Studio'),body=d.querySelector('.mlx20-body'),header=d.querySelector('header'),foot=d.querySelector('footer');return {mode:document.body.dataset.mlx101Mode,bar:r($('adc85Titlebar')),dialog:r(d),header:r(header),footer:r(foot),close:r($('mlx19Close')),body:r(body),bodyScroll:body.scrollHeight,bodyClient:body.clientHeight,windowH:innerHeight,windowW:innerWidth,capsule:color($('adc85NowBrief')),title:color($('mlx19Title')),desc:color($('mlx19Desc')),art:color($('adc85NowBrief').querySelector('.mlx19-art')),studio:color(d),card:color(d.querySelector('.mlx19-card')),input:color($('mlx19Custom')),button:color($('mlx19Add')),link:color($('mlx19Link')),backdrop:!$('mlx20Backdrop').hidden,panes:[...d.querySelectorAll('[data-mlx20-pane]:not([hidden])')].map(e=>e.dataset.mlx20Pane),outer:document.body.scrollHeight}});
+const bounded=m=>m.bar.height>0&&m.dialog.top>=m.bar.bottom+5&&m.dialog.bottom<=m.windowH-5&&m.dialog.left>=0&&m.dialog.right<=m.windowW&&m.close.top>=m.bar.bottom&&m.footer.bottom<=m.dialog.bottom+1&&m.body.top>=m.header.bottom&&m.body.bottom<=m.footer.top+1&&m.backdrop;
+await login();
+for(const mode of ['light','dark','light']){
+await appearance();await p.locator(mode==='dark'?'#mlxPrefDark':'#mlxPrefLight').click();await reception();await p.locator('#mlx19StudioBtn').click();
+let m=await metrics();check('desktop studio fits titlebar '+width+' '+mode,bounded(m),m);
+const dark=mode==='dark';check('actual palette '+width+' '+mode,m.mode===mode&&m.capsule.bg===(dark?'rgb(33, 52, 78)':'rgb(231, 239, 251)')&&m.studio.bg===(dark?'rgb(24, 38, 56)':'rgb(249, 251, 254)')&&m.title.fg===(dark?'rgb(238, 245, 255)':'rgb(24, 44, 69)')&&m.title.fg===m.title.fill&&m.input.fg===m.input.fill&&m.button.fg===m.button.fill&&m.art.fg===(dark?'rgb(138, 186, 255)':'rgb(36, 91, 158)'),m);
+for(const tab of ['assistant','content','preferences','overview']){await p.locator('#mlx20Tab-'+tab).click();m=await metrics();check('tab stays bounded '+width+' '+mode+' '+tab,bounded(m)&&m.panes.length===1&&m.panes[0]===tab,m)}
+await p.screenshot({path:'/tmp/medilab20-'+width+'-'+mode+'.png'});
+await p.keyboard.press('Escape');check('Escape dismisses Studio and backdrop '+width,!(await p.locator('#mlx19Studio').isVisible())&&!(await p.locator('#mlx20Backdrop').isVisible()));
+}
+await appearance();const toggle=p.locator('#mlx20RatToggle');check('rat setting visible and enabled '+width,await toggle.isVisible()&&(await toggle.getAttribute('aria-checked'))==='true');await toggle.click();check('rat OFF persists '+width,(await toggle.getAttribute('aria-checked'))==='false'&&(await p.evaluate(()=>localStorage.getItem('mlx20_privacy_mouse_enabled')))==='off');
+await reception();await p.locator('#mlx19StudioBtn').click();await p.evaluate(()=>document.getElementById('mlx101StandbyLock').click());await p.waitForTimeout(800);
+const rat=()=>p.evaluate(()=>{const c=document.getElementById('mlx101Standby'),i=c.querySelector('.mlx19-mouse');return {lock:!c.hidden&&c.classList.contains('mlx101-show'),hidden:i.hidden,src:i.hasAttribute('src'),anim:i.getAnimations().length,card:!!c.querySelector('.mlx101-card'),studio:document.getElementById('mlx19Studio').hidden,backdrop:document.getElementById('mlx20Backdrop').hidden}});
+let m=await rat();check('lock closes Studio, OFF prevents animation '+width,m.lock&&m.hidden&&!m.src&&!m.anim&&m.card&&m.studio&&m.backdrop,m);
+await p.evaluate(()=>document.getElementById('mlx101Standby').click());await p.waitForTimeout(600);
+await login();await appearance();check('OFF survived reload '+width,(await toggle.getAttribute('aria-checked'))==='false');await toggle.click();await reception();await p.evaluate(()=>document.getElementById('mlx101StandbyLock').click());await p.waitForTimeout(800);m=await rat();check('ON restores animation '+width,m.lock&&!m.hidden&&m.src&&m.anim>0&&m.card,m);
+await p.evaluate(()=>document.getElementById('mlx101Standby').click());await p.waitForTimeout(600);m=await rat();check('unlock stops animation '+width,!m.lock&&m.hidden&&!m.src&&!m.anim,m);
+check('no new JS errors '+width,!errors.some(e=>/mlx20|mlx19|TypeError|Unexpected Studio/.test(e)),errors);await p.close();
+}
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});
