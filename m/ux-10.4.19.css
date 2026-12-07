@@ -59,3 +59,28 @@ body #app #settings .mlx16-updates-main #adc85UpdateCentre{gap:8px!important;pad
 @media(max-width:800px){body #app #settings [data-setting-view="updates"] .mlx16-updates-grid{grid-template-columns:minmax(0,1fr)!important}#app .mlx19-controls .mlx19-count{display:none!important}#app .mlx19-copy .mlx19-desc{display:none!important}#app .mlx19-shell{gap:6px!important}}
 @media(prefers-reduced-motion:reduce){#app .mlx19-progress i{transition:none!important}#mlx101Standby .mlx19-mouse{display:none!important}}
 }}
+@layer mlx19 {
+@media screen and (max-height:900px){
+ #app .sidebar #nav {gap:4.5px!important}
+ #app .sidebar #nav button[data-page]{min-height:35px!important}
+ #app .sidebar #nav :is(.adc-nav-group,.nav-group,.nav-section){margin-top:5px!important}
+ body #app #settings #mlx15VersionHistory .mlx15-timeline li{margin-bottom:9px!important}
+ body #app #settings .mlx16-updates-main #adc85UpdateCentre{padding:13px!important;gap:9px!important}
+ body #app #settings #adc85UpdateCentre .mlx1050-updates-header{padding:12px!important}
+ body #app #settings #adc85UpdateCentre .mlx1050-stat{padding:9px!important}
+ body #app #settings #adc85UpdateCentre .adc85-update-status{padding:10px!important}
+ body #app #settings #mlx15VersionHistory{padding:13px!important}
+}
+@media screen and (max-height:760px){
+ #app .sidebar #nav{gap:4px!important}
+ body #app #settings #mlx15VersionHistory .mlx15-timeline li{margin-bottom:7px!important}
+ body #app #settings #mlx15VersionHistory .mlx15-release-desc{font-size:10.5px!important;line-height:1.3!important}
+ body #app #settings #mlx15VersionHistory #mlx15RestoreStatus{font-size:10px!important}
+ body #app #settings #mlx15VersionHistory .mlx15-history-heading{font-size:15px!important}
+ body #app #settings #mlx15VersionHistory{padding:11px!important}
+ body #app #settings .mlx16-updates-main #adc85UpdateCentre{padding:11px!important;gap:7px!important}
+ body #app #settings #adc85UpdateCentre .mlx1050-updates-header{padding:11px!important}
+ body #app #settings #adc85UpdateCentre .mlx1050-stat{padding:8px!important}
+ body #app #settings #adc85UpdateCentre .adc85-update-status{padding:9px!important}
+}
+}
