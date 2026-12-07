@@ -84,3 +84,12 @@ body #app #settings .mlx16-updates-main #adc85UpdateCentre{gap:8px!important;pad
  body #app #settings #adc85UpdateCentre .adc85-update-status{padding:9px!important}
 }
 }
+@layer mlx19 {@media screen and (max-height:900px){
+body #app #settings #mlx15VersionHistory .mlx15-timeline li{margin-bottom:6px!important}
+body #app #settings #mlx15VersionHistory .mlx15-release-desc{line-height:1.3!important}
+body #app #settings #mlx15VersionHistory #mlx15RestoreStatus{font-size:11px!important}
+body #app #settings #mlx15VersionHistory{padding:11px!important}
+body #app #settings .mlx16-updates-main #adc85UpdateCentre{gap:7px!important;padding:11px!important}
+body #app #settings #adc85UpdateCentre .mlx1050-updates-header{padding:10px!important}
+body #app #settings #adc85UpdateCentre .mlx1050-stat{padding:8px!important}
+}}
