@@ -1,0 +1,29 @@
+name: MediLab X 10.4.19 staging QA (no production publish)
+on:
+  push:
+    branches: [staging/medilabx-10.4.19]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build staged HTML
+        run: python3 m/build_ui_10_4_19.py
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Run UI and regression tests
+        run: node m/qa_10_4_19.cjs /tmp/MediLabX-10.4.19-QA.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: medilabx-10.4.19-staging
+          path: /tmp/MediLabX-10.4.19-QA.html
