@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "10.4.22",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.22/MediLabX.html",
-  "sha256": "1f5f104234c4a95a3715a5062b8779a1e4f49b3e6c2c2344f93034ec5d35060b",
+  "version": "10.4.23",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.23/MediLabX.html",
+  "sha256": "83248a1c2f67db1ea0a9dbb2b96bb05ac0613ff6e14c43a7ea867720a427f07d",
   "notes": [
-    "Balanced regular sidebar typography capped at 15px; smaller windows stay readable.",
-    "Removed the Alfaaz default card and migrated previously saved Alfaaz music cards.",
-    "Now Brief Kharian weather from MET Norway, updated through a shared public forecast cache; source, forecast time and offline status shown.",
-    "Weather cache refresh scheduled every 30 minutes, subject to provider cache headers and GitHub Actions availability.",
-    "Original clinical, mouse, theme, Studio and update logic retained."
+    "Selected Side List layout with Saved Expenses, add and delete shortcuts, and one-click amount entry.",
+    "Saved names are stored separately in the existing local database; removing a shortcut preserves expense history.",
+    "Red expenses and discounts, green positive cash, red negative cash, and amber outstanding balances across financial screens.",
+    "Restored blue active sidebar tile and modest adaptive typography.",
+    "Existing financial calculations, patient records, printing, weather and privacy controls retained."
   ]
 }
