@@ -1,0 +1,9 @@
+@layer mlx24 {
+@media screen{
+html body #app aside.sidebar #nav{gap:clamp(3px,.6vh,6px)!important}
+html body #app aside.sidebar #nav button[data-page]:not([data-page="ratelist"]){min-height:clamp(30px,3.7vh,40px)!important;height:auto!important;max-height:none!important;padding:6px 11px!important;margin:0 2px!important;gap:9px!important;border-radius:10px!important;flex:0 0 auto!important}
+html body #app aside.sidebar #nav .ml-nav-group{margin:clamp(5px,.9vh,10px) 0 2px!important;padding:4px 9px!important}
+@media(max-height:800px){html body #app aside.sidebar #nav button[data-page]:not([data-page="ratelist"]){min-height:30px!important;padding:4px 9px!important}html body #app aside.sidebar #nav{gap:3px!important}}
+@media(max-width:900px){html body #app aside.sidebar #nav button[data-page]:not([data-page="ratelist"]){padding:5px!important;justify-content:center!important}}
+html body #app :is(.mlx23-money-red,.mlx23-money-green,.mlx23-money-amber),html body #mlxLedgerOverlay :is(.mlx23-money-red,.mlx23-money-green,.mlx23-money-amber){font-weight:inherit!important}
+}}
