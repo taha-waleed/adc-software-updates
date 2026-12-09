@@ -1,0 +1,72 @@
+name: Publish verified MediLab X 10.4.23
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-ui-10-4-23.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: medilabx-ui-10422-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build from verified production base and embedded asset
+        run: python3 m/build_ui_10_4_23.py
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Gate production on regression tests
+        run: |
+          node m/qa_10_4_23.cjs /tmp/MediLabX-10.4.23-QA.html
+          node m/qa_desktop_10_4_23.cjs
+          node m/qa_weather_10_4_23.cjs
+          node m/qa_expenses_10_4_23.cjs
+      - name: Upload test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: medilabx-10.4.23-desktop-screenshots
+          path: /tmp/medilab23-*.png
+          if-no-files-found: ignore
+      - name: Publish only the tested bytes and guarded manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          m=Path('m/update.json')
+          meta=json.loads(m.read_text())
+          assert meta['version']=='10.4.22' and meta['sha256']=='1f5f104234c4a95a3715a5062b8779a1e4f49b3e6c2c2344f93034ec5d35060b', 'Production manifest changed; refusing to overwrite'
+          data=Path('/tmp/MediLabX-10.4.23-QA.html').read_bytes()
+          target=Path('medilabx-ui-10.4.23/MediLabX.html')
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_bytes(data)
+          meta.update(version='10.4.23',htmlUrl='https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.23/MediLabX.html',sha256=hashlib.sha256(data).hexdigest(),notes=[
+            'Selected Side List layout with Saved Expenses, add and delete shortcuts, and one-click amount entry.',
+            'Saved names are stored separately in the existing local database; removing a shortcut preserves expense history.',
+            'Red expenses and discounts, green positive cash, red negative cash, and amber outstanding balances across financial screens.',
+            'Restored blue active sidebar tile and modest adaptive typography.',
+            'Existing financial calculations, patient records, printing, weather and privacy controls retained.'
+          ])
+          m.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n')
+          print('RELEASE SHA256',meta['sha256'])
+          PY
+          git config user.name "medilab-release-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medilabx-ui-10.4.23/MediLabX.html m/update.json
+          git commit -m "Publish verified MediLab X 10.4.23"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+
