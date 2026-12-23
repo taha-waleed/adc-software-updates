@@ -94,6 +94,7 @@
  .mlx1050-updates-header button{--b30-bg:#fff;--b30-fg:#173d67;--b30-edge:#bfcedd;--b30-hover:#ecf4fc;--b30-press:#dae8f6}
  #mlx19Link{padding:6px 10px!important}
 
+ #app .sidebar #nav button[data-page]:is(.active,[aria-current=page]) .adc-nav-label{font-weight:600!important}
  /* Dark taskbar. Keep its existing width and the same keyboard and click targets.
     Selected rows invert to match the light print control. */
  #app .sidebar :is(#nav button[data-page],#mlx1013RatesDock,#logoutBtn) {
@@ -138,7 +139,7 @@
   }
   #patients .table-wrap :is(th,td){padding-inline:4px!important}
   #patients .table-wrap th{font-size:10.5px!important;white-space:normal!important}
-  #patients .table-wrap th:nth-child(1){width:63px!important}
+  #patients .table-wrap th:nth-child(1){width:68px!important}
   #patients .table-wrap th:nth-child(2){width:clamp(77px,calc(13vw - 88px),106px)!important}
   #patients .table-wrap th:nth-child(3){width:clamp(88px,calc(19vw - 155px),128px)!important}
   #patients .table-wrap th:nth-child(4){width:86px!important}
@@ -150,12 +151,15 @@
     width:var(--b30-actions)!important;min-width:var(--b30-actions)!important;
   }
   #patientRows td:not(:last-child){white-space:normal!important;overflow-wrap:anywhere!important}
+  #patientRows td:nth-child(2) .px-time{display:block!important;white-space:nowrap!important}
   #patientRows .actions{gap:3px!important}
   #patientRows .actions button{padding-inline:clamp(3px,calc(1.4vw - 15px),6px)!important}
   #patientRows .actions [data-edit-patient]{min-width:24px!important}
+  #patientRows .actions [data-patient-info] svg.mlx30-icon{display:none!important}
  }
- @media(max-width:1410px) {
-  #patientRows .actions :is([data-wa-patient],[data-patient-info]) svg.mlx30-icon{display:none!important}
+ @media(max-width:1420px) {
+  #patientRows .actions [data-wa-patient] svg.mlx30-icon{display:none!important}
+  #patientRows .actions button{padding-inline:4px!important}
  }
  /* Keep desktop navigation from consuming its final row around the 800px breakpoint. */
  @media(min-width:901px) and (min-height:781px) and (max-height:850px){

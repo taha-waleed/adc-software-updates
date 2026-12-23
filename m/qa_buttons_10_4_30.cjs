@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const url='https://medilab-qa.invalid/?medilabDesktop=1';
-const source=fs.readFileSync(process.argv[2]||'medilabx-ui-10.4.29/MediLabX.html','utf8');
+const source=fs.readFileSync(process.argv[2]||'/tmp/MediLabX-10.4.30-QA.html','utf8');
 const out='/tmp/control-views/';
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
@@ -93,8 +93,9 @@ fs.mkdirSync(out,{recursive:true});
    console.log('Geometry',JSON.stringify(m));results.push(m);
   }
   for(const m of results){
+   assert(m.navClip.length===0&&m.navOverflow<=2,JSON.stringify(m));
    assert(m.buttons===7&&m.oneLine&&m.clipped===0&&m.navSelected===1,JSON.stringify(m));
-   if(m.w>=1280)assert(m.over<=0&&m.scroll<=1,JSON.stringify(m));
+   if(m.w>=1280)assert(m.over<=-5&&m.scroll<=1,JSON.stringify(m));
   }
   console.log('PASS action placement and taskbar selection across 9 sizes');
   for(const [name,controls] of Object.entries(views)){
