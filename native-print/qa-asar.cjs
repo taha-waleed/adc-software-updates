@@ -1,0 +1,17 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path'),crypto=require('node:crypto');
+const {parse,read,make,revise,integrity}=require('./patch.js');
+const fixture=fs.readFileSync(process.argv[2]||path.join(__dirname,'original-print-handler.txt'),'utf8');
+const main=fixture.includes('main/m/update.json')?fixture:"const DEFAULT_SOURCE='main/m/update.json';let isAuthenticated=true;function config(){} function save(){} function bind(){\n"+fixture+"}\n";
+const changed=revise(main);
+assert(changed.includes('MLX_RECEIPT_DIRECT_PRINT_20261223'));
+assert.throws(()=>revise(main.replace('Invalid or oversized print preview','Other code')));
+assert.equal(revise(main.replace(/\n/g,'\r\n')).replace(/\r\n/g,'\n'),changed);
+const body=Buffer.from(main),other=Buffer.from('unchanged clinical HTML and updater bridge');
+const index={files:{'main.js':{offset:'0',size:body.length,integrity:integrity(body,{hash:'a'.repeat(64),blockSize:4194304})},'index.html':{offset:String(body.length),size:other.length}}};
+const j=Buffer.from(JSON.stringify(index)),padded=(j.length+3)&~3,n=8+padded,h=Buffer.alloc(8+n);
+h.writeUInt32LE(4,0);h.writeUInt32LE(n,4);h.writeUInt32LE(4+padded,8);h.writeUInt32LE(j.length,12);j.copy(h,16);
+const original=parse(Buffer.concat([h,body,other]));const patched=parse(make(original,Buffer.from(changed)));
+assert(read(patched,'index.html').equals(other));assert.equal(read(patched,'main.js').toString(),changed);
+assert(read(patched,'receipt-print-preload.js').equals(fs.readFileSync(path.join(__dirname,'receipt-print-preload.js'))));
+assert.equal(patched.index.files['main.js'].integrity.hash,crypto.createHash('sha256').update(changed).digest('hex'));
+console.log('PASS exact native handler patch, CRLF, unknown handler rejection, ASAR integrity and unchanged clinical payload');
