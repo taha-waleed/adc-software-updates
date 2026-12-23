@@ -1,0 +1,93 @@
+name: Publish verified MediLab X 10.4.26
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-ui-10-4-26.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: medilabx-ui-10422-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build from verified production HTML
+        run: python3 m/build_ui_10_4_26.py
+      - name: Native receipt bridge and archive unit checks
+        run: |
+          node native-print/qa-native.cjs
+          node native-print/qa-asar.cjs
+      - name: Install Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+      - name: Verify receipts in Chromium
+        run: |
+          node m/qa_receipts_10_4_26.cjs
+          for w in 58 80; do
+            test "$(pdfinfo /tmp/medilab26-both-$w.pdf | awk '/^Pages:/{print $2}')" = 2
+            test "$(pdfinfo /tmp/medilab26-patient-$w.pdf | awk '/^Pages:/{print $2}')" = 1
+            test "$(pdfinfo /tmp/medilab26-centre-$w.pdf | awk '/^Pages:/{print $2}')" = 1
+          done
+      - name: Upload receipt samples
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: medilabx-10.4.26-receipt-proof
+          path: |
+            /tmp/medilab26-*.png
+            /tmp/medilab26-*.pdf
+          if-no-files-found: ignore
+      - name: Retain full previous clinical and layout regression checks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          for n in ['qa','qa_desktop','qa_weather','qa_expenses']:
+              s=Path(f'm/{n}_10_4_24.cjs').read_text().replace('/tmp/MediLabX-10.4.24-QA.html','/tmp/MediLabX-10.4.26-QA.html')
+              s=s.replace("['v10.4.24','v10.4.23','v10.4.22','v10.4.21','v10.4.20']","['v10.4.26','v10.4.25','v10.4.24','v10.4.23','v10.4.22']")
+              Path(f'm/{n}_10_4_26.cjs').write_text(s)
+          PY
+          node m/qa_10_4_26.cjs /tmp/MediLabX-10.4.26-QA.html &
+          main_checks=$!
+          node m/qa_desktop_10_4_26.cjs &
+          desktop_checks=$!
+          node m/qa_weather_10_4_26.cjs
+          node m/qa_expenses_10_4_26.cjs
+          wait "$main_checks"
+          wait "$desktop_checks"
+      - name: Publish tested HTML and guarded update manifest
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          p=Path('m/update.json')
+          meta=json.loads(p.read_text())
+          assert meta['version']=='10.4.25' and meta['sha256']=='0c3087634c0238c2da7e54c542d40702c2b3b79736ee8016067d2741783f8679'
+          data=Path('/tmp/MediLabX-10.4.26-QA.html').read_bytes()
+          assert hashlib.sha256(data).hexdigest()=='4cd301053e72f7183ad8d318e07dfcc01c8cf02fd51f10da471a2a83a6f99e5d'
+          target=Path('medilabx-ui-10.4.26/MediLabX.html')
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_bytes(data)
+          meta.update(version='10.4.26',htmlUrl='https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.26/MediLabX.html',sha256=hashlib.sha256(data).hexdigest(),notes=[
+           'Restored the classic receipt layout on both copies, with labels on the left and amounts on the right. Removed the billing box and row lines.',
+           'Retained the clear thermal fonts, 58 mm and 80 mm options, billing calculations and Print Both behaviour.',
+           'The existing Windows direct print patch remains compatible.'
+          ])
+          p.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n')
+          PY
+          git config user.name "medilab-release-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add medilabx-ui-10.4.26/MediLabX.html m/update.json
+          git commit -m "Publish verified MediLab X 10.4.26"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
