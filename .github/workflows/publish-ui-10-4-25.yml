@@ -87,3 +87,5 @@ jobs:
           git commit -m "Publish verified MediLab X 10.4.25"
           git pull --rebase origin main
           git push origin HEAD:main
+
+# Repeat verified build with explicit print fixture reset.
