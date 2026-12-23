@@ -1,0 +1,11 @@
+on('openPrintPreview', async (_event, html) => {
+ try {
+  const markup=String(html||'');
+  if(!markup.trim() || Buffer.byteLength(markup,'utf8')>1024*1024) return {ok:false,error:'Invalid or oversized print preview'};
+  const child=new BrowserWindow({width:630,height:800,minWidth:360,minHeight:420,autoHideMenuBar:true,backgroundColor:'#ffffff',title:'MediLab X • Print Preview',parent:win||undefined,webPreferences:{sandbox:true,nodeIntegration:false,contextIsolation:true,webSecurity:true}});
+  child.removeMenu();
+  child.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+  await child.loadURL('data:text/html;charset=utf-8,'+encodeURIComponent(markup));
+  return {ok:true};
+ }catch(e){return {ok:false,error:String(e?.message||e)}}
+});
