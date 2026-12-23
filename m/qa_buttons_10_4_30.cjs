@@ -55,6 +55,10 @@ fs.mkdirSync(out,{recursive:true});
   for(const key of ['expenses','patients','reception']){await nav(key);await snapshot('dark-'+key)}
   await click('#mlx19StudioBtn');await snapshot('dark-studio');await click('#mlx19Close');
   await p.setViewportSize({width:990,height:700});await snapshot('small');
+  await p.setViewportSize({width:1280,height:760});await nav('settings');await settings('appearance');await click('#mlxPrefLight');
+  await nav('reception');await click('#mlx1013RatesDock');await snapshot('rates');
+  await click('#mlx108Rates [data-r108=close]');
+  await nav('patients');await click('#patientRows [data-detail]');await snapshot('detail');
   assert.deepEqual(errors,[]);
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

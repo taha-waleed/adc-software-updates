@@ -1,0 +1,134 @@
+/* Shared receipt-toolbar treatment. The first layer wins over older important
+   screen skins. No print rules, listeners, generated layout or form changes. */
+@layer mlx30 {
+@media screen {
+ body {
+  --b30-paper:#fff; --b30-text:#203750; --b30-line:#bfcedd;
+  --b30-over:#ecf4fc; --b30-overline:#849fbb; --b30-down:#dae8f6;
+  --b30-main:#173d67; --b30-main-over:#204e80; --b30-main-down:#102f52;
+  --b30-focus:#11798b; --b30-inactive:#64758a; --b30-off:#edf1f6;
+  --b30-warn:#a12438; --b30-warnbg:#fffafb; --b30-warnline:#e6b7bf; --b30-warnover:#ffe9ec;
+  --b30-positive:#116643; --b30-posbg:#f6fdf9; --b30-posline:#a6d9c0; --b30-posover:#e3f6ec;
+ }
+ body[data-mlx101-mode="dark"] {
+  --b30-paper:#223750; --b30-text:#eff6ff; --b30-line:#455f7c;
+  --b30-over:#2b4664; --b30-overline:#7295bb; --b30-down:#365777;
+  --b30-main:#305e91; --b30-main-over:#396ca3; --b30-main-down:#274f7f;
+  --b30-focus:#7be4ed; --b30-inactive:#a2b4c9; --b30-off:#1c2d42;
+  --b30-warn:#ffb7c1; --b30-warnbg:#412736; --b30-warnline:#8d495c; --b30-warnover:#592f40;
+  --b30-positive:#99edc6; --b30-posbg:#153b36; --b30-posline:#3b7969; --b30-posover:#245349;
+ }
+
+ /* Paint the controls in place. Keep the compact dimensions of each table and
+    toolbar. Cards, chart columns, swatches, switches and window chrome own
+    their interactions, as do the clock and the staff sign-in screen. */
+ :where(button,.px-more>summary,#mlx19Link):not(:where(
+   #adcWelcome *,#loginScreen *,#adc85Titlebar *, .adc85-winbuttons *,#mlx101Standby *,#mlx101StandbyLock,
+   .adc-profile-tile,.adc-my-profile,.adc-settings-item,.adc-mode-switch,.adc-side-trigger,.ml10-layout-card,
+   [role=switch],.mlx-pref-switch,.mlx-pref-color,[data-mlx-quick],.mlx-theme-option,
+   .stat,.mlx-bar,.mlx-recent-item,.mlx-kpi-action,#mlx19Open,#mlxClockWidget,#mlxCalDays *,
+   #mlxAiFeedChip,#mlxDarkMode,[data-print-copy],#receiptSettingsToggle
+ )) {
+  --b30-bg:var(--b30-paper); --b30-fg:var(--b30-text); --b30-edge:var(--b30-line);
+  --b30-hover:var(--b30-over); --b30-ring:var(--b30-overline); --b30-press:var(--b30-down);
+  box-sizing:border-box!important;
+  background:var(--b30-bg)!important; border:1px solid var(--b30-edge)!important;
+  border-radius:8px!important; box-shadow:none!important; text-shadow:none!important; filter:none!important;
+  color:var(--b30-fg)!important; -webkit-text-fill-color:currentColor!important;
+  font-family:"Samsung Sans","Segoe UI",Arial,sans-serif!important;
+  font-weight:var(--b30-weight,600)!important; letter-spacing:normal!important;
+  text-transform:none!important; text-decoration:none!important;
+  transition:background-color .13s ease,border-color .13s ease,color .13s ease!important;
+  cursor:pointer!important;
+  &:not(:disabled,[aria-disabled=true]):hover {
+   background:var(--b30-hover)!important; border-color:var(--b30-ring)!important;
+   box-shadow:none!important; transform:none!important;
+  }
+  &:not(:disabled,[aria-disabled=true]):active {background:var(--b30-press)!important}
+  &:focus-visible {outline:2px solid var(--b30-focus)!important;outline-offset:2px!important}
+  &:is(:disabled,[aria-disabled=true]) {
+   background:var(--b30-off)!important; color:var(--b30-inactive)!important;
+   border-color:var(--b30-line)!important; cursor:not-allowed!important;opacity:1!important;
+  }
+  & :where(svg,span,b,strong,i) {
+    color:inherit!important; -webkit-text-fill-color:currentColor!important; text-shadow:none!important;
+  }
+ }
+ button svg.mlx30-plus {display:inline-block!important;vertical-align:-2px!important;pointer-events:none!important;flex:none!important;stroke:currentColor!important;fill:none!important;width:14px!important;height:14px!important}
+ /* Main actions and the selected segment use the navy Print Both treatment. */
+ button:is(.primary,.adc85-pro-cta,#quickReception,#mlx19Add,#mlx19Send,#ml10AiSend,#mlx106-confirm-yes,
+   #adcAiForm [type=submit],.is-on,.active,[aria-current=page],[aria-selected=true],[aria-pressed=true]),
+ .px-more[open]>summary {
+  --b30-bg:var(--b30-main); --b30-fg:white; --b30-edge:var(--b30-main);
+  --b30-hover:var(--b30-main-over); --b30-ring:var(--b30-main-over); --b30-press:var(--b30-main-down);
+ }
+ body[data-mlx101-mode=dark] button:is(.primary,#quickReception,.is-on,.active,[aria-selected=true],[aria-pressed=true]){
+  --b30-edge:#5384b3; --b30-ring:#8eb7dc;
+ }
+ /* Preserve editor cues and the separate meanings of destructive and contact actions. */
+ button:is([data-word-command=bold],[data-richcmd=bold]) {--b30-weight:800}
+ button:is([data-word-command=underline],[data-richcmd=underline]) {text-decoration:underline!important}
+ button:is([data-word-command=italic],[data-richcmd=italic]) {font-style:italic!important}
+ button:is(.adc-wa-btn,[data-wa-patient]){
+  --b30-bg:var(--b30-posbg); --b30-fg:var(--b30-positive); --b30-edge:var(--b30-posline);
+  --b30-hover:var(--b30-posover); --b30-ring:var(--b30-positive); --b30-press:var(--b30-posover);
+ }
+ body button:is(.danger:not([data-user-access]),#mlx19Remove,#mlx-clear-history,#mlx23SavedDelete,
+   .mlx23-deleting .mlx23-saved-name,.mlx23-saved-row .mlx23-iconbtn) {
+  --b30-bg:var(--b30-warnbg); --b30-fg:var(--b30-warn); --b30-edge:var(--b30-warnline);
+  --b30-hover:var(--b30-warnover); --b30-ring:var(--b30-warn); --b30-press:var(--b30-warnover);
+ }
+ body button:is(#adcDeleteConfirm,#adcSafeConfirmYes,#ml10DelConfirm,[data-r108=confirm-delete],#mlx23SavedDelete[aria-pressed=true]) {
+  --b30-bg:#a32d40; --b30-fg:white; --b30-edge:#a32d40;
+  --b30-hover:#8b2133; --b30-ring:#d58992; --b30-press:#761b2b;
+ }
+ /* Avoid a second box around a group of outlined buttons. */
+ :is(.mlx-switch,.medilab-scan-buttons,.mlx-pref-segment,.mlx20-tabs,.px-admin-tabs,.mlx-notif-tabs) {
+  background:transparent!important; border-color:transparent!important; box-shadow:none!important;
+ }
+ :is(.mlx-switch,.medilab-scan-buttons,.mlx-pref-segment,.mlx-notif-tabs){gap:4px!important}
+ button:is(.small,[data-scan],[data-scan-filter],[data-word-command],[data-richcmd]){font-size:12px!important}
+ button:is(#quickReception,#savePatient,.mlx23-submit,#saveReport,#printReport,#saveSettings,#mlxPrefSave){font-size:13px!important}
+ :is(button[data-scan],button[data-scan-filter],.mlx-switch button,.mlx23-saved-name,td button):focus-visible{outline-offset:-3px!important}
+ button:is(#mlx-notif-btn,#mlx1011ReceptionRates,#mlx110RatesButton,.mlx23-iconbtn) svg{stroke:currentColor!important}
+ .mlx1050-updates-header button{--b30-bg:#fff;--b30-fg:#173d67;--b30-edge:#bfcedd;--b30-hover:#ecf4fc;--b30-press:#dae8f6}
+ #mlx19Link{padding:6px 10px!important}
+
+ /* Dark taskbar. Keep its existing width and the same keyboard and click targets.
+    Selected rows invert to match the light print control. */
+ #app .sidebar :is(#nav button[data-page],#mlx1013RatesDock,#logoutBtn) {
+  --b30-bg:#20395a; --b30-fg:#f2f7ff; --b30-edge:#395575;
+  --b30-hover:#2c496b; --b30-ring:#7899bf; --b30-press:#34597d;
+  --b30-focus:#8ce3f2; --b30-weight:400;
+  outline-offset:-3px!important;
+ }
+ #app .sidebar #nav button[data-page]:is(.active,[aria-current=page]),
+ #app .sidebar #mlx1013RatesDock:is(.active,[aria-pressed=true]) {
+  --b30-bg:#f5f9ff; --b30-fg:#173d67; --b30-edge:#dae9fa; --b30-weight:600;
+  --b30-hover:#e8f2ff; --b30-ring:#b4cde9; --b30-press:#d6e8fc; --b30-focus:#147480;
+ }
+ #app .sidebar #nav .adc-nav-label{font-weight:inherit!important}
+ #app .sidebar #nav .adc-nav-icon{opacity:1!important}
+ #app .sidebar #nav button:not(.active,[aria-current=page]) .adc-nav-icon{color:#bcd2ec!important}
+ #app .sidebar :is(.adc-nav-icon,#mlx1013RatesDock) svg{stroke:currentColor!important}
+ #app .sidebar #nav button[data-page]{width:calc(100% - 4px)!important}
+ #app .sidebar #mlx1013RatesDock{--b30-weight:500;width:calc(100% - 4px)!important;margin-inline:2px!important}
+ #app .sidebar #logoutBtn{--b30-bg:#243f61;--b30-edge:#577393;--b30-weight:500}
+ @media(min-width:901px){
+  #app .sidebar #mlx1013RatesDock{font-size:13px!important}
+  #app .sidebar #nav button[data-page]{min-height:clamp(30px,4vh,40px)!important}
+  #app .sidebar #nav{gap:clamp(4px,.6vh,6px)!important}
+ }
+ @media(min-width:901px) and (max-height:780px){
+  #app .sidebar #nav {gap:3px!important}
+  #app .sidebar #nav button[data-page]{min-height:29px!important;padding-block:3px!important}
+  #app .sidebar #nav .ml-nav-group{margin:4px 0 1px!important;padding:2px 9px!important}
+ }
+ @media(min-width:901px) and (max-height:720px){
+  #app .sidebar #nav button[data-page]{min-height:28px!important}
+  #app .sidebar #nav .ml-nav-group{margin:3px 0 0!important;padding-block:1px!important}
+  #app .sidebar .brand{padding-block:4px 8px!important}
+ }
+ @media(prefers-reduced-motion:reduce){button,.px-more>summary,#mlx19Link{transition:none!important}}
+}
+}
