@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "10.4.26",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.26/MediLabX.html",
-  "sha256": "4cd301053e72f7183ad8d318e07dfcc01c8cf02fd51f10da471a2a83a6f99e5d",
+  "version": "10.4.27",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.27/MediLabX.html",
+  "sha256": "ebef5b9075f7ebecb6efc63b93d6c38447d6cb3399c896f603edefcdf2d5f8db",
   "notes": [
-    "Restored the classic receipt layout on both copies, with labels on the left and amounts on the right. Removed the billing box and row lines.",
-    "Retained the clear thermal fonts, 58 mm and 80 mm options, billing calculations and Print Both behaviour.",
-    "The existing Windows direct print patch remains compatible."
+    "Two thin-bordered white tables for numbered tests and billing, with aligned amounts on patient and centre copies.",
+    "Total Amount, Discount, Received Amount and Balance appear in this order. A zero discount or balance removes the entire row.",
+    "The 58 mm and 80 mm layouts keep the clear type, receipt QR and existing direct printing support."
   ]
 }
