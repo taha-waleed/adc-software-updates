@@ -1,13 +1,11 @@
 {
   "schema": 1,
-  "version": "10.4.25",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.25/MediLabX.html",
-  "sha256": "0c3087634c0238c2da7e54c542d40702c2b3b79736ee8016067d2741783f8679",
+  "version": "10.4.26",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.26/MediLabX.html",
+  "sha256": "4cd301053e72f7183ad8d318e07dfcc01c8cf02fd51f10da471a2a83a6f99e5d",
   "notes": [
-    "Clear Arial patient details and consistently sized bold amounts optimized for thermal printing.",
-    "Billing summary in a monochrome bordered table; test names, QR, amounts and both copies retained.",
-    "80 mm and 58 mm paper options; Print Both uses two direct print jobs when the one-time Windows native print bridge is installed.",
-    "Older desktop shells use standard print dialog with separate pages. Native printing uses a selected printer and cutter behavior depends on its driver.",
-    "Patient data, billing logic, Saved Expenses, reporting and weather remain unchanged."
+    "Restored the classic receipt layout on both copies, with labels on the left and amounts on the right. Removed the billing box and row lines.",
+    "Retained the clear thermal fonts, 58 mm and 80 mm options, billing calculations and Print Both behaviour.",
+    "The existing Windows direct print patch remains compatible."
   ]
 }
