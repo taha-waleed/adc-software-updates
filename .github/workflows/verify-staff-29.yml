@@ -1,0 +1,31 @@
+name: Check staff login and print controls
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/verify-staff-29.yml]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python3 m/build_ui_10_4_29.py
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install chromium
+      - name: Staff access and receipt toolbar checks
+        run: node m/qa_access_10_4_29.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: staff-29
+          path: /tmp/access29-*.png
+          if-no-files-found: ignore
+          retention-days: 2
