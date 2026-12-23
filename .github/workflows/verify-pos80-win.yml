@@ -1,0 +1,22 @@
+name: Check POS-80 Windows spooler
+on:
+  push:
+    branches: [main]
+    paths:
+      - pos80/Pos80.cs
+      - pos80/verify-win.ps1
+      - pos80/qa-windows.cjs
+      - .github/workflows/verify-pos80-win.yml
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: ./pos80/verify-win.ps1
+        shell: pwsh
