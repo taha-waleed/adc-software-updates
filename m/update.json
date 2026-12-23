@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "10.4.30",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.30/MediLabX.html",
-  "sha256": "e6145d5c343b936ecfa098dfb5536ebb8d9d4a32c43d5ec200371b5052e4fe06",
+  "version": "10.4.31",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.31/MediLabX.html",
+  "sha256": "1c93c93850ff2446ffaeb07b21a962cce53d467944313bb07a60c56e27162348",
   "notes": [
-    "The navy sidebar now has outlined buttons and a light highlight for the active page.",
-    "Actions, filters, settings and dialogs use the receipt toolbar style in both light and dark modes. Delete and WhatsApp retain distinct colors.",
-    "Patient actions fit together on laptop screens. Receipt printing and the existing POS-80 setup are unchanged."
+    "Patient names print slightly larger on both copies. Lowercase i has a clearer dot, uppercase I has bars and lowercase l has a curved foot.",
+    "Print Settings now includes an i I l sample on the test slip. The spelling and capitalization of patient records are preserved.",
+    "Current theme, billing, printer, and separate cut settings stay in place."
   ]
 }
