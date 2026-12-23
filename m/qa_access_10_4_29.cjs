@@ -74,6 +74,7 @@ const sample=async (app,num)=>app.evaluate(n=>{
   assert.equal(await page.locator('[data-print-copy]:visible').count(),3);
   assert(!await page.locator('#receiptSettings').isVisible());
   await nav.screenshot({path:'/tmp/access29-closed.png'});
+  assert(await nav.locator('.receipt-commands').evaluate(e=>e.clientHeight<=40),'Single row of actions at the standard preview width');
   await toggle.click();assert(await test.isVisible());
   assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   assert(await page.locator('#receiptPaper').isDisabled());
