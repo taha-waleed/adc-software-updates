@@ -7,6 +7,7 @@
  const say=text=>{status.textContent=text};
  const direct=()=>!!api&&method.value==='direct';
  const pos80=()=>direct()&&posDevices.includes(printer.value);
+ const oldPos=()=>api&&ready&&/^POS[- _]?80(?: \(Copy [0-9]+\))?$/i.test(printer.value)&&!posDevices.includes(printer.value);
  function refresh(){
   buttons.forEach(b=>b.disabled=busy||(direct()&&(!ready||!printer.value)));
   printer.disabled=busy||!direct()||!ready;
@@ -17,7 +18,8 @@
  }
  function describe(){
   refresh();
-  if(!direct())say('Windows print dialog. Match the paper width and use one copy.');
+  if(oldPos())say('Install the 10.4.28 Windows POS-80 fix for direct printing. Windows dialog is available now.');
+  else if(!direct())say('Windows print dialog. Match the paper width and use one copy.');
   else if(!printer.value)say('Select a thermal printer.');
   else if(pos80())say('POS-80 direct • 80 mm. Use Test Print once before printing receipts.');
   else say('Direct image printing. If slips are blank, use Windows dialog or install the POS-80 fix.');
@@ -35,7 +37,7 @@
    printer.value=r.selected||'';paper.value=r.paper==='58'?'58':'80';
    posDevices=Array.isArray(r.pos80)?r.pos80:[];
    $('receiptPrinterLabel').hidden=false;
-   ready=true;describe();
+   ready=true;if(oldPos())method.value='dialog';describe();
   }catch(e){
    method.value='dialog';method.querySelector('[value="direct"]').disabled=true;
    refresh();say('Printer list unavailable. Windows dialog is available.');
@@ -129,6 +131,7 @@
  window.printCopies=async function(mode){
   if(busy||!['patient','centre','both','test'].includes(mode))return;
   if(direct()&&(!ready||!printer.value)){say('Select the thermal printer.');return}
+  if(direct()&&oldPos()){say('Direct POS-80 printing requires the Windows fix. Select Windows dialog.');return}
   const copies=mode==='both'?['patient','centre']:[mode],queued=[];
   const preview=Array.from(area.childNodes);
   busy=true;refresh();

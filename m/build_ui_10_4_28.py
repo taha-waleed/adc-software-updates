@@ -17,6 +17,7 @@ a=part.index('<script>')+len('<script>')
 b=part.index('</scr',a)
 js=(root/'m/receipt-10.4.28.js').read_text()
 assert all(t not in js for t in [chr(96), '$'+'{','</script>'])
+js=js.replace(chr(92),chr(92)*2)
 part=part[:a]+'\n'+js+part[b:]
 part=replace(part,'@media screen{', """.thermal-test{text-align:center;min-height:30mm}
 .test-digits{border:1px solid #000;padding:4px;font-size:16px;font-weight:700}

@@ -153,6 +153,19 @@ async function checkTables(page,expected,multiple){
  await native.evaluate(()=>{const ctx=CanvasRenderingContext2D.prototype;ctx.drawImage=()=>{}});
  const blank=await run('both');assert.equal(blank.calls.length,0);assert.match(blank.status,/Empty or incomplete/);
  assert(blank.restored);assert.equal(errors.length,0,errors.join(';'));
+ const old=await b.newPage();
+ await old.addInitScript(()=>{
+  window.medilabReceiptPrint={printers:async()=>({ok:true,printers:[{name:'POS-80',label:'POS-80'}],selected:'POS-80',paper:'80'}),print:async()=>{window.tried=true}};
+  window.print=()=>{window.manual=true};
+ });
+ await old.goto('file:///tmp/receipt-10428.html');
+ await old.waitForFunction(()=>document.getElementById('receiptStatus').textContent.includes('Windows POS-80 fix'));
+ await old.evaluate(()=>window.printCopies('test'));
+ assert.deepEqual(await old.evaluate(()=>[!!window.manual,!!window.tried]),[true,false]);
+ await old.selectOption('#receiptMethod','direct');
+ await old.evaluate(()=>window.printCopies('both'));
+ assert.equal(await old.evaluate(()=>!!window.tried),false);
+ console.log('PASS older POS-80 bridge falls back to dialog and cannot submit old blank job');
  console.log('PASS blank-image refusal, fallback, two legacy isolated jobs, 58/80, test privacy, partial failure without automatic duplicate');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
