@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "10.4.27",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.27/MediLabX.html",
-  "sha256": "ebef5b9075f7ebecb6efc63b93d6c38447d6cb3399c896f603edefcdf2d5f8db",
+  "version": "10.4.28",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.28/MediLabX.html",
+  "sha256": "b81a30a0a44a1b851fd7c4031f15b901e488bca34983770668bea9247f530b80",
   "notes": [
-    "Two thin-bordered white tables for numbered tests and billing, with aligned amounts on patient and centre copies.",
-    "Total Amount, Discount, Received Amount and Balance appear in this order. A zero discount or balance removes the entire row.",
-    "The 58 mm and 80 mm layouts keep the clear type, receipt QR and existing direct printing support."
+    "SpeedX POS-80 direct printing uses the new Windows POS-80 fix. Extract pos80/MediLab_X_POS80_10.4.28.zip from the GitHub repository, close MediLab X and run 2_FIX_POS80.cmd once.",
+    "Select POS-80 and use Test Print. Check for 0123456789 before Print Both. Each receipt is checked for content, then sent individually with a cut request.",
+    "The Windows dialog remains available. Older POS-80 installations use the dialog until the new Windows fix is installed."
   ]
 }
