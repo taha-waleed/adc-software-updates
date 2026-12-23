@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "10.4.24",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.24/MediLabX.html",
-  "sha256": "79ed2483b8c0e79da3b654b44d0a78afc89b75745008e2a500227fc264ce3253",
+  "version": "10.4.25",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.25/MediLabX.html",
+  "sha256": "0c3087634c0238c2da7e54c542d40702c2b3b79736ee8016067d2741783f8679",
   "notes": [
-    "Reduced sidebar tile height and spacing while preserving its blue active style and current font.",
-    "Removed all custom financial highlight boxes and forced font weights.",
-    "Actual expenses and negative cash are red; positive received and remaining cash are green; outstanding dues are amber.",
-    "Gross billing, net billed, discounts and zero values retain normal text colors.",
-    "Saved Expenses and original financial calculations, clinical records, weather and privacy controls retained."
+    "Clear Arial patient details and consistently sized bold amounts optimized for thermal printing.",
+    "Billing summary in a monochrome bordered table; test names, QR, amounts and both copies retained.",
+    "80 mm and 58 mm paper options; Print Both uses two direct print jobs when the one-time Windows native print bridge is installed.",
+    "Older desktop shells use standard print dialog with separate pages. Native printing uses a selected printer and cutter behavior depends on its driver.",
+    "Patient data, billing logic, Saved Expenses, reporting and weather remain unchanged."
   ]
 }
