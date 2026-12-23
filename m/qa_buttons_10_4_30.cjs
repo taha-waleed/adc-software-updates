@@ -59,6 +59,54 @@ fs.mkdirSync(out,{recursive:true});
   await nav('reception');await click('#mlx1013RatesDock');await snapshot('rates');
   await click('#mlx108Rates [data-r108=close]');
   await nav('patients');await click('#patientRows [data-detail]');await snapshot('detail');
+  await p.locator('#receiptDetail button').first().click();
+  // Test the original filters, keyboard focus, light and dark buttons and row geometry.
+  await nav('reception');
+  const color=e=>e.evaluate(b=>{const s=getComputedStyle(b);return [s.backgroundColor,s.color,s.borderRadius]});
+  const filter=p.locator('#mlxScanSelect-reception button[data-scan-filter="CT"]');
+  await filter.click();await p.mouse.move(0,0);await p.waitForTimeout(170);
+  assert.deepEqual(await color(filter),['rgb(23, 61, 103)','rgb(255, 255, 255)','8px']);
+  await click('#mlxScanSelect-reception button[data-scan-filter="All"]');
+  await p.mouse.move(0,0);await p.waitForTimeout(180);
+  assert.deepEqual(await color(filter),['rgb(255, 255, 255)','rgb(32, 55, 80)','8px']);
+  await p.keyboard.press('Tab');
+  assert(await filter.evaluate(e=>document.activeElement===e&&getComputedStyle(e).outlineStyle==='solid'));
+  await p.keyboard.press('Enter');await p.waitForTimeout(160);
+  assert.equal(await filter.getAttribute('aria-pressed'),'true');
+  console.log('PASS keyboard focus, scan filters and selected states');
+  await nav('patients');await p.mouse.move(0,0);
+  const results=[];
+  for(const [width,height] of [[990,700],[1280,720],[1320,760],[1366,768],[1412,800],[1440,810],[1536,824],[1600,900],[1920,1080]]){
+   await p.setViewportSize({width,height});await p.waitForTimeout(190);
+   if([1280,1412,1536].includes(width))await snapshot('patients-'+width);
+   const m=await p.evaluate(()=>{
+    const r=e=>e.getBoundingClientRect(),$=s=>document.querySelector(s);
+    const wrap=$('#patients .table-wrap'),nav=$('#nav'),row=$('#patientRows .actions');
+    const buttons=[...row.querySelectorAll('button')],d=buttons.at(-1);
+    const shown=[...nav.querySelectorAll('button')].filter(e=>e.offsetHeight);
+    return {w:innerWidth,navOverflow:nav.scrollHeight-nav.clientHeight,
+      navClip:shown.filter(e=>r(e).bottom>r(nav).bottom+2||e.scrollWidth>e.clientWidth+1).map(e=>e.textContent),
+      buttons:buttons.length,oneLine:buttons.every(e=>r(e).top===r(d).top),over:Math.round(r(d).right-r(wrap).right),
+      scroll:wrap.scrollWidth-wrap.clientWidth,clipped:buttons.filter(b=>b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+1).length,
+      navSelected:shown.filter(e=>getComputedStyle(e).backgroundColor==='rgb(245, 249, 255)').length};
+   });
+   console.log('Geometry',JSON.stringify(m));results.push(m);
+  }
+  for(const m of results){
+   assert(m.buttons===7&&m.oneLine&&m.clipped===0&&m.navSelected===1,JSON.stringify(m));
+   if(m.w>=1280)assert(m.over<=0&&m.scroll<=1,JSON.stringify(m));
+  }
+  console.log('PASS action placement and taskbar selection across 9 sizes');
+  for(const [name,controls] of Object.entries(views)){
+    for(const [id,cls,label,parent,rect,bg,fg,radius,border,wt,sz,dw,dh] of controls){
+      if(radius!=='8px'||!label||!bg.startsWith('rgb(')) continue;
+      const lum=c=>c.match(/\d+/g).map(v=>v/255).map(x=>x<0.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],.05);
+      const ratio=lum(bg)/lum(fg);
+      assert(Math.max(ratio,1/ratio)>=4.5,JSON.stringify({name,id,label,bg,fg}));
+      assert(dw<=1&&dh<=1,JSON.stringify({name,id,label,dw,dh}));
+    }
+  }
+  console.log('PASS contrast and label fit on outlined and filled buttons');
   assert.deepEqual(errors,[]);
  } finally {await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
