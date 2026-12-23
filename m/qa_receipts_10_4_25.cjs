@@ -25,7 +25,7 @@ const html=fs.readFileSync('/tmp/MediLabX-10.4.25-QA.html','utf8');
   await p.emulateMedia({media:'print'});
   await p.evaluate(()=>document.body.classList.add('only-patient'));assert.equal(await p.locator('.centre-copy').isVisible(),false);
   await p.pdf({path:'/tmp/medilab25-patient-'+width+'.pdf',width:width+'mm',height:'210mm',printBackground:false});
-  await p.evaluate(()=>document.body.classList.replace('only-patient','only-centre'));assert.equal(await p.locator('.patient-copy').isVisible(),false);
+  await p.evaluate(()=>{document.body.classList.remove('only-patient');document.body.classList.add('only-centre')});assert.equal(await p.locator('.patient-copy').isVisible(),false);
   await p.pdf({path:'/tmp/medilab25-centre-'+width+'.pdf',width:width+'mm',height:'210mm',printBackground:false});
   await p.evaluate(()=>document.body.classList.remove('only-centre'));
   assert.equal(await p.locator('.centre-copy').evaluate(e=>getComputedStyle(e).breakBefore),'page');
