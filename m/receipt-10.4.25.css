@@ -1,0 +1,57 @@
+/* Receipt-only style. Native preview is a separate document. */
+@page{margin:0;size:auto}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:white!important;color:#000!important;font-family:Arial,"Liberation Sans",Helvetica,sans-serif;font-size:13px;line-height:1.32}
+body{--paper:80mm;--slip:72mm;width:var(--paper)}
+body[data-paper="58"]{--paper:58mm;--slip:48mm}
+.receipt-actions{display:flex;gap:8px;padding:12px;background:#edf4f7;position:sticky;top:0;z-index:1;flex-wrap:wrap;align-items:center}
+.receipt-actions button,.receipt-actions select{font:600 13px Arial,sans-serif;border:1px solid #555;border-radius:5px;padding:9px;background:white;color:#000;cursor:pointer}
+.receipt-actions button:disabled{opacity:.55;cursor:default}
+.receipt-actions label{display:flex;gap:5px;align-items:center;font-size:12px}
+.receipt-status{flex-basis:100%;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#receiptArea{width:var(--paper);max-width:100%}
+.thermal{width:var(--slip);margin:0 auto;padding:2mm 0;background:#fff;color:#000}
+.receipt-head{text-align:center}
+.receipt-centre{font-size:15px;font-weight:700;line-height:1.18}
+.receipt-sub{font-size:11.5px;font-weight:400;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.receipt-top{border-top:1px dashed #000;margin-top:7px;padding:5px 0 3px;display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;font-size:11.5px}
+.receipt-top strong{font-size:14px;font-weight:700}
+.receipt-meta{padding:4px 0 7px}
+.receipt-meta>div{display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);gap:5px;margin:3px 0;align-items:start}
+.receipt-meta span{font-size:12.5px;font-weight:400;overflow-wrap:anywhere}
+.receipt-meta strong{font-size:13px;font-weight:700;line-height:1.32;overflow-wrap:anywhere}
+.receipt-tests{border-collapse:collapse;width:100%;table-layout:fixed;margin:5px 0 8px;border-top:1px solid #000;border-bottom:1px solid #000}
+.receipt-tests th{font-size:12px;text-align:left;border-bottom:1px solid #000;padding:5px 2px;font-weight:700}
+.receipt-tests th:last-child,.receipt-tests td:last-child{text-align:right;width:35%}
+.receipt-tests td{font-size:12.5px;padding:4px 2px;vertical-align:top;overflow-wrap:anywhere}
+.receipt-totals{border:1px solid #000;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.receipt-totals>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;min-height:24px}
+.receipt-totals>div+div{border-top:1px solid #000}
+.receipt-totals>div span,.receipt-totals>div strong{padding:4px 5px;align-content:center;overflow-wrap:anywhere}
+.receipt-totals>div span{font-size:12.5px;font-weight:400}
+.receipt-totals>div strong{border-left:1px solid #000;font-size:13.5px;line-height:1.3;font-weight:700;text-align:right;font-family:Arial,"Liberation Sans",Helvetica,sans-serif}
+.receipt-totals>div:nth-child(4) span,.receipt-totals>div:nth-child(5) span{font-weight:700}
+.receipt-copy{text-align:center;font-size:13px;font-weight:700;margin:9px 0 5px}
+.receipt-qr{display:flex;align-items:center;justify-content:center;gap:7px;margin:3px auto;font-weight:700;font-size:11px}
+.receipt-qr svg{width:18mm;height:18mm;flex:none;image-rendering:pixelated}
+.receipt-qr span{overflow-wrap:anywhere}
+.receipt-thanks{text-align:center;font-weight:700;font-size:12px;margin:5px 0}
+.centre-large-mr{text-align:center;border:1px solid #000;margin:5px 0 0;padding:7px 3px 9px}
+.centre-large-mr small{display:block;font-size:12px;font-weight:700}
+.centre-large-mr strong{display:block;font-size:32px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.cut-line{width:var(--slip);margin:2mm auto;border-top:1px dashed #000;height:1mm}
+body[data-paper="58"] .receipt-centre{font-size:14px}
+body[data-paper="58"] .receipt-totals>div span,body[data-paper="58"] .receipt-totals>div strong{padding:4px 3px}
+body[data-paper="58"] .receipt-qr svg{width:16mm;height:16mm}
+@media screen{body{width:100%;background:#eaf0f2!important}#receiptArea{margin:0 auto}.thermal{box-shadow:0 1px 9px #999;margin:12px auto;width:var(--paper);padding:2mm calc((var(--paper) - var(--slip))/2)}.cut-line{margin:12px auto}}
+@media print{
+ html{width:auto!important;margin:0!important;padding:0!important;background:#fff!important}
+ body{width:var(--paper)!important;margin:0!important;padding:0!important;background:#fff!important}
+ #receiptArea{margin:0!important}
+ .receipt-actions,.cut-line{display:none!important}
+ .thermal{margin:0 auto!important;box-shadow:none!important;padding:1mm 0 2mm!important}
+ .receipt-meta>div,.receipt-tests tr,.receipt-totals,.receipt-qr,.centre-large-mr{break-inside:avoid}
+ body:not(.only-patient):not(.only-centre) .centre-copy{break-before:page;page-break-before:always}
+ body.only-patient .centre-copy,body.only-centre .patient-copy{display:none!important}
+}
+.receipt-actions [hidden]{display:none!important}
