@@ -1,0 +1,132 @@
+name: Verify Burgundy and Bloom 10.4.32
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/verify-burgundy-32.yml]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: medilabx-ui-10422-publish
+  cancel-in-progress: false
+jobs:
+
+  receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python3 m/build_ui_10_4_32.py
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install chromium
+          sudo apt-get install -y poppler-utils
+          python3 -m venv /tmp/pos-qa
+          /tmp/pos-qa/bin/pip install Pillow zxing-cpp
+      - name: Verify patient name shapes in POS-80 print data and check both paper widths
+        run: |
+          python3 m/prepare_qa_32.py
+          node m/qa_letters_10_4_32.cjs
+          node m/qa_receipts_10_4_32.cjs
+          /tmp/pos-qa/bin/python m/check_pos80.py
+          for w in 58 80; do
+            test "$(pdfinfo /tmp/medilab28-both-$w.pdf | awk '/^Pages:/{print $2}')" = 2
+            test "$(pdfinfo /tmp/medilab28-patient-$w.pdf | awk '/^Pages:/{print $2}')" = 1
+            test "$(pdfinfo /tmp/medilab28-centre-$w.pdf | awk '/^Pages:/{print $2}')" = 1
+            test "$(pdfinfo /tmp/medilab28-paid-$w.pdf | awk '/^Pages:/{print $2}')" = 2
+            pdftotext -layout /tmp/medilab28-paid-$w.pdf /tmp/medilab28-paid-$w.txt
+            if grep -Eq 'Discount|Balance|Subtotal|Net total' /tmp/medilab28-paid-$w.txt; then exit 1; fi
+            test "$(grep -c 'Total Amount' /tmp/medilab28-paid-$w.txt)" = 2
+            test "$(grep -c 'Received Amount' /tmp/medilab28-paid-$w.txt)" = 2
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: POS80-proof
+          path: |
+            /tmp/medilab28-*.bits
+            /tmp/medilab28-*.png
+            /tmp/medilab28-*.pdf
+          retention-days: 3
+  windows:
+    needs: receipts
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: POS80-proof
+          path: proof
+      - name: Verify all three rendered bitmaps on a virtual Windows print queue
+        shell: pwsh
+        run: |
+          foreach ($kind in @('patient','centre','test')){
+            if (!(Test-Path "proof/medilab28-$kind.bits")) { throw "Missing capture $kind" }
+          }
+          ./pos80/verify-win.ps1
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build guarded UI and run original native tests
+        run: |
+          python3 m/build_ui_10_4_32.py
+          node native-print/qa-native.cjs
+          node native-print/qa-asar.cjs
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install chromium
+          python3 m/prepare_qa_32.py
+      - name: Check clinical workflows and software updates
+        run: node m/qa_10_4_32.cjs
+      - name: Check appearance, live brief and screen lock
+        if: always()
+        run: node m/qa_desktop_10_4_32.cjs
+      - name: Check weather and expenses
+        if: always()
+        run: |
+          node m/qa_weather_10_4_32.cjs
+          node m/qa_expenses_10_4_32.cjs
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python3 m/build_ui_10_4_32.py
+          python3 m/prepare_qa_32.py
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install chromium
+      - name: Check startup, navigation, reception, controls and responsive layouts
+        run: node m/qa_buttons_10_4_32.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Burgundy-review
+          path: /tmp/control-views/
+          if-no-files-found: ignore
+          retention-days: 2
+      - name: Test login, permissions and preview toolbar
+        if: always()
+        run: node m/qa_access_10_4_32.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Staff-and-print
+          path: /tmp/access29-*.png
+          if-no-files-found: ignore
+          retention-days: 2

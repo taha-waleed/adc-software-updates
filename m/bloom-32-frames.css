@@ -1,0 +1,4 @@
+@keyframes mx32-lift{from{opacity:0;transform:translateY(16px)}}
+@keyframes mx32-petal{0%{opacity:0;transform:rotate(0) scale(.25)}100%{opacity:.86;transform:rotate(var(--turn)) scale(1)}}
+@keyframes mx32-turn{from{transform:translateX(var(--offset))}to{transform:translateX(var(--offset)) rotate(1turn)}}
+@keyframes mx32-progress{0%{transform:scaleX(0)}62%{transform:scaleX(.78)}100%{transform:scaleX(1)}}

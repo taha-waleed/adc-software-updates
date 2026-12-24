@@ -1,0 +1,59 @@
+/* Sign-in CSS does not change authentication, the login gates or form visibility. */
+#adcWelcome[role=region]:not(.adc-closed){background:radial-gradient(ellipse at 26% 0%,#68263c,transparent 76%),#3e1121}
+#adcWelcome[role=region]:not(.adc-closed):before{content:"";display:block;position:absolute;inset:-5% 33% -8% -47%;pointer-events:none;opacity:.48;transform:rotate(20deg);background:repeating-radial-gradient(ellipse closest-side,#edc78e2e 0 1px,transparent 2px 27px)}
+#adcWelcome #adcLoginPanel{
+ --row:var(--field);--edge:var(--rule);--sub:var(--mute32);--sea:var(--accent32);
+ color:var(--ink32);background:var(--paper);border-color:var(--rule);border-radius:18px;box-shadow:0 26px 80px #1f101b35;scrollbar-color:var(--pale32) transparent
+}
+#adcWelcome #adcLoginPanel :is(h1,label,.adc-profile-name,.adc-profile-tile,#adcChosenPerson){color:var(--ink32);-webkit-text-fill-color:currentColor}
+#adcWelcome #adcLoginPanel :is(.mlx29-brand-name,.mlx29-brand-name span,.adc-foot-lock svg){color:var(--accent32);-webkit-text-fill-color:currentColor}
+#adcWelcome #adcLoginPanel .mlx29-brand{border-color:var(--rule)}
+#adcWelcome #adcLoginPanel :is(.adc-profile-role,.adc-foot-lock,#adcLoginInstruction){color:var(--mute32);-webkit-text-fill-color:currentColor}
+#adcWelcome #adcLoginPanel :is(.adc-profile-avatar,.mlx29-current){background:var(--tint);border-color:var(--rule);color:var(--accent32);-webkit-text-fill-color:currentColor}
+#adcWelcome #adcLoginPanel .adc-profile-tile:after{border-color:var(--ring32)}
+#adcWelcome #adcLoginPanel .adc-profile-tile:hover{background:var(--tint);border-color:var(--ring32)}
+#adcWelcome #adcLoginPanel #loginPass{background:var(--field);border-color:var(--rule);color:var(--ink32);-webkit-text-fill-color:currentColor}
+#adcWelcome #adcLoginPanel #loginPass::placeholder{color:var(--mute32);-webkit-text-fill-color:currentColor}
+#adcWelcome #adcLoginPanel #loginForm button[type=submit]{background:var(--action32);color:white;-webkit-text-fill-color:currentColor}
+#adcWelcome #adcLoginPanel #loginForm button[type=submit]:hover{background:var(--hover32)}
+#adcWelcome #adcLoginPanel #loginError{color:var(--mlx23-red);-webkit-text-fill-color:currentColor}
+#adcWelcome #adcLoginPanel #adcWelcomeEmblem img{opacity:0}
+#adcWelcome #adcLoginPanel #adcWelcomeEmblem{position:relative}
+#adcWelcome #adcLoginPanel #adcWelcomeEmblem:after{position:absolute;content:"";inset:0;background:url("HEART_URI") center/contain no-repeat}
+#adcWelcome #adcLoginPanel .mlx29-pulse stop{stop-color:var(--accent32)}
+#mlx101Standby{background:radial-gradient(ellipse at 50% 40%,#70283f,#3e1121 75%)}
+#mlx101Standby .mlx101-card{background:#54192dd4;border-color:#edc78e42;box-shadow:0 30px 90px #2a081c55}
+#mlx101Standby .mlx101-orb{background:var(--active)}
+#mlx101Standby :is(.mlx101-caption,.mlx101-date,.mlx101-kicker,.mlx101-tap,.mlx101-footer){color:var(--nav-muted);-webkit-text-fill-color:currentColor}
+#mlx101Standby :is(.mlx101-name,.mlx101-clock){color:var(--nav-text);-webkit-text-fill-color:currentColor}
+#app .page :is(.mlx-pref-switch,.adc-mode-switch)[aria-checked=true]{background:var(--action32);border-color:var(--action32)}
+#app #settings :is(.px-tabs,.px-content,.px-head,.px-lead,.px-shell,.adc-settings-shell,.px-nav,.adc-settings-lead,.adc-setting-view,.mlx-pref-row,.px-more-menu,.px47-welcome){border-color:var(--rule);color:var(--ink32);background-color:transparent}
+#app #settings :is(.px-content,.px-more-menu,#adc85UpdateCentre,#mlx15VersionHistory,.mlx1050-stat,.adc85-update-status,.mlx-pref-group,.mlx15-history-card,.mlx-pref-design){background:var(--paper);border-color:var(--rule);color:var(--ink32)}
+#app #settings :is(.mlx1050-updates-header,.mlx-dev-banner){background:linear-gradient(125deg,var(--wine),var(--active));border-color:var(--wine);color:var(--nav-text)}
+#app #settings :is(.mlx1050-updates-header,.mlx-dev-banner) :is(h3,p,span,small,strong,svg):not(button *){color:var(--nav-text);-webkit-text-fill-color:currentColor}
+.mlx1050-updates-header button{--b30-bg:#fffdfb;--b30-fg:#71223b;--b30-edge:#fffdfb;--b30-hover:#f3e6e9;--b30-press:#edd7db}
+#app #settings .mlx15-timeline,#app #settings .mlx15-timeline li:before{border-color:var(--ring32)}
+#app #settings .mlx15-current{background:var(--tint);color:var(--accent32);-webkit-text-fill-color:currentColor}
+#app #settings :is(.mlx15-history-heading,.mlx15-timeline strong,.mlx1050-stat strong,.mlx-pref-row strong,.mlx-pref-row b,.adc85-update-status,.mlx1050-stat b){color:var(--ink32);-webkit-text-fill-color:currentColor}
+#app #settings :is(.mlx15-history-sub,.mlx15-release-desc,.mlx15-timeline time,.mlx1050-stat small,.mlx1050-stat span,.mlx-pref-row small,.mlx-pref-row p){color:var(--mute32);-webkit-text-fill-color:currentColor}
+:is(.adc-profile-dialog-card,.mlx108-shell,.mlx106-modal,.mlx106-close-card,.adc-safe-card,.adc-modal,.adc-confirm-card,#mlxClockPopover,#mlx-notif-panel,#mlxCalPopover,#adcAiSide,.mlx-detail,.mlx-ledger-card,.mlx-notif-panel,.adc-side-panel,.mlx-modal){
+ background:var(--paper);border-color:var(--rule);color:var(--ink32)
+}
+:is(#mlx108Rates,#mlx-notif-panel,#adcAiSide,#adcMyProfileDialog,.mlx106-modal,.mlx106-close-card,#receiptDetail,.mlx-detail,.mlx-ledger-card,#mlxClockPopover) :is(h2,h3,h4,strong,p,td,th,label,li):not(button *,[class*=mlx23-money-]){color:var(--ink32);-webkit-text-fill-color:currentColor}
+:is(#mlx108Rates,#mlx-notif-panel,#adcAiSide,#adcMyProfileDialog,.mlx106-modal,#receiptDetail,.mlx-detail,.mlx-ledger-card,#mlxClockPopover) :is(.muted,.adc-profile-help,small,.mlx-notif-date){color:var(--mute32);-webkit-text-fill-color:currentColor}
+#mlx108Rates :is(.mlx108-head,.mlx108-tools,th,.mlx108-foot),#adcMyProfileDialog .adc-profile-preview-fallback,#receiptDetail .mlx-detail-head,.mlx106-modal-head{background:var(--field);border-color:var(--rule)}
+#mlx108Rates :is(tr,td,tbody,table),#receiptDetail :is(.mlx-detail-body,.mlx-detail-section,.table-wrap,td),#adcAiSide .panel{background:var(--paper);border-color:var(--rule)}
+#app :is(.mlx-recent-item,.mlx-graph-heading,.mlx-recent-head,.mlx-recent-footer,.mlx-graph-controls,.mlx-kpi-grid,.mlx-switch,.mlx-chart-shell,.mlx-recent-list,.mlx-graph-footer,.mlx-graph-panel,.mlx-recent-panel){border-color:var(--rule)}
+#app .mlx-recent-item{background:var(--paper);color:var(--ink32)}
+#app .mlx-recent-item:hover{background:var(--field)}
+#app #dashboard .mlx-kpi-grid>.stat:has(#statReceived){background:var(--deep);border-color:var(--deep)}
+#app #dashboard .mlx-kpi-grid>.stat:has(#statReceived) :is(.label,.value:not([class*=mlx23-money-]),.sub,.muted,small){color:var(--nav-text);-webkit-text-fill-color:currentColor}
+#app #dashboard .mlx-kpi-grid>.stat:has(#statReceived):before{background:var(--wheat)}
+#app #dashboard .mlx-kpi-grid>.stat:has(#statReceived) .mlx23-money-green{color:#9fe0c0;-webkit-text-fill-color:currentColor}
+#app #dashboard .mlx-kpi-grid>.stat:has(#statReceived) .mlx23-money-red{color:#ffb5c0;-webkit-text-fill-color:currentColor}
+#app .page .adc-patient-search,#app .page .adc-patient-search input{background:var(--field);border-color:var(--rule)}
+#app .page .adc-patient-search input{border:0}
+#app #patients :is(.px-time,.px-date,.px-phone,.px-tests,.px-patient-name){color:var(--ink32);-webkit-text-fill-color:currentColor}
+#app :is(.mlx-notif-item,.mlx-notif-list,.mlx-notif-head,.mlx-kpi-grid .stat,.mlx-chart-axis,.mlx-chart-tick,.mlx-legend,.mlx-recent-item b,.mlx-recent-item strong):not([class*=mlx23-money-]){color:var(--ink32);-webkit-text-fill-color:currentColor}
+
+#app .page table tr td:is(.mlx23-money-green,.mlx23-money-amber,.mlx23-money-red){color:var(--mlx23-money);-webkit-text-fill-color:currentColor}

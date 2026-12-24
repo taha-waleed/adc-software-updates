@@ -1,0 +1,124 @@
+/* Application palette for the signed-in workspace, login and overlays.
+   Built as the first important screen layer to override legacy skins. */
+body {
+ --wine:#54192d;--deep:#3e1121;--active:#84344a;--nav-text:#fff4ea;--nav-muted:#e7cad0;--wheat:#edc78e;
+ --wash:#f6f1eb;--paper:#fffdfb;--field:#fbf8f4;--rule:#e7ded6;--ink32:#301e24;--mute32:#796568;
+ --accent32:#7b253f;--action32:#7b253f;--hover32:#621b31;--tint:#f3e6e9;--ring32:#a14b61;--pale32:#edd7db;
+ --ui32:"DM Sans","Samsung Sans","Segoe UI",Arial,sans-serif;
+ --side32:clamp(222px,16.7vw,262px);--gutter32:clamp(18px,2.25vw,46px);
+ --row32:clamp(33px,4.65vh,44px);--pad32:clamp(15px,1.6vw,25px);
+ --shadow32:0 2px 3px #36162a04,0 5px 18px #35111b03;
+}
+body[data-mlx101-mode=dark] {
+ --wine:#321522;--deep:#21101a;--active:#713549;--nav-text:#fff3ed;--nav-muted:#e7c4cd;
+ --wash:#221b20;--paper:#30252b;--field:#392b33;--rule:#5b444e;--ink32:#f7eee9;--mute32:#d2b9bf;
+ --accent32:#f0aeae;--action32:#943a55;--hover32:#a84463;--tint:#4d303b;--ring32:#e39aa7;--pale32:#68404f;
+ --shadow32:0 4px 15px #11060a0e;
+}
+/* Map existing component tokens so new and older controls share one colour system. */
+body, #app, #settings {
+ --mx12-navy:var(--wine);--mx12-navy2:var(--active);--mx12-bg:var(--wash);--mx12-panel:var(--paper);
+ --mx12-subtle:var(--tint);--mx12-input:var(--field);--mx12-ink:var(--ink32);--mx12-muted:var(--mute32);--mx12-line:var(--rule);
+ --mx12-accent:var(--accent32);--mx12-active:var(--action32);--mx12-hover:var(--tint);--mx12-focus:var(--ring32);--mx12-header:var(--field);--mx12-banner:var(--wine);
+ --px-font:var(--ui32);--px-bg:var(--wash);--px-surface:var(--paper);--px-surface-alt:var(--field);
+ --px-line:var(--rule);--px-ink:var(--ink32);--px-ink2:var(--ink32);--px-muted:var(--mute32);
+ --px-accent:var(--action32);--px-accent-soft:var(--tint);--px-blue:var(--accent32);--px-shadow:var(--shadow32);
+ --mlx48-navy:var(--wine);--mlx48-brand:var(--accent32);--mlx48-bg:var(--wash);--mlx48-panel:var(--paper);--mlx48-panel-sub:var(--field);
+ --mlx48-ink:var(--ink32);--mlx48-secondary:var(--mute32);--mlx48-border:var(--rule);--mlx48-focus:var(--ring32);--mlx48-row:var(--tint);--mlx48-button:var(--action32);
+ --ml49-bg:var(--paper);--ml49-muted:var(--mute32);--ml49-stroke:var(--rule);--ml49-sub:var(--field);--ml49-text:var(--ink32);
+ --mlx10-font-body:var(--ui32);--mlx10-font-display:var(--ui32);--mlx10-ink:var(--ink32);--mlx10-soft:var(--tint);--mlx10-control:var(--paper);--mlx10-stroke:var(--rule);--mlx10-navy:var(--wine);
+ --mlx-nav-navy:var(--wine);--mlx-nav-active:var(--active);--mlx-nav-muted:var(--nav-muted);--mlx-nav-fg:var(--nav-text);
+ --mlx-button:var(--action32);--mlx-button-hover:var(--hover32);--mlx-button-focus:var(--ring32);
+ --mlx-brand:var(--accent32);--mlx-brand-soft:var(--tint);
+ --nb20-bg:var(--field);--nb20-card:var(--paper);--nb20-text:var(--ink32);--nb20-muted:var(--mute32);--nb20-line:var(--rule);
+ --nb20-control:var(--paper);--nb20-accent:var(--accent32);--nb20-capsule:var(--tint);--nb20-icon:transparent;
+ --b30-paper:var(--paper);--b30-text:var(--ink32);--b30-line:var(--rule);--b30-over:var(--tint);--b30-overline:var(--ring32);
+ --b30-down:var(--pale32);--b30-main:var(--action32);--b30-main-over:var(--hover32);--b30-main-down:var(--wine);
+ --b30-focus:var(--ring32);--b30-off:var(--field);--b30-inactive:var(--mute32);
+}
+body,#app,#app .main{background:var(--wash);color:var(--ink32)}
+body,#app,#adcWelcome,#adc85Titlebar,:is(#app,#adcWelcome,#adc85Titlebar,#mlx19Studio,#mlx108Rates,#receiptDetail,#adcAiSide,#mlx-notif-panel,#mlx106-modal) :is(h1,h2,h3,h4,h5,p,a,div,label,span,button,input,textarea,select,option,li,th,td,small,strong,b,.muted):not([contenteditable],[contenteditable] *, .mlx-a4-paper,.mlx-a4-paper *, .ml-word-page *){font-family:var(--ui32)}
+:where(button,summary,a,input,textarea,select){font-family:var(--ui32);accent-color:var(--action32)}
+::selection{background:var(--pale32);color:var(--ink32)}
+#app :is(.page,.table-wrap,.results,#mlx23SavedList),#mlx19Studio .mlx20-body{scrollbar-color:color-mix(in srgb,var(--mute32) 32%,transparent) transparent;scrollbar-width:thin}
+#app :is(.panel,.stat,.px-card,.adc-settings-group,.mlx-pref-design,.mlx-pref-section,.mlx-op-shell),#receiptDetail .modal{
+ background:var(--paper);color:var(--ink32);border-color:var(--rule);box-shadow:var(--shadow32);border-radius:15px
+}
+#app .page :is(h1,h2,h3,h4,.field label,.panel-head label,.stat .label,.total-line,.total-line span,.result,.result b,.selected b,.selected,.result div:not(.muted)){
+ color:var(--ink32);-webkit-text-fill-color:currentColor
+}
+#app .page :is(.muted,small:not(.badge)),#pageSub,#app .stat .sub{color:var(--mute32);-webkit-text-fill-color:currentColor}
+#app .page .panel-head h2,#app #dashboard .panel h2,#app #reception h2{font-size:16px;font-weight:700;letter-spacing:-.4px;line-height:1.25}
+#app .panel-head,#app .row,#app .table-wrap,#app .total-line,#app .divider,#app .result,#app .selected,#app .results{border-color:var(--rule)}
+#app .page :is(.note,.empty,.result,.selected,.results,.table-wrap,.stat .label){background-color:transparent;color:var(--mute32)}
+#app .page :is(.note,.empty){border-color:var(--rule);font-size:12px}
+#app .page :is(.pill,.px-pill,.mlx-recent-avatar),#mlx108Rates .pill{background:var(--tint);border-color:transparent;color:var(--accent32);-webkit-text-fill-color:currentColor}
+#app :is(.panel,.stat):before,#app .stat:after{background-image:none;border-color:var(--rule)}
+#app .stat:before{background:var(--action32);width:3px}
+#app .page .stat .value:not([class*=mlx23-money-]),#app .page .total-line :is(b,strong):not([class*=mlx23-money-]){color:var(--ink32);-webkit-text-fill-color:currentColor}
+body :is(input:not([type=checkbox],[type=radio],[type=color],[type=file],[type=range]),select,textarea):not(#adcWelcome *,#mlxSelectedStartup *){
+ color:var(--ink32);-webkit-text-fill-color:currentColor;caret-color:var(--accent32);background-color:var(--field);border:1px solid var(--rule);border-radius:8px;box-shadow:none
+}
+body :is(input,textarea,select):not(#adcWelcome *)::placeholder{color:var(--mute32);-webkit-text-fill-color:currentColor;opacity:.86}
+body :is(input,select,textarea):not(#adcWelcome *):focus{border-color:var(--ring32);outline:2px solid var(--pale32);outline-offset:0;box-shadow:none}
+#app :is(table,tr,td,th,thead,tbody),#mlx108Rates :is(table,tr,td,th),#receiptDetail :is(table,tr,td,th){border-color:var(--rule)}
+#app .page :is(table,thead,tbody,tr,td,th):not(.mlx-a4-paper *,[contenteditable] *){background:var(--paper);color:var(--ink32);-webkit-text-fill-color:currentColor}
+#app .page :is(table th,thead tr),#app .page .table-wrap table thead th{background:var(--field);color:var(--mute32)}
+#app .page table tr:hover td,#app .result:hover{background:var(--field)}
+#app .page .result button[data-add]{--b30-bg:var(--paper);--b30-fg:var(--accent32);--b30-edge:var(--rule);--b30-hover:var(--tint);--b30-ring:var(--ring32);--b30-press:var(--pale32)}
+body[data-mlx101-mode=dark] button:is(.primary,#quickReception,.is-on,.active,[aria-selected=true],[aria-pressed=true]){--b30-edge:var(--action32);--b30-ring:var(--ring32)}
+/* No tile outlines in navigation. Invisible role-restricted items remain invisible. */
+#adc85Titlebar,#adc85Titlebar .adc85-drag{background:var(--wine);color:var(--nav-text);border-color:#ffffff1f}
+#adc85Titlebar :is(button,span,svg){color:var(--nav-text);-webkit-text-fill-color:currentColor}
+#adc85Titlebar .adc85-window-mark{color:var(--wheat)}
+#app aside.sidebar{background:linear-gradient(161deg,var(--wine) 60%,var(--deep));color:var(--nav-text);border:none;box-shadow:none;border-radius:0}
+#app aside.sidebar:before,#app aside.sidebar:after,#app .sidebar button[data-page]:after{content:none;display:none}
+#app .sidebar .brand{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:10px;margin:0 1px;padding:20px 8px;border-bottom:1px solid #ffffff2b;height:auto;max-height:none}
+#app .sidebar .brand img.brand-logo{width:39px;height:39px;margin:0;min-width:39px;padding:0;object-fit:contain;filter:none;border:0;background:none;box-shadow:none}
+#app .sidebar .ml-new-brand-label{display:flex;align-items:flex-start;justify-content:center;text-align:left;gap:3px;min-width:0}
+#app .sidebar .ml-new-brand-label strong{font-size:22px;line-height:1.16;letter-spacing:-1px;font-weight:700;color:var(--nav-text);-webkit-text-fill-color:currentColor}
+#app .sidebar .ml-new-brand-label strong span{display:inline;color:var(--wheat);-webkit-text-fill-color:currentColor;background:none;border:0;font:inherit;letter-spacing:inherit;margin:0;padding:0}
+#app .sidebar .ml-new-brand-label small{color:var(--nav-muted);-webkit-text-fill-color:currentColor;letter-spacing:.1px;font-size:11px;font-weight:400;text-transform:none}
+#app .sidebar #nav{gap:1px;padding:0;margin:0;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent;overflow-x:hidden}
+#app .sidebar #nav .ml-nav-group{font-size:10px;font-weight:700;line-height:1.4;letter-spacing:1.55px;opacity:1;color:var(--nav-muted);-webkit-text-fill-color:currentColor;margin:clamp(16px,2.65vh,30px) 0 6px;padding:0 12px}
+#app .sidebar :is(#nav button[data-page],#mlx1013RatesDock,#logoutBtn){
+ width:100%;max-width:100%;margin:0;min-height:var(--row32);height:var(--row32);padding:0 12px;gap:12px;
+ align-items:center;justify-content:flex-start;position:relative;border:none;background:transparent;box-shadow:none;
+ text-align:left;border-radius:8px;font-size:14px;font-weight:400;letter-spacing:-.12px;line-height:1.2;
+ color:var(--nav-text);-webkit-text-fill-color:currentColor;outline-color:var(--wheat);overflow:visible
+}
+#app .sidebar #nav button[data-page] .adc-nav-label{font-size:14px;font-weight:inherit;letter-spacing:inherit;line-height:1.25;color:inherit;-webkit-text-fill-color:currentColor}
+#app .sidebar :is(#nav .adc-nav-icon,#mlx1013RatesDock svg,#logoutBtn svg){display:inline-flex;color:var(--nav-muted);-webkit-text-fill-color:currentColor;align-items:center;background:none;width:18px;height:18px;min-width:18px;opacity:1}
+#app .sidebar :is(#nav .adc-nav-icon svg,#mlx1013RatesDock svg,#logoutBtn svg){width:18px;height:18px;stroke:currentColor;stroke-width:1.65;fill:none;color:inherit}
+#app .sidebar :is(#nav button[data-page],#mlx1013RatesDock,#logoutBtn):before{content:none}
+#app .sidebar :is(#nav button[data-page],#mlx1013RatesDock,#logoutBtn):hover{background:#ffffff12}
+#app .sidebar #nav button[data-page]:is(.active,[aria-current=page]){background:var(--active);color:#fff8ef;font-weight:700}
+#app .sidebar #nav button[data-page]:is(.active,[aria-current=page]):before{display:block;content:"";position:absolute;inset:23% auto 23% 0;width:3px;height:54%;border-radius:4px;background:var(--wheat);opacity:1;transform:none}
+#app .sidebar #nav button[data-page]:is(.active,[aria-current=page]) .adc-nav-icon{color:var(--wheat)}
+#app .sidebar #nav .mlx21-update-dot{background:#ffd198;box-shadow:0 0 0 2px var(--wine)}
+#app .sidebar #mlx1013RatesDock{display:flex;margin-top:10px}
+#app .sidebar #mlx1013RatesDock:before{content:"";height:1px;background:#ffffff29;position:absolute;inset:-6px 7px auto 7px}
+#app .sidebar .sidebar-foot{border:none;padding:0;margin:1px 0 0;line-height:0;font-size:0;background:none;box-shadow:none}
+#app .sidebar .sidebar-foot :is(br,.app-version,#loggedAs){display:none}
+#app .sidebar #logoutBtn{display:flex}
+@media(min-width:901px){
+ #app aside.sidebar{width:var(--side32);min-width:var(--side32);max-width:var(--side32);padding:0 13px 12px}
+ #app .main{margin-left:var(--side32);width:calc(100% - var(--side32));max-width:none;min-width:0;padding:0 var(--gutter32) 14px}
+}
+@media(max-width:1550px){body{--side32:222px;--gutter32:18px;--pad32:17px}}
+@media(max-height:900px){
+ body{--row32:clamp(30px,4.35vh,39px)}
+ #app .sidebar .brand{padding:15px 8px}
+ #app .sidebar #nav .ml-nav-group{margin:16px 0 5px}
+}
+@media(max-height:760px){
+ #app .sidebar .brand{padding:10px 8px}
+ #app .sidebar #nav .ml-nav-group{margin:11px 0 3px}
+}
+@media(max-height:680px){body{--row32:28px}#app .sidebar #nav .ml-nav-group{margin:5px 0 3px}}
+@media(max-width:900px){
+ #app .sidebar :is(.ml-new-brand-label,#nav .ml-nav-group,#mlx1013RatesDock span,#logoutBtn span){display:none}
+ #app .sidebar :is(#nav button[data-page],#mlx1013RatesDock,#logoutBtn,.brand){justify-content:center;padding-inline:0}
+ #app .sidebar #logoutBtn{font-size:0;gap:0}
+}
+
