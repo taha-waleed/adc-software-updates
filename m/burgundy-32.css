@@ -6,7 +6,7 @@ body {
  --accent32:#7b253f;--action32:#7b253f;--hover32:#621b31;--tint:#f3e6e9;--ring32:#a14b61;--pale32:#edd7db;
  --ui32:"DM Sans","Samsung Sans","Segoe UI",Arial,sans-serif;
  --side32:clamp(222px,16.7vw,262px);--gutter32:clamp(18px,2.25vw,46px);
- --row32:clamp(33px,4.65vh,44px);--pad32:clamp(15px,1.6vw,25px);
+ --row32:clamp(33px,4.65vh,42px);--pad32:clamp(15px,1.6vw,25px);
  --shadow32:0 2px 3px #36162a04,0 5px 18px #35111b03;
 }
 body[data-mlx101-mode=dark] {
@@ -37,7 +37,7 @@ body, #app, #settings {
  --b30-focus:var(--ring32);--b30-off:var(--field);--b30-inactive:var(--mute32);
 }
 body,#app,#app .main{background:var(--wash);color:var(--ink32)}
-body,#app,#adcWelcome,#adc85Titlebar,:is(#app,#adcWelcome,#adc85Titlebar,#mlx19Studio,#mlx108Rates,#receiptDetail,#adcAiSide,#mlx-notif-panel,#mlx106-modal) :is(h1,h2,h3,h4,h5,p,a,div,label,span,button,input,textarea,select,option,li,th,td,small,strong,b,.muted):not([contenteditable],[contenteditable] *, .mlx-a4-paper,.mlx-a4-paper *, .ml-word-page *){font-family:var(--ui32)}
+body,#app,#adcWelcome,#loginScreen,#adc85Titlebar,:is(#app,#adcWelcome,#loginScreen,#adc85Titlebar,#mlx19Studio,#mlx108Rates,#receiptDetail,#adcAiSide,#mlx-notif-panel,#mlx106-modal) :is(h1,h2,h3,h4,h5,p,a,div,label,span,button,input,textarea,select,option,li,th,td,small,strong,b,.muted):not([contenteditable],[contenteditable] *, .mlx-a4-paper,.mlx-a4-paper *, .ml-word-page *){font-family:var(--ui32)}
 :where(button,summary,a,input,textarea,select){font-family:var(--ui32);accent-color:var(--action32)}
 ::selection{background:var(--pale32);color:var(--ink32)}
 #app :is(.page,.table-wrap,.results,#mlx23SavedList),#mlx19Studio .mlx20-body{scrollbar-color:color-mix(in srgb,var(--mute32) 32%,transparent) transparent;scrollbar-width:thin}
@@ -122,3 +122,6 @@ body[data-mlx101-mode=dark] button:is(.primary,#quickReception,.is-on,.active,[a
  #app .sidebar #logoutBtn{font-size:0;gap:0}
 }
 
+
+#app .sidebar #nav button[data-page].active .adc-nav-label{font-weight:700}
+#app .page :is(.mlx23-money-red,.mlx23-money-green,.mlx23-money-amber){color:var(--mlx23-money);-webkit-text-fill-color:currentColor}

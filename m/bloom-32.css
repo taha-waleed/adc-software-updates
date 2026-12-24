@@ -15,5 +15,5 @@
 #mlxSelectedStartup .mx32-foot i{display:block;width:100%;height:100%;background:#7b253f;animation:mx32-progress 2.87s cubic-bezier(.34,.07,.25,.98) both;transform-origin:left}
 #mlxSelectedStartup #mx32Skip{position:absolute;top:5%;right:4%;z-index:2;border:1px solid #301e2440;color:#301e24;-webkit-text-fill-color:currentColor;background:none;border-radius:22px;padding:7px 15px;font-size:12px;-webkit-app-region:no-drag}
 #mlxSelectedStartup #mx32Skip:hover{background:#f3e6e9}
-@media(prefers-reduced-motion:reduce){#mlxSelectedStartup *{animation:none}#mlxSelectedStartup .mx32-flower i{transform:rotate(var(--turn))}#mlxSelectedStartup .mx32-sweep{display:none}}
+@media(prefers-reduced-motion:reduce){#mlxSelectedStartup#mlxSelectedStartup *{animation:none}#mlxSelectedStartup .mx32-flower i{transform:rotate(var(--turn))}#mlxSelectedStartup .mx32-sweep{display:none}}
 

@@ -17,9 +17,8 @@
 #adcWelcome #adcLoginPanel #loginForm button[type=submit]{background:var(--action32);color:white;-webkit-text-fill-color:currentColor}
 #adcWelcome #adcLoginPanel #loginForm button[type=submit]:hover{background:var(--hover32)}
 #adcWelcome #adcLoginPanel #loginError{color:var(--mlx23-red);-webkit-text-fill-color:currentColor}
-#adcWelcome #adcLoginPanel #adcWelcomeEmblem img{opacity:0}
-#adcWelcome #adcLoginPanel #adcWelcomeEmblem{position:relative}
-#adcWelcome #adcLoginPanel #adcWelcomeEmblem:after{position:absolute;content:"";inset:0;background:url("HEART_URI") center/contain no-repeat}
+#adcWelcome #adcLoginPanel #adcWelcomeEmblem img{opacity:1;display:block;visibility:visible;filter:none}
+#app #about .mlx-about-logo{background:var(--field);padding:10px;box-shadow:var(--shadow32)}
 #adcWelcome #adcLoginPanel .mlx29-pulse stop{stop-color:var(--accent32)}
 #mlx101Standby{background:radial-gradient(ellipse at 50% 40%,#70283f,#3e1121 75%)}
 #mlx101Standby .mlx101-card{background:#54192dd4;border-color:#edc78e42;box-shadow:0 30px 90px #2a081c55}
@@ -57,3 +56,10 @@
 #app :is(.mlx-notif-item,.mlx-notif-list,.mlx-notif-head,.mlx-kpi-grid .stat,.mlx-chart-axis,.mlx-chart-tick,.mlx-legend,.mlx-recent-item b,.mlx-recent-item strong):not([class*=mlx23-money-]){color:var(--ink32);-webkit-text-fill-color:currentColor}
 
 #app .page table tr td:is(.mlx23-money-green,.mlx23-money-amber,.mlx23-money-red){color:var(--mlx23-money);-webkit-text-fill-color:currentColor}
+
+html.medilab-desktop #adcMyProfileDialog:not([hidden]){top:38px;height:calc(100dvh - 38px);max-height:calc(100dvh - 38px)}
+html.medilab-desktop #adcMyProfileDialog .adc-profile-dialog-card{height:100%;max-height:100%}
+#adcMyProfileDialog .adc-profile-head{background:var(--paper);border-color:var(--rule)}
+#mlx20Backdrop,#adcMyProfileDialog:not([hidden]),#mlx108Rates:not([hidden]){background:#1c0c1766}
+#app #settings .mlx101-theme-note{color:var(--mute32);-webkit-text-fill-color:currentColor}
+#app #settings #mlx1049WhatsNew>summary{background:var(--field);color:var(--accent32);-webkit-text-fill-color:currentColor;border-color:var(--rule)}

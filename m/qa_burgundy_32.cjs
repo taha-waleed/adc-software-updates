@@ -43,4 +43,6 @@
   assert(bloom.front&&bloom.petals===30);
   await splash.locator('#mlxSelectedStartup').waitFor({state:'detached',timeout:5000});
   assert(await splash.locator('#adcLoginPanel').isVisible());
+  assert(await splash.locator('#adcWelcomeEmblem img').evaluate(el=>el.naturalWidth>0&&el.offsetWidth>0&&getComputedStyle(el).opacity==='1'));
+  assert((await splash.locator('#adcLoginPanel h1').evaluate(el=>getComputedStyle(el).fontFamily)).startsWith('"DM Sans"'));
   await splash.screenshot({path:out+'login.png'});await splash.close();

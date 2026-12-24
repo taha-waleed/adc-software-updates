@@ -25,7 +25,7 @@ def priority(m):
     return '{'+';'.join(props)+'}'
 css='\n'.join((src/n).read_text() for n in ['burgundy-32.css','workspace-32.css','surfaces-32.css','bloom-32.css'])
 assert css.count('{')==css.count('}')
-css=re.sub(r'\{([^{}]*)\}',priority,css).replace('HEART_URI',uri(heart))
+css=re.sub(r'\{([^{}]*)\}',priority,css)
 fonts=(src/'dm-sans-32.css').read_text()
 license=(src/'dm-sans-OFL.txt').read_text()
 assert '-->' not in license and len(license)>3900
@@ -58,6 +58,12 @@ once(logo,'<img alt="" class="brand-logo" src="'+uri(heart.replace('#7b253f','#e
 once("x.textContent='Diagnostic Centre Management'","x.textContent='Diagnostic Centre'")
 once('<small>Diagnostic Centre Management</small></div></div><button aria-label="Edit my profile"', '<small>Diagnostic Centre</small></div></div><button aria-label="Edit my profile"')
 once('id="logoutBtn" style="margin-top:12px">Sign out</button>','id="logoutBtn" aria-label="Sign out" title="Sign out">'+line('M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5')+'<span>Sign out</span></button>')
+# Reuse a local vector at all sizes without embedding a second external asset.
+once("copy.className='';copy.alt='ADC Centre Logo';emblem.appendChild(copy)", "copy.className='';copy.src='"+uri(heart)+"';copy.alt='MediLab X';emblem.appendChild(copy)")
+once("img.className='mlx-about-logo';img.src=logo();","img.className='mlx-about-logo';img.src='"+uri(heart)+"';")
+once('One consistent Duo-Tone design throughout MediLab X. Choose Light (Navy & White) or Dark (Navy & Slate).','Burgundy pairs maroon with ivory in Light mode and deep plum in Dark mode.')
+once("const BUILD='2026.12.07';","const BUILD='2026.12.24';")
+once("duration.value='2.2';duration.disabled=true;duration.title='Compact smooth startup animation (2.2 seconds).'", "duration.value='2.93';duration.disabled=true;duration.title='Bloom startup animation.'")
 # Reuse native controls, shortcuts, filtering, and the edit-profile dialog.
 clinic=line('M4 21V4a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v17M2 21h20m-12 0v-5h4v5m-2-15v6m-3-3h6')
 once('<div class="top"><div><h1 id="pageTitle">','<div class="top"><div id="mlx32Clinic">'+clinic+'<div><b>Al Hameed Diagnostic Centre</b><small>Kharian &nbsp;·&nbsp; <time id="mlx32Date"></time></small></div></div><div id="mlx32Page"><h1 id="pageTitle">')
