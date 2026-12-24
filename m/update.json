@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "10.4.31",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.31/MediLabX.html",
-  "sha256": "1c93c93850ff2446ffaeb07b21a962cce53d467944313bb07a60c56e27162348",
+  "version": "10.4.32",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.32/MediLabX.html",
+  "sha256": "db2046ed8f9cbde26587c6307c4bb60db84642458def259d4ccd526c010f0eee",
   "notes": [
-    "Patient names print slightly larger on both copies. Lowercase i has a clearer dot, uppercase I has bars and lowercase l has a curved foot.",
-    "Print Settings now includes an i I l sample on the test slip. The spelling and capitalization of patient records are preserved.",
-    "Current theme, billing, printer, and separate cut settings stay in place."
+    "Burgundy and ivory workspace, flat navigation, refreshed staff sign-in and the new Bloom startup animation.",
+    "Reception has a clearer payment layout, a prominent balance and quick access to Tests & Rates and your profile.",
+    "Existing patient records, account permissions, receipt lettering and direct POS-80 printing are preserved."
   ]
 }
