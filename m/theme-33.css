@@ -32,7 +32,7 @@ html body[data-mlx101-mode=dark]{
 #app #settings #mlx-update-wait .track{background:var(--tint)}
 #app #settings #adc85UpdateOffer #adc85UpdateNow{color:white;-webkit-text-fill-color:currentColor;background:var(--action32);border-color:var(--action32)}
 #app #settings #adc85UpdateOffer #adc85UpdateNow:hover{background:var(--hover32)}
-#mx33-install{margin:auto;width:min(400px,calc(100vw - 40px));max-height:calc(100dvh - 48px);background:var(--paper);color:var(--ink32);border:1px solid var(--rule);border-radius:21px;padding:26px;font:14px/1.5 var(--ui32);box-shadow:0 20px 80px #0d16223d}
+#mx33-install{outline:none;margin:auto;width:min(400px,calc(100vw - 40px));max-height:calc(100dvh - 48px);background:var(--paper);color:var(--ink32);border:1px solid var(--rule);border-radius:21px;padding:26px;font:14px/1.5 var(--ui32);box-shadow:0 20px 80px #0d16223d}
 #mx33-install::backdrop{background:#09142184;backdrop-filter:blur(4px)}
 #mx33-install .mx33-install-icon{display:grid;place-items:center;background:var(--tint);color:var(--accent32);border-radius:15px;width:48px;height:48px;margin-bottom:19px}
 #mx33-install strong{font:700 11px/1.2 var(--ui32);color:var(--accent32);letter-spacing:1.1px;text-transform:uppercase}

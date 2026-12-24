@@ -47,7 +47,7 @@ fs.mkdirSync(out,{recursive:true});
    await nav('patients');await click('#mlx-notif-btn');await snap('inbox');
    await click('.mlx-notif-mark');assert.equal(await $('#mlx-notif-inbox').getAttribute('aria-pressed'),'true');assert(await $('#mlx-notif-panel').isVisible());
    await click('#mlx-mark-read');assert.equal(await $('#mlx-notif-inbox').getAttribute('aria-pressed'),'true');
-   assert(await $('.mlx-notif-empty').isVisible());await snap('read');await click('#mlx-notif-history');await snap('history');assert((await p.locator('.mlx-notif-card').count())>=2);
+   assert(await $('.mlx-notif-empty').isVisible());await snap('read');assert((await $('#mlx-notif-panel').boundingBox()).height<360);await click('#mlx-notif-history');await snap('history');assert((await p.locator('.mlx-notif-card').count())>=2);
    await p.keyboard.press('Escape');assert(!await $('#mlx-notif-panel').isVisible());
    await click('#mlx-notif-btn');assert.equal(await $('#mlx-notif-inbox').getAttribute('aria-pressed'),'true');await click('#mlx-notif-close');
    console.log('PASS single and all read, explicit history, Escape, reopen');

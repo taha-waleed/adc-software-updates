@@ -1,12 +1,12 @@
 #mlx-notif-panel{
  --mlxglass:var(--paper);--mlxglass-border:var(--rule);--mlxtext:var(--ink32);--mlxsub:var(--mute32);--mlxchip:var(--tint);--mlxshade:var(--field);
- width:min(414px,calc(100vw - 28px));right:16px;top:var(--mlx-notif-top,100px);max-height:min(700px,calc(100dvh - var(--mlx-notif-top,100px) - 14px));padding:0;
+ height:auto;bottom:auto;min-height:0;width:min(414px,calc(100vw - 28px));right:16px;top:var(--mlx-notif-top,100px);max-height:min(700px,calc(100dvh - var(--mlx-notif-top,100px) - 14px));padding:0;
  background:var(--paper);border:1px solid var(--rule);border-radius:18px;box-shadow:0 16px 53px #101c3530,0 3px 9px #101c3509;
  font:14px/1.45 var(--ui32);color:var(--ink32);backdrop-filter:none
 }
 #mlx-notif-panel:not([hidden]){display:flex;flex-flow:column nowrap}
 #mlx-notif-panel [hidden],#mlx-notif-panel[hidden],#mlx-notif-btn .mlx-dot[hidden]{display:none}
-#mlx-notif-panel .mlx-panel-head{display:flex;gap:6px;padding:16px 16px 12px;border:0;align-items:center;justify-content:flex-start;background:var(--paper);order:-2}
+#mlx-notif-panel .mlx-panel-head{position:static;margin:0;display:flex;gap:6px;padding:16px 16px 12px;border:0;align-items:center;justify-content:flex-start;background:var(--paper);order:-2}
 #mlx-notif-panel .mlx-panel-head h2{font:700 18px/1.2 var(--ui32);letter-spacing:-.5px;flex:1;margin:0;color:var(--ink32)}
 #mlx-notif-panel button,.mlx-toast-host button{font:600 12px/1.3 var(--ui32);padding:7px 10px;border-radius:8px;border:1px solid transparent;min-height:0;height:auto;box-shadow:none;color:var(--accent32);-webkit-text-fill-color:currentColor;background:none}
 #mlx-notif-panel button:hover,.mlx-toast-host .mlx-pill-close:hover{background:var(--tint)}
@@ -16,7 +16,7 @@
 #mlx-notif-panel .mlx-notif-tabs{display:flex;flex:0 0 auto;gap:4px;border:0;border-radius:10px;background:var(--wash);padding:4px;margin:0 16px 8px;order:-1}
 #mlx-notif-panel .mlx-notif-tabs button{padding:8px 12px;min-width:0;flex:1;color:var(--mute32)}
 #mlx-notif-panel .mlx-notif-tabs button[aria-pressed=true],#mlx-notif-panel #px-live-update button{background:var(--action32);color:white}
-#mlx-notif-panel #mlx-notif-items{padding:0 16px 10px;overflow-y:auto;scrollbar-color:var(--pale32) transparent;min-height:0}
+#mlx-notif-panel #mlx-notif-items{flex:0 1 auto;padding:0 16px 10px;overflow-y:auto;scrollbar-color:var(--pale32) transparent;min-height:0}
 #mlx-notif-panel .mlx-notif-card{display:flex;align-items:flex-start;gap:11px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:var(--paper);padding:14px 1px;margin:0;box-shadow:none;cursor:pointer}
 #mlx-notif-panel .mlx-notif-card:last-child{border-bottom:0}
 #mlx-notif-panel .mlx-notif-card:hover{transform:none}
