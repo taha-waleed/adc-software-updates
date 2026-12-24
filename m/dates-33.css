@@ -1,0 +1,29 @@
+
+.mx33-date{display:flex;flex-flow:row wrap;align-items:center;gap:6px;max-width:100%;min-width:0;width:100%;margin:0}
+.mx33-date input:is([type=date],[type=datetime-local]){flex:1 1 125px;width:132px;min-width:122px;max-width:100%;margin:0;font-size:12.5px;padding-inline:7px;color-scheme:light;min-height:32px;font-variant-numeric:tabular-nums}
+.mx33-date input[type=datetime-local]{flex-basis:196px;min-width:180px}
+body[data-mlx101-mode=dark] .mx33-date input{color-scheme:dark}
+.mx33-date button.mx33-today{display:inline-flex;align-items:center;justify-content:center;min-width:0;flex:0 0 auto;min-height:30px;height:32px;border:1px solid var(--pale32);border-radius:8px;padding:0 10px;box-shadow:none;background:var(--tint);color:var(--accent32);-webkit-text-fill-color:currentColor;font:700 12px/1 var(--ui32);cursor:pointer;letter-spacing:0}
+.mx33-date button.mx33-today:hover{color:white;background:var(--action32);border-color:var(--action32)}
+.mx33-date button.mx33-today:focus-visible{outline:2px solid var(--ring32);outline-offset:2px}
+.mx33-date:has(input:is(:disabled,[readonly])) .mx33-today{display:none}
+#patients .mx33-date,#daily .mx33-date,#expenses .mx33-date:has(#expenseFilterDate){flex-wrap:nowrap;width:auto}
+#patients .mx33-date{max-width:248px}
+#patients .mx33-date :is(input,button.mx33-today){height:30px;min-height:30px}
+#daily .mx33-date :is(input,button.mx33-today){height:34px;min-height:34px}
+#daily .mx33-date input{flex:0 0 134px;width:134px}
+#daily .mlx18-daily-date{gap:5px}
+#earningsToday{display:none}
+#earnings .row:has(#earnFrom) .field:has(.mx33-date),#ml85DoctorAnalytics .field:has(.mx33-date){min-width:188px;flex:1 1 195px;max-width:270px}
+#earnings .row:has(#earnFrom){flex-wrap:wrap;gap:10px}
+#expenses #expenseForm .mlx23-fields{grid-template-columns:minmax(190px,1.25fr) minmax(100px,1fr)}
+@media(max-width:1280px){
+ .mx33-date button.mx33-today{padding-inline:7px;font-size:11.5px}
+ #daily .mlx18-daily-head{column-gap:6px}
+ #daily .mlx18-daily-date label{display:none}
+ #daily .mx33-date input{flex-basis:124px;width:124px}
+ #daily .mlx18-daily-head h2{font-size:16px}
+}
+@media(max-width:850px){
+ #expenses #expenseForm .mlx23-fields{grid-template-columns:1fr}
+}

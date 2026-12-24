@@ -1,0 +1,32 @@
+
+/* ECG startup. The two paths leave the centre clear for the heart mark. */
+#mlxSelectedStartup{--pulse-bg:var(--wine);--pulse-end:var(--deep);--pulse-line:#f2c98d;--pulse-ink:var(--nav-text);background:radial-gradient(ellipse at 50% 42%,var(--pulse-bg),var(--pulse-end) 90%);color:var(--pulse-ink);font-family:var(--ui32);container-type:size;transition:opacity .27s;overflow:hidden}
+#mlxSelectedStartup:before,#mlxSelectedStartup:after{content:none;display:none}
+#mlxSelectedStartup.mlx-leaving{opacity:0;visibility:visible;pointer-events:none}
+#mlxSelectedStartup .mx33-grid{position:absolute;inset:0;opacity:.055;background-image:linear-gradient(to right,currentColor 1px,transparent 1px),linear-gradient(to bottom,currentColor 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(transparent,black 44%,transparent)}
+.mx33-halo{position:absolute;width:85cqmin;height:85cqmin;top:40%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,color-mix(in srgb,var(--pulse-line) 12%,transparent),transparent);border-radius:50%;pointer-events:none}
+.mx33-halo i{position:absolute;inset:0;border-radius:50%;border:1.4px solid var(--pulse-line);opacity:0;animation:mx33-wave 2.65s var(--delay) infinite}
+#mlxSelectedStartup .mx33-ecg{position:absolute;left:0;width:100%;height:31%;top:25%;stroke:var(--pulse-line);fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.mx33-ecg path{stroke-dasharray:1;stroke-width:2;animation:mx33-draw 1.18s cubic-bezier(.46,0,.32,1) both;vector-effect:non-scaling-stroke}
+.mx33-ecg path+path{stroke-width:4;stroke-dasharray:.028 1;animation:mx33-signal 2.15s .06s linear infinite;filter:drop-shadow(0 0 6px var(--pulse-line))}
+#mlxSelectedStartup .mx33-wordmark{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;text-align:center;transform:translateY(-1.5cqh);max-width:94%}
+#mlxSelectedStartup .mx33-heart{display:block;width:clamp(55px,16cqmin,139px);height:auto;aspect-ratio:1;animation:mx33-beat 1.5s .13s both}
+#mlxSelectedStartup .mx33-name{font:700 clamp(38px,9.5cqmin,94px)/1.1 var(--ui32);letter-spacing:-.066em;animation:mx33-lift .72s .45s both;color:var(--pulse-ink);-webkit-text-fill-color:currentColor}
+#mlxSelectedStartup .mx33-name em{font:inherit;color:var(--pulse-line);-webkit-text-fill-color:currentColor}
+#mlxSelectedStartup .mx33-caption{font:500 clamp(12px,2cqmin,18px)/1.5 var(--ui32);letter-spacing:.02em;opacity:.85;margin-top:14px;animation:mx33-lift .75s .7s both;color:var(--pulse-ink);-webkit-text-fill-color:currentColor}
+.mx33-edges{position:absolute;inset:auto 4% 5%;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;font:12px/1.5 var(--ui32);color:var(--pulse-ink);opacity:.8}
+.mx33-edges.mx33-top{inset:5% 4% auto;opacity:1;letter-spacing:1.8px;text-transform:uppercase;font-size:10px;font-weight:700}
+.mx33-edges span{display:block;width:clamp(90px,14vw,200px);height:2px;background:#ffffff33;overflow:hidden;border-radius:3px}
+.mx33-edges i{display:block;width:100%;height:100%;background:var(--pulse-line);animation:mx33-progress 2.87s cubic-bezier(.34,.07,.25,.98) both;transform-origin:left}
+#mlxSelectedStartup #mx32Skip{border:1px solid #ffffff50;color:var(--pulse-ink);-webkit-text-fill-color:currentColor;background:none;border-radius:22px;padding:7px 15px;font:600 12px/1.35 var(--ui32);cursor:pointer;-webkit-app-region:no-drag}
+#mlxSelectedStartup #mx32Skip:hover{background:#ffffff1c}
+@media(max-height:440px){
+ #mlxSelectedStartup .mx33-caption{margin-top:4px}
+ .mx33-edges{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #mlxSelectedStartup#mlxSelectedStartup *{animation:none}
+ #mlxSelectedStartup .mx33-ecg path+path{display:none}
+}
+#mlxSelectedStartup[data-still] *{animation:none}
+#mlxSelectedStartup[data-still] .mx33-ecg path+path{display:none}

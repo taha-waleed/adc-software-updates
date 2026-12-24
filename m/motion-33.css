@@ -1,0 +1,12 @@
+@keyframes mx33-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mx33-signal{from{stroke-dashoffset:.03}to{stroke-dashoffset:-1}}
+@keyframes mx33-wave{0%{opacity:0;transform:scale(.1)}18%{opacity:.32}100%{opacity:0;transform:scale(1.17)}}
+@keyframes mx33-beat{0%{opacity:0;transform:scale(.55)}45%{opacity:1;transform:scale(1.1)}60%{transform:scale(.95)}73%{transform:scale(1.055)}100%{transform:scale(1)}}
+@keyframes mx33-progress{0%{transform:scaleX(0)}62%{transform:scaleX(.78)}100%{transform:scaleX(1)}}
+@keyframes mx33-lift{from{opacity:0;transform:translateY(13px)}}
+@keyframes mx33-nav{from{opacity:.56;translate:0 4px}to{opacity:1;translate:0 0}}
+@keyframes mx33-fade{from{opacity:.58}to{opacity:1}}
+@keyframes mx33-drop{from{opacity:0;translate:0 -7px}to{opacity:1;translate:0 0}}
+@keyframes mx33-leave{to{opacity:0;translate:12px 0}}
+@keyframes mx33-rotate{to{transform:rotate(360deg)}}
+@keyframes mx33-scan{from{transform:translateX(-100%)}to{transform:translateX(240%)}}

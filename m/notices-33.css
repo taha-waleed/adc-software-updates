@@ -1,0 +1,49 @@
+#mlx-notif-panel{
+ --mlxglass:var(--paper);--mlxglass-border:var(--rule);--mlxtext:var(--ink32);--mlxsub:var(--mute32);--mlxchip:var(--tint);--mlxshade:var(--field);
+ width:min(414px,calc(100vw - 28px));right:16px;top:var(--mlx-notif-top,100px);max-height:min(700px,calc(100dvh - var(--mlx-notif-top,100px) - 14px));padding:0;
+ background:var(--paper);border:1px solid var(--rule);border-radius:18px;box-shadow:0 16px 53px #101c3530,0 3px 9px #101c3509;
+ font:14px/1.45 var(--ui32);color:var(--ink32);backdrop-filter:none
+}
+#mlx-notif-panel:not([hidden]){display:flex;flex-flow:column nowrap}
+#mlx-notif-panel [hidden],#mlx-notif-panel[hidden],#mlx-notif-btn .mlx-dot[hidden]{display:none}
+#mlx-notif-panel .mlx-panel-head{display:flex;gap:6px;padding:16px 16px 12px;border:0;align-items:center;justify-content:flex-start;background:var(--paper);order:-2}
+#mlx-notif-panel .mlx-panel-head h2{font:700 18px/1.2 var(--ui32);letter-spacing:-.5px;flex:1;margin:0;color:var(--ink32)}
+#mlx-notif-panel button,.mlx-toast-host button{font:600 12px/1.3 var(--ui32);padding:7px 10px;border-radius:8px;border:1px solid transparent;min-height:0;height:auto;box-shadow:none;color:var(--accent32);-webkit-text-fill-color:currentColor;background:none}
+#mlx-notif-panel button:hover,.mlx-toast-host .mlx-pill-close:hover{background:var(--tint)}
+#mlx-notif-panel #mlx-mark-read{font-size:12px;padding:6px 8px}
+#mlx-notif-panel #mlx-mark-read:disabled{color:var(--mute32);opacity:.7;cursor:default}
+#mlx-notif-panel #mlx-notif-close,.mlx-toast-host .mlx-pill-close{display:grid;place-items:center;background:var(--field);border:1px solid var(--rule);padding:0;font-size:19px;width:29px;height:29px;line-height:1;color:var(--mute32)}
+#mlx-notif-panel .mlx-notif-tabs{display:flex;flex:0 0 auto;gap:4px;border:0;border-radius:10px;background:var(--wash);padding:4px;margin:0 16px 8px;order:-1}
+#mlx-notif-panel .mlx-notif-tabs button{padding:8px 12px;min-width:0;flex:1;color:var(--mute32)}
+#mlx-notif-panel .mlx-notif-tabs button[aria-pressed=true],#mlx-notif-panel #px-live-update button{background:var(--action32);color:white}
+#mlx-notif-panel #mlx-notif-items{padding:0 16px 10px;overflow-y:auto;scrollbar-color:var(--pale32) transparent;min-height:0}
+#mlx-notif-panel .mlx-notif-card{display:flex;align-items:flex-start;gap:11px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:var(--paper);padding:14px 1px;margin:0;box-shadow:none;cursor:pointer}
+#mlx-notif-panel .mlx-notif-card:last-child{border-bottom:0}
+#mlx-notif-panel .mlx-notif-card:hover{transform:none}
+#mlx-notif-panel .mlx-notif-card strong,.mlx-toast-host .mlx-pill-copy strong{color:var(--ink32);-webkit-text-fill-color:currentColor;font:700 14px/1.36 var(--ui32);letter-spacing:-.22px;overflow-wrap:anywhere}
+#mlx-notif-panel .mlx-notif-card p,.mlx-toast-host .mlx-pill-copy small{font:400 12.5px/1.45 var(--ui32);margin:3px 0;color:var(--mute32);-webkit-text-fill-color:currentColor;overflow-wrap:anywhere;opacity:1}
+#mlx-notif-panel .mlx-notif-card small{font-size:11px;color:var(--mute32)}
+#mlx-notif-panel .mlx-notif-actions{gap:6px;margin-top:9px}
+#mlx-notif-panel .mlx-notif-actions button{padding:6px 8px;font:600 11.5px/1.3 var(--ui32)}
+#mlx-notif-panel .mlx-notif-mark{border-color:var(--rule);color:var(--mute32)}
+#mlx-notif-panel .mlx-notif-open,#mlx-notif-panel .mlx-notif-empty span{background:var(--tint);color:var(--accent32)}
+#mlx-notif-panel .mlx-notif-actions button:hover{color:white;background:var(--action32);border-color:var(--action32)}
+#mlx-notif-panel .mlx-notif-date{font:700 11.5px/1.3 var(--ui32);letter-spacing:.35px;color:var(--mute32);background:var(--field);padding:6px 9px;border-radius:6px}
+#mlx-notif-panel .mlx-notif-empty{padding:30px 4px;text-align:center}
+#mlx-notif-panel .mlx-notif-empty p{margin:4px auto 0;color:var(--mute32)}
+#mlx-notif-panel #mlx-clear-history{margin:0 16px 14px;background:var(--field);color:var(--mlx23-red)}
+#mlx-notif-panel .mlx-notif-more{border:1px solid var(--rule);background:var(--field)}
+#mlx-notif-panel #px-live-update:not([hidden]){display:flex;align-items:center;gap:6px;justify-content:space-between;padding:9px 10px;margin:0 16px 6px;color:var(--accent32);background:var(--tint);font-size:12.5px;border:0;border-radius:9px}
+#mlx-notif-panel #px-live-update span{color:var(--accent32);-webkit-text-fill-color:currentColor}
+#mlx-notif-panel:not([hidden])~.mlx-toast-host{display:none}
+#mlx-notif-btn .mlx-dot:not([hidden]){background:var(--accent32);border:2px solid var(--paper);width:10px;height:10px;box-shadow:none}
+.mlx-toast-host{position:fixed;display:grid;gap:10px;top:var(--mlx-notif-top,80px);right:18px;width:min(376px,calc(100vw - 36px));pointer-events:none;left:auto;transform:none}
+.mlx-toast-host .mlx-pill-toast{display:flex;align-items:center;gap:8px;border-radius:16px;background:var(--paper);padding:13px 12px 13px 15px;border:1px solid var(--rule);box-shadow:0 9px 32px #111c3324;pointer-events:auto;max-width:100%;width:100%;margin:0;color:var(--ink32);backdrop-filter:none;transform:none}
+.mlx-toast-host .mlx-pill-open{display:flex;flex:1;gap:12px;align-items:center;text-align:left;min-width:0;padding:0;border:none}
+.mlx-toast-host .mlx-pill-copy small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:is(#mlx-notif-panel,.mlx-toast-host) :is(.mlx-nicon,.mlx-pill-icon){display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border:0;border-radius:11px;background:var(--tint);color:var(--accent32)}
+:is(#mlx-notif-panel,.mlx-toast-host) [data-kind=warning] :is(.mlx-nicon,.mlx-pill-icon){background:var(--mlx23-amber-bg);color:var(--mlx23-amber)}
+:is(#mlx-notif-panel,.mlx-toast-host) [data-kind=success] :is(.mlx-nicon,.mlx-pill-icon){background:var(--mlx23-green-bg);color:var(--mlx23-green)}
+:is(#mlx-notif-panel,.mlx-toast-host) button:focus-visible{outline:2px solid var(--ring32);outline-offset:1px}
+#toast.toast{background:var(--wine);color:var(--nav-text);border:1px solid var(--active);border-radius:12px;font-family:var(--ui32);box-shadow:0 6px 22px #12243326}
+@media(max-width:435px){#mlx-notif-panel .mlx-panel-head h2{font-size:16px}#mlx-notif-panel .mlx-panel-head{gap:3px;padding-inline:12px}}

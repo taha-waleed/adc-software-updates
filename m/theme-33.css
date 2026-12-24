@@ -1,0 +1,61 @@
+/* The Navy workspace use the same roles for dark mode and every panel. */
+html body{
+ --wine:#172c4b;--deep:#0e203b;--active:#2c4c71;--nav-text:#f6faff;--nav-muted:#c7d9ee;--wheat:#9bd8ff;
+ --wash:#f3f6fa;--paper:#ffffff;--field:#f8fafc;--rule:#dbe3ec;--ink32:#182c45;--mute32:#546a82;
+ --accent32:#173d67;--action32:#173d67;--hover32:#102f52;--tint:#e7effb;--ring32:#3e6d9c;--pale32:#cddded;
+ --shadow32:0 3px 14px #10294208
+}
+html body[data-mlx101-mode=dark]{
+ --wine:#13243b;--deep:#0d1b30;--active:#28496b;--nav-muted:#bed2ee;--wheat:#9bd8ff;
+ --wash:#101c2e;--paper:#182c45;--field:#182638;--rule:#354c65;--ink32:#eef5ff;--mute32:#b3c9e0;
+ --accent32:#a0ceff;--action32:#285b8e;--hover32:#366aa2;--tint:#21344e;--ring32:#8abaff;--pale32:#354f6e
+}
+#adcWelcome[role=region]:not(.adc-closed),#mlx101Standby{background:radial-gradient(ellipse at 25% 10%,var(--active),var(--deep) 85%)}
+#adcWelcome[role=region]:not(.adc-closed):before{background:repeating-radial-gradient(ellipse closest-side,color-mix(in srgb,var(--wheat) 16%,transparent) 0 1px,transparent 2px 27px)}
+#mlx101Standby .mlx101-card{background:color-mix(in srgb,var(--wine) 84%,transparent);border-color:color-mix(in srgb,var(--wheat) 30%,transparent)}
+#app #nav button[data-page].active{color:var(--nav-text)}
+#app #settings :is(.mlx15-timeline small,.mlx15-history-sub,#mlx15RestoreStatus,.mlx1050-updates-cards small,.mlx1049-notes-body,#adc85UpdateMessage){color:var(--mute32);-webkit-text-fill-color:currentColor}
+#app #settings .mlx15-timeline strong,#app #settings .mlx1050-stat strong{color:var(--ink32);-webkit-text-fill-color:currentColor;letter-spacing:-.15px}
+#app #settings :is(#mlx15VersionHistory,#adc85UpdateCentre){border:1px solid var(--rule);box-shadow:var(--shadow32);border-radius:15px}
+#app #settings .mlx1050-updates-header{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;background:linear-gradient(115deg,var(--deep),var(--active))}
+#app #settings .mlx1050-updates-header:before{content:"";position:absolute;z-index:-1;inset:-240px -55px -240px 32%;opacity:.1;pointer-events:none;background:repeating-radial-gradient(ellipse at center,#ffffff 0 1px,transparent 2px 12px);transform:rotate(-20deg)}
+#app #settings .mlx1050-updates-header button{color:var(--wine);-webkit-text-fill-color:var(--wine);background:#fff;border:1px solid #fff;box-shadow:0 1px 5px #0001}
+#app #settings .mlx1050-updates-header button:hover{background:#edf2f7}
+#app #settings :is(.mlx15-current,.mlx1050-stat,#mlx1049WhatsNew,.adc85-update-status,#adc85UpdateOffer){border-color:var(--rule);background:var(--field)}
+#app #settings .mlx15-current{color:var(--accent32);background:var(--tint);-webkit-text-fill-color:currentColor}
+#app #settings #mlx1049WhatsNew>summary:after,#app #settings #mlx1049WhatsNew>summary{color:var(--accent32);-webkit-text-fill-color:currentColor}
+#app #settings .mlx15-timeline li:before{background:var(--paper);border-color:var(--accent32)}
+#app #settings .mlx15-timeline li:first-child:before{background:var(--action32);box-shadow:0 0 0 3px var(--tint)}
+#app #settings #adc85UpdateOffer :is(h3,small,p,li,pre){color:var(--ink32);-webkit-text-fill-color:currentColor}
+#app #settings :is(.adc85-update-status,.mlx1050-stat,#adc85UpdateOffer, #mlx-update-wait){color:var(--ink32);background:var(--field);border-color:var(--rule)}
+#app #settings #mlx-update-wait .track span,.mx33-update-fill{background:var(--accent32)}
+#app #settings #mlx-update-wait .track{background:var(--tint)}
+#app #settings #adc85UpdateOffer #adc85UpdateNow{color:white;-webkit-text-fill-color:currentColor;background:var(--action32);border-color:var(--action32)}
+#app #settings #adc85UpdateOffer #adc85UpdateNow:hover{background:var(--hover32)}
+#mx33-install{margin:auto;width:min(400px,calc(100vw - 40px));max-height:calc(100dvh - 48px);background:var(--paper);color:var(--ink32);border:1px solid var(--rule);border-radius:21px;padding:26px;font:14px/1.5 var(--ui32);box-shadow:0 20px 80px #0d16223d}
+#mx33-install::backdrop{background:#09142184;backdrop-filter:blur(4px)}
+#mx33-install .mx33-install-icon{display:grid;place-items:center;background:var(--tint);color:var(--accent32);border-radius:15px;width:48px;height:48px;margin-bottom:19px}
+#mx33-install strong{font:700 11px/1.2 var(--ui32);color:var(--accent32);letter-spacing:1.1px;text-transform:uppercase}
+#mx33-install h2{margin:7px 0;font:700 22px/1.2 var(--ui32);letter-spacing:-.7px;color:var(--ink32)}
+#mx33-install p{font:400 14px/1.5 var(--ui32);color:var(--mute32);min-height:43px;margin:0;overflow-wrap:anywhere}
+#mx33-update-track{height:6px;border-radius:6px;overflow:hidden;background:var(--tint);margin:20px 0 13px}
+#mx33-update-track i{display:block;height:100%;border-radius:6px;background:var(--accent32)}
+#mx33-install footer{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute32);font:500 12px/1.4 var(--ui32)}
+#mx33-install[data-failed] footer{margin-top:20px}
+#mx33-install footer button{border:none;background:var(--action32);border-radius:8px;color:#fff;padding:8px 18px}
+#mx33-install [hidden]{display:none}
+#mx33-install[data-failed] .mx33-install-icon{color:var(--mlx23-red);background:var(--mlx23-red-bg)}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.adc85-motion-off):not(.ml10-motion-off){--mx33-speed:.2s;--mx33-ease:cubic-bezier(.2,.7,.25,1)}
+ body.adc85-motion-subtle{--mx33-speed:.12s}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) #app .page.active{animation:mx33-nav var(--mx33-speed) var(--mx33-ease) both}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) :is(.adc-setting-view:not([hidden]),#mlx108Rates:not([hidden]) .mlx108-shell,#adcMyProfileDialog:not([hidden]) .adc-profile-dialog-card,.mlx106-modal,#receiptDetail:not([hidden]),#mx33-install[open],#adcUserTiles .adc-profile-tile,#adcLoginPanel #loginForm:not([hidden])){animation:mx33-fade var(--mx33-speed) var(--mx33-ease) both}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) :is(#app button,#app .result,#app .row input,#app select,#app .panel,#app .stat,#app .page tbody tr td,#app #nav button,#mlx-notif-panel button,#adcWelcome .adc-profile-tile,#app .sidebar .adc-nav-icon){transition:background-color .16s ease,border-color .16s ease,color .15s ease,box-shadow .16s ease,translate .14s ease}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) #app button:active:not(:disabled){translate:0 1px}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) #app #nav button:hover .adc-nav-icon{translate:2px 0}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) #mx33-install:not([data-failed]) .mx33-install-icon svg{animation:mx33-rotate 1.9s linear infinite}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) #mx33-update-track i{transition:width .26s ease}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) #mx33-update-track[data-legacy] i{animation:mx33-scan 1.6s linear infinite;width:42%}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) :is(#mlx-notif-panel:not([hidden]),.mlx-toast-host .mlx-pill-toast){animation:mx33-drop .2s var(--mx33-ease) both}
+ body:not(.adc85-motion-off):not(.ml10-motion-off) .mlx-toast-host .mlx-pill-exit{animation:mx33-leave .18s ease both}
+}
