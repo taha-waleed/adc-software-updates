@@ -15,7 +15,7 @@
    if(!input||input.matches(':disabled,[readonly]'))return;
    event.preventDefault();
    const {day,clock}=current();
-   const pair=({earnFrom:'earnTo',earnTo:'earnFrom',ml85RefFrom:'ml85RefTo',ml85RefTo:'ml85RefFrom'})[input.id];
+   const pair=({mx33PerformingFrom:'mx33PerformingTo',mx33PerformingTo:'mx33PerformingFrom',earnFrom:'earnTo',earnTo:'earnFrom',ml85RefFrom:'ml85RefTo',ml85RefTo:'ml85RefFrom'})[input.id];
    const inputs=[input];
    if(pair&&byId(pair))inputs.push(byId(pair));
    // The expense entry shortcut also refreshes the history below it.

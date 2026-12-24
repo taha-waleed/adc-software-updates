@@ -28,7 +28,7 @@ jobs:
           /tmp/pos-qa/bin/pip install Pillow zxing-cpp
       - name: Verify patient name shapes in POS-80 print data and check both paper widths
         run: |
-          python3 m/prepare_qa_32.py
+          python3 m/prepare_qa_33.py
           node m/qa_letters_10_4_33.cjs
           node m/qa_receipts_10_4_33.cjs
           /tmp/pos-qa/bin/python m/check_pos80.py
@@ -86,7 +86,7 @@ jobs:
           node native-print/qa-asar.cjs
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
-          python3 m/prepare_qa_32.py
+          python3 m/prepare_qa_33.py
       - name: Check clinical workflows and software updates
         run: node m/qa_10_4_33.cjs
   desktop:
@@ -99,7 +99,7 @@ jobs:
           node-version: '22'
       - run: |
           python3 m/build_ui_10_4_33.py
-          python3 m/prepare_qa_32.py
+          python3 m/prepare_qa_33.py
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
       - name: Check appearance, live brief and screen lock
@@ -114,7 +114,7 @@ jobs:
           node-version: '22'
       - run: |
           python3 m/build_ui_10_4_33.py
-          python3 m/prepare_qa_32.py
+          python3 m/prepare_qa_33.py
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
       - name: Check weather and expenses
@@ -131,7 +131,7 @@ jobs:
           node-version: '22'
       - run: |
           python3 m/build_ui_10_4_33.py
-          python3 m/prepare_qa_32.py
+          python3 m/prepare_qa_33.py
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
       - name: Check startup, navigation, reception, controls and responsive layouts
@@ -163,7 +163,7 @@ jobs:
           node-version: '22'
       - run: |
           python3 m/build_ui_10_4_33.py
-          python3 m/prepare_qa_32.py
+          python3 m/prepare_qa_33.py
           npm install --no-save --no-package-lock playwright@1.56.1
           npx playwright install chromium
       - name: Verify today, notification center and installation dialog

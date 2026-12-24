@@ -67,6 +67,13 @@ def todaybutton(m):
 s=re.sub(datepat,todaybutton,s)
 assert sorted(covered)==sorted(labels),covered
 once('</script></body></html>', '</script>'+ '<script id="mx33-dates">\n'+read('dates-33.js')+'</script>\n</body>\n</html>')
+once("doctorFrom=from.input;doctorTo=to.input;","""doctorFrom=from.input;doctorTo=to.input;
+ for(const [input,side] of [[doctorFrom,'From'],[doctorTo,'To']]){
+  input.id='mx33Performing'+side;
+  const wrapper=node('span','mx33-date'),action=node('button','mx33-today','Today');
+  action.type='button';action.setAttribute('aria-label','Today for performing doctor activity '+side.toLowerCase());
+  input.replaceWith(wrapper);wrapper.append(input,action);
+ }""")
 # Inbox and History are independent views. Reading never selects a different tab.
 once("persistNotices(notices);notifyPanel.dataset.notifTab='history';mlxNotifLimit=4;renderNotices()", "persistNotices(notices);toastHost?.replaceChildren();mlxNotifLimit=4;renderNotices()")
 once("btn.onclick=e=>{e.stopPropagation();notifyPanel.hidden=!notifyPanel.hidden;if(!notifyPanel.hidden)renderNotices()};", """btn.setAttribute('aria-controls',notifyPanel.id);btn.setAttribute('aria-expanded','false');
@@ -137,5 +144,5 @@ assert sorted(re.findall(r'<(?:input|textarea|select)\b[^>]*>',s))==sorted(re.fi
 assert s.count('.installOnline(')==1
 out=s.encode('utf8')
 Path('/tmp/MediLabX-10.4.33-QA.html').write_bytes(out)
-print('Staged 10.4.33',len(out),len(covered),'Today actions',hashlib.sha256(out).hexdigest())
+print('Staged 10.4.33',len(out),len(covered)+2,'Today actions',hashlib.sha256(out).hexdigest())
 
