@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "10.4.32",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.32/MediLabX.html",
-  "sha256": "db2046ed8f9cbde26587c6307c4bb60db84642458def259d4ccd526c010f0eee",
+  "version": "10.4.33",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.33/MediLabX.html",
+  "sha256": "ce194a88be5b86797677be55e06fb5e7a880cee48aa287ec439c0d1b91b3c082",
   "notes": [
-    "Burgundy and ivory workspace, flat navigation, refreshed staff sign-in and the new Bloom startup animation.",
-    "Reception has a clearer payment layout, a prominent balance and quick access to Tests & Rates and your profile.",
-    "Existing patient records, account permissions, receipt lettering and direct POS-80 printing are preserved."
+    "Navy and white colours, ECG Pulse startup and smoother transitions throughout the workspace.",
+    "Today shortcuts refresh records and fill dates outside Reception. Mark as read keeps your Inbox open.",
+    "Software Updates now shows progress inside the app. One-click installation requires the matching Windows updater add-on."
   ]
 }
