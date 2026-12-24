@@ -190,7 +190,11 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path /tmp | Out-Null
+          # Windows checkout may translate LF to CRLF. Read the published base byte for byte.
+          python -c "import subprocess,pathlib; p='medilabx-ui-10.4.32/MediLabX.html'; pathlib.Path(p).write_bytes(subprocess.check_output(['git','show','HEAD:'+p]))"
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
           python m/build_ui_10_4_33.py
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
           npm install --no-save --no-package-lock playwright@1.56.1 electron@44.10.2
           if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
           node inapp33/electron.cjs

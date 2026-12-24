@@ -23,6 +23,7 @@ global.testState=()=>({downloads,finished,isAuthenticated});
 ipcMain.handle('mlx:installOnline',installOnline);ipcMain.handle('mlx:checkOnline',checkOnline);
 ipcMain.handle('mlx:windowAuthenticated',()=>{isAuthenticated=true;return {ok:true}});
 for(const name of ['windowReadyForLogin','updateSuccessNotice','updateSource','geminiStatus','windowLoggedOut','windowMinimize','windowToggleMaximize','windowClose'])ipcMain.handle('mlx:'+name,()=>({ok:true}));
+host.on('window-all-closed',()=>{});
 host.whenReady().then(()=>{
  win=new BrowserWindow({width:1366,height:800,show:true,webPreferences:{preload:path.join(root,'bridge.js'),sandbox:true,nodeIntegration:false,contextIsolation:true,webSecurity:true}});
  win.webContents.session.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*']},(_,done)=>done({cancel:true}));
@@ -52,7 +53,11 @@ async function exercise(file,old){
   if(!old)assert.equal(await p.locator('#mx33-install').getAttribute('data-stage'),'download');
   await p.waitForTimeout(2010);assert.deepEqual(await state(),{downloads:1,finished:true,isAuthenticated:true});
   console.log('PASS single authenticated click, one download and progress with real Electron context isolation',file);
- }finally{await app.close()}
+  }finally{
+  // The live updater uses app.exit, not the interactive close handler for unsaved work.
+  await app.evaluate(({BrowserWindow})=>{for(const w of BrowserWindow.getAllWindows())w.destroy()});
+  await app.close()
+ }
 }
 (async()=>{
  await exercise('medilabx-ui-10.4.32/MediLabX.html',true);
