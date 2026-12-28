@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "version": "10.4.33",
-  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.33/MediLabX.html",
-  "sha256": "ce194a88be5b86797677be55e06fb5e7a880cee48aa287ec439c0d1b91b3c082",
+  "version": "10.4.34",
+  "htmlUrl": "https://raw.githubusercontent.com/taha-waleed/adc-software-updates/main/medilabx-ui-10.4.34/MediLabX.html",
+  "sha256": "71e3f73c275cb6927c1d97cbd1c2ab6f77707dae298d34253b0b78bac442ab00",
   "notes": [
-    "Navy and white colours, ECG Pulse startup and smoother transitions throughout the workspace.",
-    "Today shortcuts refresh records and fill dates outside Reception. Mark as read keeps your Inbox open.",
-    "Software Updates now shows progress inside the app. One-click installation requires the matching Windows updater add-on."
+    "Open Performing doctors beside the bell for USGs by patient, share rates and linked expense payments.",
+    "Use Share rates to set the agreed percentage and start date. Link past payments in Expenses without adding a second debit.",
+    "Compact patient details show the entry author. Updated profile, sidebar and smooth sign-in transitions."
   ]
 }
