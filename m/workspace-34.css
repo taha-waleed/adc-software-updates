@@ -1,0 +1,32 @@
+@media screen{
+#app #mlxClockContainer,#app #adcBriefClock,#app .sidebar .brand small,#app #mx34Doctors[hidden],#app #mx34Cash[hidden]{display:none!important}
+#app .sidebar .brand{min-height:0!important;align-items:center!important;gap:10px!important;padding:17px 8px!important}
+#app .brand .ml-new-brand-label strong{margin:0!important;padding:0!important;display:block!important;line-height:1.15!important;white-space:nowrap!important}
+#app .brand .ml-new-brand-label{margin:0!important;padding:0!important;height:auto!important}
+#app .top #mx34Doctors{order:1!important;display:inline-grid!important;place-items:center!important;min-width:38px!important;width:40px!important;height:40px!important;padding:0!important;background:transparent!important;color:var(--ink32)!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:10px!important}
+#app #mx34Doctors:is(:hover,:focus-visible,[aria-expanded=true]){background:var(--tint)!important;color:var(--accent32)!important;border-color:var(--rule)!important}
+#mx34Doctors svg{width:23px!important;height:23px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#app #mx34Cash,#app .mx34-link{padding:4px 9px!important;min-height:28px!important;font-size:12px!important;border-radius:7px!important}
+#app .mx34-link{margin-left:9px!important}
+#adcMyProfileDialog:not([hidden]){align-items:center!important;justify-content:center!important;display:flex!important;padding:12px!important}
+#adcMyProfileDialog .adc-profile-dialog-card{width:min(440px,96vw)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 72px)!important;align-self:center!important;padding:18px 21px!important;overflow:auto!important;border:1px solid var(--rule)!important;border-radius:17px!important;box-shadow:0 16px 62px #061a3640!important}
+#adcMyProfileDialog .adc-profile-head{margin:-18px -21px 12px!important;top:-18px!important;padding:13px 20px!important}
+#adcMyProfileDialog .adc-profile-head h2{font-size:18px!important}
+#adcMyProfileDialog #adcProfileImageHolder{width:50px!important;height:50px!important;min-width:50px!important;font-size:20px!important}
+#adcMyProfileDialog #adcProfileImageHolder img{height:100%!important;width:100%!important;object-fit:cover!important}
+#adcMyProfileDialog label{margin:9px 0 4px!important}
+#adcMyProfileDialog input{min-height:35px!important;padding:7px 10px!important;font-size:13px!important;height:auto!important}
+#adcMyProfileDialog .adc-profile-actions{margin:12px 0 0!important;padding:10px 0 0!important}
+#adcMyProfileDialog .adc-profile-actions button{min-height:36px!important;padding:8px 14px!important}
+#adcMyProfileError:empty{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+body:not(.adc85-motion-off):not(.ml10-motion-off) #app.mx34-start .main{animation:mx34-enter .42s cubic-bezier(.2,.7,.25,1) backwards!important}
+body:not(.adc85-motion-off):not(.ml10-motion-off) #app.mx34-start .sidebar{animation:mx34-fade .36s ease backwards!important}
+body:not(.adc85-motion-off):not(.ml10-motion-off) #app.mx34-start #dashboard.active>.panel{animation:mx34-enter .4s .07s ease-out backwards!important}
+body:not(.adc85-motion-off):not(.ml10-motion-off) :is(#adcMyProfileDialog:not([hidden]) .adc-profile-dialog-card,#app .page.active,#app .px-view:not([hidden]),.adc-confirm-card,.mlx106-modal:not([hidden]) .mlx106-close-card){animation:mx34-enter .26s cubic-bezier(.2,.74,.23,1) backwards!important}
+body:not(.adc85-motion-off):not(.ml10-motion-off) :is(input,button,select,textarea,.adc-profile-tile,#app .nav button){transition:background-color .17s ease,color .17s ease,border-color .17s ease,box-shadow .17s ease,translate .17s ease!important}
+}
+@keyframes mx34-enter{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes mx34-fade{from{opacity:0}to{opacity:1}}
+}
+@media print{#mx34Host,#mx34Doctors,#mx34Cash,.mx34-link{display:none!important}}
