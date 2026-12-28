@@ -143,7 +143,7 @@ function setBusy(on){
  if(!on){app.inert=false;if(initialFocus?.isConnected)initialFocus.focus({preventScroll:true});initialFocus=null}
 }
 function openModal(title,body,css='',back=null){
- setBusy(true);view=back;$('board').inert=true;$('shade').hidden=false;
+ $('toast').hidden=true;setBusy(true);view=back;$('board').inert=true;$('shade').hidden=false;
  const el=$('modal');el.className=css;
  el.innerHTML=`<div class="modalhead"><div class="flex">${back?btn('back',icon('right','back'),'','square backBtn'):''}<h2 id="dialogTitle">${esc(title)}</h2></div><button type="button" class="square" data-do="close" aria-label="Close">${icon('x')}</button></div>${body}`;
  el.querySelector('.backBtn')?.setAttribute('aria-label','Back');el.scrollTop=0;el.focus({preventScroll:true});
@@ -153,6 +153,7 @@ function closeModal(){
  if($('board').hidden)setBusy(false);else $('board').focus({preventScroll:true});
 }
 function exit(){
+ $('toast').hidden=true;
  $('board').hidden=true;$('board').replaceChildren();launch.setAttribute('aria-expanded','false');closeModal();state=null;selected=-1;
 }
 window.mx34Auth=on=>{
@@ -236,7 +237,7 @@ function records(d=null){
 function render(){
  if(!allowed())return exit();refresh();
  const tools=[1,7,30,0].map(n=>btn('days',!n?'Custom':n===1?'Today':n+' days','','',n,period===n)).join('');
- $('board').innerHTML=`<header><div class="headerIn"><div class="brand">${icon('doctor')}MediLab <span>X</span></div><div class="clinic"><strong>Al Hameed Diagnostic Centre</strong><small>Kharian &nbsp; · &nbsp; ${label(day(),true)}</small></div><div class="space"></div><div class="user"><strong>${esc(currentUser.name||currentUser.username)}</strong></div>${btn('exit','Close','x','compact')}</div></header>
+ $('board').innerHTML=`<header><div class="headerIn"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 43C20 38.9 3 26.7 3 16.4 3 4.6 16.9 1.9 24 10.5 31.1 1.9 45 4.6 45 16.4 45 26.7 28 38.9 24 43Z"/><path d="M2 22H13L16.9 17 21 28 25.5 12 30 25 33 21H46" stroke="var(--paper)" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>MediLab <span>X</span></div><div class="clinic"><strong>Al Hameed Diagnostic Centre</strong><small>Kharian &nbsp; · &nbsp; ${label(day(),true)}</small></div><div class="space"></div><div class="user"><strong>${esc(currentUser.name||currentUser.username)}</strong></div>${btn('exit','Close','x','compact')}</div></header>
  <main><div class="titlebar"><div><h1>Performing doctors</h1><p>Ultrasound services &nbsp; · &nbsp; ${range()}</p></div><div class="actions"><div class="period">${tools}</div>${admin()?btn('rates','Share rates','settings'):''}${btn('pay','Record payment','plus','primary',-1)}</div></div>
  ${state.bad.length?note('Some linked expenses need review after changes to visits or rates. Open Linked expenses before paying again.') :''}
  ${state.missing?note(state.missing+' USG service(s) have no applicable rate, charge or reliable visit reference. Check the doctor and share rates before settlement.'):''}
@@ -321,7 +322,7 @@ function pay(id=-1,existing=false,pre=''){
   const payment={...(chosen||{id:'EXP-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),date:day(),description:'USG share · '+d.name+' · '+method,amount,createdAt:at,createdBy:by}),usg34:{doctor:d.name,parts,method,at,by}};
   const list=chosen?db.expenses.map(x=>x===chosen?payment:x):[payment,...db.expenses];
   if(!storeField('expenses',list))return;
-  closeModal();selected=-1;page=0;render();syncCash();flash(money34(amount)+' linked to '+d.name+' · '+payment.id)
+  closeModal();selected=-1;page=0;render();syncCash();flash(money34(amount)+' linked to '+d.name)
  },back);
  function update(fill=false){
   const d=state.docs[+$('doctor').value],e=existing?eligible[+$('expense').value]:null;

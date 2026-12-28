@@ -79,3 +79,27 @@ select{max-width:100%}
 #modal .stack .notice{overflow-wrap:anywhere}
 @media(max-width:760px){.patientBody dl{grid-template-columns:1fr 1fr}.patientBody{padding:14px}.user{display:none}.chart{min-height:202px}.titlebar .period{flex-wrap:wrap}.detail .kpis{row-gap:12px}#board .bar small{max-width:80px}.patientBody .actions{flex-wrap:wrap}}
 #board,#shade{pointer-events:auto}#modal .backBtn{padding:0}
+#board,.overlay,#toast{font-family:"DM Sans","Segoe UI",Arial,sans-serif}
+#modal .profileHead .compact{color:var(--ink);background:var(--paper);border-color:transparent}
+#modal .profileHead .compact:hover{background:var(--tint);color:var(--blue)}
+#modal .profileHead .identity{font-weight:700}
+#modal .profileHead .identity small{font-weight:400}
+#modal .patientName{color:var(--blue);gap:5px}
+#modal .patientName:after{content:"›";color:var(--muted);font-size:16px}
+#modal .ledger th:nth-child(2):has(+th){text-align:left}
+#modal .profileHead .actions{width:auto}
+#modal .profileHead{padding:13px 20px}
+#modal .profileHead .avatar{width:46px;height:46px}
+#modal .kpis{padding:14px 0}
+#modal .ledger td{padding-block:9px}
+#modal .ledger td:first-child small{margin-top:0}
+#modal .modalhead{padding-block:9px}
+#board .brand svg{width:36px;margin-right:10px}
+#toast{pointer-events:none}
+#modal .tabbar{min-height:52px}
+#modal .notice{margin:0}
+#modal .tabs button{min-height:50px}
+#modal .card .compact:hover{background:var(--tint)}
+#modal .kpis small{font-size:12px}
+#board .brand{font-size:22px}
+@media(max-width:850px){#board .chart{padding-inline:14px}#board .legend{gap:3px}#board .legend b{font-size:16px}}

@@ -54,6 +54,7 @@ fs.mkdirSync(out,{recursive:true});
    await click('#mx34Doctors');assert.match(await $('.overview').innerText(),/Pending setup/);await act('rates');await $('#mx34Host #pct').fill('40');await click('#mx34Host #form button[type=submit]');
    assert.equal(await $('#mx34Host .chart .big').innerText(),'15');
    await act('detail',0);await snap('patients');
+   assert(await $('#mx34Host .profileHead button').evaluate(b=>getComputedStyle(b).color!==getComputedStyle(b).backgroundColor));
    const same=p.locator('#mx34Host .patientName').filter({hasText:'Same Name'});assert.equal(await same.count(),2);
    for(let i=0;i<2;i++){
     await same.nth(i).click();await wait(350);
@@ -67,7 +68,7 @@ fs.mkdirSync(out,{recursive:true});
    await act('expenses');await act('link',-1);await click('#mx34Host #form button[type=submit]');assert.equal(await count(),2);
    await checkTotals();await act('tab',0);assert.match(await $('.overview').innerText(),/4,500/);
    await act('pay',-1);await $('#mx34Host #doctor').selectOption('1');await click('#mx34Host #form button[type=submit]');
-   assert.match(await $('.overview').innerText(),/Settled/);await checkTotals();await wait(1400);await snap('overview');
+   assert.match(await $('.overview').innerText(),/Settled/);await checkTotals();await wait(3500);await snap('overview');
    for(const n of [7,30,1]){await act('days',n);assert.match(await $('.overview').innerText(),/4,500/)}
    for(const [width,height] of [[990,700],[1920,1080]]){
     await p.setViewportSize({width,height});await wait(300);
@@ -75,10 +76,17 @@ fs.mkdirSync(out,{recursive:true});
    }
    console.log('PASS overpayment prevention, linked prior expense without double count, partial and full payout, date filters');
    await act('exit');await nav('patients');await click('[data-patient-info="QA-0"]');assert.match(await $('.patientBody').innerText(),/MR-0/);await act('close');
-   await nav('expenses');await click('[data-mx34-link="EXP-old"]');assert.match(await $('#mx34Host #modal').innerText(),/Same Name/);
+   await nav('expenses');await click('[data-mx34-link="EXP-old"]');assert.match(await $('#mx34Host #modal').innerText(),/Patient 5/);await act('linkedPatient',0);assert.match(await $('.patientBody').innerText(),/MR-4/);await act('back');
    await click('#mx34Host summary');await act('unlink');assert.equal(await count(),3);assert.equal(await p.evaluate(()=>!!db.expenses.find(x=>x.id==='EXP-old').usg34),false);
    await act('exit');await click('[data-mx34-link="EXP-old"]');await click('#mx34Host #form button[type=submit]');assert.equal(await count(),3);await checkTotals();
    await act('exit');
+   await p.evaluate(()=>{loadDB();renderExpenses()});
+   assert.equal(await p.evaluate(()=>db.expenses.filter(e=>e.usg34).length),3);
+   await click('#mx34Doctors');await act('detail',0);
+   await act('rates',0);await $('#mx34Host #pct').fill('50');await click('#mx34Host #form button[type=submit]');
+   assert.match(await $('#mx34Host #err').innerText(),/protected/);await act('back');await act('close');
+   await act('days',0);await click('#mx34Host #form button[type=submit]');
+   await p.evaluate(()=>document.body.dataset.mlx101Mode='dark');await snap('dark');await act('exit');
    await p.evaluate(()=>{loadDB();currentUser={username:'staff',role:'reception',permissions:['reception']};window.mx34Auth(true)});
    assert(!await $('#mx34Doctors').isVisible());await p.evaluate(()=>document.getElementById('mx34Doctors').click());assert(!await $('#mx34Host #board').isVisible());
    assert.deepEqual(errors,[]);console.log('PASS compact Info in Patients, cash book unlink/relink, persistence and restricted staff guard');
