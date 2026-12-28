@@ -103,3 +103,8 @@ select{max-width:100%}
 #modal .kpis small{font-size:12px}
 #board .brand{font-size:22px}
 @media(max-width:850px){#board .chart{padding-inline:14px}#board .legend{gap:3px}#board .legend b{font-size:16px}}
+#modal .patientName:after{margin-left:5px}
+:host-context([data-mlx101-mode=dark]) .tabs em{background:var(--tint);color:var(--ink)}
+:host-context([data-mlx101-mode=dark]) .bluebg{background:var(--tint);color:var(--blue)}
+:host-context([data-mlx101-mode=dark]) .noteline .ico{color:var(--blue)}
+#board .tabs em{font-weight:700}

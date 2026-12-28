@@ -3,7 +3,7 @@
 #app .sidebar .brand{min-height:0!important;align-items:center!important;gap:10px!important;padding:17px 8px!important}
 #app .brand .ml-new-brand-label strong{margin:0!important;padding:0!important;display:block!important;line-height:1.15!important;white-space:nowrap!important}
 #app .brand .ml-new-brand-label{margin:0!important;padding:0!important;height:auto!important}
-#app .top #mx34Doctors{order:1!important;display:inline-grid!important;place-items:center!important;min-width:38px!important;width:40px!important;height:40px!important;padding:0!important;background:transparent!important;color:var(--ink32)!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:10px!important}
+#app .top #mx34Doctors:not([hidden]){order:1!important;display:inline-grid!important;place-items:center!important;min-width:38px!important;width:40px!important;height:40px!important;padding:0!important;background:transparent!important;color:var(--ink32)!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:10px!important}
 #app #mx34Doctors:is(:hover,:focus-visible,[aria-expanded=true]){background:var(--tint)!important;color:var(--accent32)!important;border-color:var(--rule)!important}
 #mx34Doctors svg{width:23px!important;height:23px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 #app #mx34Cash,#app .mx34-link{padding:4px 9px!important;min-height:28px!important;font-size:12px!important;border-radius:7px!important}
